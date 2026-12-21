@@ -33,8 +33,8 @@ once.
 
 ## Demo app
 
-Streamlit app on the exported ONNX model (CPU): enrol 2 images, upload a probe, read the scores
-and the C0 / C1 / C2 verdicts.
+Streamlit app on the ONNX model exported by step 8 of the product notebook (94 MB, opset 17, CPU):
+enrol 2 images, upload a probe, read the scores and the C0 / C1 / C2 verdicts.
 
 ![Demo app — same identity: s = 0.8441, D = 0.0476, s_RS = 0.8429, accepted by C0, C1 and C2](assets/app_demo_match.png)
 
@@ -43,23 +43,24 @@ and the C0 / C1 / C2 verdicts.
 ## Run it
 
 ```bash
-# notebooks — Kaggle, Colab or any local Jupyter, then Run All
-#   notebooks/Notebook_Securite_Biometrique.ipynb   C0, B2, PGD attack, C1, ONNX app test
-#   notebooks/Bonus_S2_BioHashing.ipynb             BioHashing revocable 512-bit templates (bonus)
-
-# demo app
+# product notebook — executed on Kaggle (Tesla T4, 15 min), 8 steps
+#   notebooks/biometrie-pipeline-unique.ipynb   dataset mounted: mohamedaminelord/biometrie-lfw311
+# bonus — executed on CPU
+#   notebooks/Bonus_S2_BioHashing.ipynb         BioHashing revocable 512-bit templates
+# demo app — fetches the ONNX model (94 MB) via kagglehub
 cd app && pip install -r requirements.txt && streamlit run app.py    # http://localhost:8501
 ```
 
-LFW (~200 MB) is fetched by scikit-learn, the ONNX model (94 MB) by kagglehub — nothing to place.
+The Results numbers and figures are outputs of the product notebook's GPU run (raw values in
+`pipeline/results/`); the demo app runs the ONNX model it exports.
 
 ## Layout
 
 ```
 assets/     banner + app demo screenshots
 figures/    12 result figures produced by the GPU run (labels in French)
-notebooks/  executed notebooks (main pipeline + BioHashing bonus)
-pipeline/   GPU run record — notebook source, run log, JSON results quoted above
+notebooks/  executed notebooks — biometrie-pipeline-unique (product, 8 steps) + BioHashing bonus
+pipeline/   raw Kaggle run record — run log + JSON results quoted above
 app/        Streamlit demo — app.py, app_config.json, requirements.txt, README.md
 ```
 

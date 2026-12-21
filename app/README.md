@@ -6,7 +6,7 @@ référence C0 (enrôlement + vérification 1:1 par similarité cosinus d'embedd
 Extracteur : InceptionResnetV1 préentraîné sur VGGFace2 (embedding 512-d normalisé L2), exporté en ONNX
 (opset 17) et exécuté sur CPU par ONNX Runtime. Aucun entraînement n'est effectué.
 
-L'application est fournie dans ce dossier `app/`, à côté du notebook exécuté `Notebook_Securite_Biometrique.ipynb`.
+L'application est fournie dans ce dossier `app/` ; le modèle qu'elle charge est celui exporté à l'étape 8 du notebook produit `../notebooks/biometrie-pipeline-unique.ipynb`.
 
 ## Contenu
 
@@ -51,13 +51,12 @@ L'application s'ouvre dans le navigateur (http://localhost:8501). Internet est r
 | `sigma_rs` / `n_rs_app` | 0,03 / 16 | bruit du lissage aléatoire C2 (N = 32 pour la calibration) |
 | `theta_rs` (seuil C2) | 0,6229 | seuil de validation du score lissé (N = 32) |
 
-Note : l'application lit tau = 0,1615 (quantile 99 % des 325 genuines de validation), tandis que l'évaluation C1
-du notebook (section 6) utilise tau = 0,1569 ; les deux sont calibrés sur la validation et le D(x) du test réel
-(0,0476) reste très inférieur aux deux.
+Note : l'application lit tau = 0,1615 (quantile 99 % des 325 genuines de validation, calage produit) et le D(x)
+du test réel (0,0476) reste très inférieur au seuil.
 
-## Test réel exécuté (même code, CPU)
+## Test réel exécuté (code de l'application, CPU)
 
-Test exécuté dans le notebook (section 8.1) avec la fonction `verify()` de `app.py` et le même modèle ONNX :
+Test exécuté avec la fonction `verify()` de `app.py` et le modèle ONNX exporté par le pipeline produit :
 
 - Même identité : s = 0,8441 | s_T1 = 0,8225 | s_T2 = 0,8917 | D = 0,0476 ≤ tau 0,1615 | C0 = C1 = True | s_RS = 0,8429 | C2 = True.
 - Identité différente : s = −0,2665 | D = 0,0503 | C0 = C1 = C2 = False.
