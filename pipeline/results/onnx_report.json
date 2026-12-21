@@ -1,0 +1,18 @@
+{
+  "fichier": "model_face_embed.onnx",
+  "taille_Mo": 94.0,
+  "sha256": "2702b3bf05dc1dec6e153a3488a3ad1cc871e7fc40e896633309f81088cff766",
+  "entree": "input: float32 [batch,3,160,160], pixels [0,1] RGB",
+  "sortie": "embedding: float32 [batch,512], norme L2 = 1",
+  "opset": 17,
+  "parite": {
+    "n_images": 20,
+    "max_abs_diff": 1.0803341865539551e-07,
+    "cos_min": 0.9999998807907104,
+    "norme_moy": 1.0
+  },
+  "latence_cpu_batch1_ms": 17.56,
+  "onnxruntime": "1.32.0",
+  "torch": "2.11.0+cu130",
+  "watermark": "STEP8_OK"
+}

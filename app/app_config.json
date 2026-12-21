@@ -1,0 +1,9 @@
+{
+  "theta_star": 0.6217,
+  "tau": 0.1615,
+  "sigma_rs": 0.03,
+  "n_rs_app": 16,
+  "theta_rs": 0.6229,
+  "modele": "InceptionResnetV1 vggface2 (ONNX opset 17)",
+  "note": "theta* et tau calibres sur la validation ; sigma_rs = 0.03 et theta_rs calibres avec N = 32 sur la validation ; l'application utilise N = 16 (latence)."
+}

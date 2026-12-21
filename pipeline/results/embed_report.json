@@ -1,0 +1,21 @@
+{
+  "n_images": 1198,
+  "vggface2": {
+    "params": 27910327,
+    "dim": 512,
+    "temps_orig_s": 1.61,
+    "temps_t1_s": 36.62,
+    "temps_t2_s": 1.65,
+    "img_s_orig": 743.8
+  },
+  "modele_alternatif": {
+    "nom": "InceptionResnetV1 (casia-webface)",
+    "params": 28907599,
+    "temps_s": 4.8
+  },
+  "gpu": "Tesla T4",
+  "torch": "2.11.0+cu130",
+  "torchvision": "0.26.0+cu130",
+  "norme_moyenne_emb": 1.0,
+  "watermark": "STEP3_OK"
+}

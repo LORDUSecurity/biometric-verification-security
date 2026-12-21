@@ -1,0 +1,10 @@
+{
+  "python": "3.13.16",
+  "torch": "2.11.0+cu130",
+  "torchvision": "0.26.0+cu130",
+  "cuda": true,
+  "gpu": "Tesla T4",
+  "params": 27910327,
+  "batch32_ms": 56.3,
+  "watermark": "STEP1_OK"
+}

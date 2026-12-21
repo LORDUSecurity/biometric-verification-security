@@ -1,0 +1,23 @@
+{
+  "dataset": {
+    "images_lfw_utilisees": 5425,
+    "identites_lfw": 311,
+    "identites_val": 60,
+    "identites_test": 100,
+    "images_protocole": 1198
+  },
+  "val": {
+    "identites": 60,
+    "sondes": 325,
+    "genuines": 325,
+    "imposteurs": 19175
+  },
+  "test": {
+    "identites": 100,
+    "sondes": 553,
+    "genuines": 553,
+    "imposteurs": 54747
+  },
+  "attack_pairs": 200,
+  "watermark": "STEP2_OK"
+}

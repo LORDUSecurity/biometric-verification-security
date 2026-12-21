@@ -1,0 +1,160 @@
+{
+  "setup": {
+    "n_tentatives": 200,
+    "n_victimes": 100,
+    "sim_avant_moy": 0.05227189138531685,
+    "sim_avant_max": 0.607513964176178,
+    "D_clean_moy": 0.053269196301698685,
+    "theta_star": 0.6217,
+    "tau": 0.1615
+  },
+  "attaques": [
+    {
+      "condition": "sans attaque",
+      "eps_niveaux": 0,
+      "ASR_C0": 0.0,
+      "ASR_C1": 0.0,
+      "sim_moy": 0.0523,
+      "D_moy": 0.0533,
+      "PSNR_dB": null
+    },
+    {
+      "condition": "FGSM 1 pas eps=8/255",
+      "eps_niveaux": 8,
+      "ASR_C0": 0.0,
+      "ASR_C1": 0.0,
+      "sim_moy": -0.4456,
+      "D_moy": 0.0951,
+      "PSNR_dB": 30.37,
+      "temps_s": 2.2
+    },
+    {
+      "condition": "PGD-20 eps=4/255",
+      "eps_niveaux": 4,
+      "ASR_C0": 85.5,
+      "ASR_C1": 0.5,
+      "sim_moy": 0.7584,
+      "D_moy": 0.3834,
+      "PSNR_dB": 37.92,
+      "temps_s": 13.8
+    },
+    {
+      "condition": "PGD-20 eps=8/255",
+      "eps_niveaux": 8,
+      "ASR_C0": 100.0,
+      "ASR_C1": 5.0,
+      "sim_moy": 0.8967,
+      "D_moy": 0.3458,
+      "PSNR_dB": 33.03,
+      "temps_s": 14.2
+    },
+    {
+      "condition": "PGD-20 eps=16/255",
+      "eps_niveaux": 16,
+      "ASR_C0": 100.0,
+      "ASR_C1": 39.0,
+      "sim_moy": 0.9145,
+      "D_moy": 0.2026,
+      "PSNR_dB": 27.74,
+      "temps_s": 14.5
+    },
+    {
+      "condition": "PGD-100 eps=8/255",
+      "eps_niveaux": 8,
+      "ASR_C0": 100.0,
+      "ASR_C1": 2.5,
+      "sim_moy": 0.9676,
+      "D_moy": 0.4253,
+      "PSNR_dB": 32.87,
+      "temps_s": 67.8
+    },
+    {
+      "condition": "EOT-PGD-20 (adaptatif C1) eps=8/255",
+      "eps_niveaux": 8,
+      "ASR_C0": 100.0,
+      "ASR_C1": 100.0,
+      "sim_moy": 0.8778,
+      "D_moy": 0.0477,
+      "PSNR_dB": 32.67,
+      "temps_s": 48.5
+    },
+    {
+      "condition": "EOT-PGD-20 (adaptatif C1) eps=16/255",
+      "eps_niveaux": 16,
+      "ASR_C0": 100.0,
+      "ASR_C1": 100.0,
+      "sim_moy": 0.9156,
+      "D_moy": 0.0229,
+      "PSNR_dB": 27.52,
+      "temps_s": 48.2
+    },
+    {
+      "condition": "Transfert casia-webface eps=8/255",
+      "eps_niveaux": 8,
+      "ASR_C0": 0.5,
+      "ASR_C1": 0.5,
+      "sim_moy": 0.1214,
+      "D_moy": 0.0595,
+      "PSNR_dB": 33.59,
+      "temps_s": 14.6
+    },
+    {
+      "condition": "Transfert casia-webface eps=16/255",
+      "eps_niveaux": 16,
+      "ASR_C0": 1.5,
+      "ASR_C1": 1.5,
+      "sim_moy": 0.1557,
+      "D_moy": 0.0654,
+      "PSNR_dB": 27.9,
+      "temps_s": 14.7
+    }
+  ],
+  "watermark": "STEP5_OK",
+  "sous_ensemble_it1": {
+    "n": 40,
+    "pgd4": {
+      "ASR_C0": 92.5,
+      "ASR_C1": 0.0,
+      "sim_moy": 0.7578,
+      "D_moy": 0.3943,
+      "PSNR_dB": 37.85
+    },
+    "pgd8": {
+      "ASR_C0": 100.0,
+      "ASR_C1": 2.5,
+      "sim_moy": 0.9012,
+      "D_moy": 0.3606,
+      "PSNR_dB": 33.02
+    },
+    "pgd16": {
+      "ASR_C0": 100.0,
+      "ASR_C1": 37.5,
+      "sim_moy": 0.9152,
+      "D_moy": 0.211,
+      "PSNR_dB": 27.75
+    }
+  },
+  "transfert": {
+    "substitut": "InceptionResnetV1 (casia-webface)",
+    "parite_cache_cos_min": 0.9999999403953552,
+    "cible": "gabarit substitut = moyenne des embeddings substitut des 2 images d'enrolement de la victime"
+  },
+  "requetes": {
+    "n_essais": 20,
+    "budget_requetes": 800,
+    "eps_niveaux": 8,
+    "ASR_C0_par_budget": {
+      "100": 0.0,
+      "200": 0.0,
+      "400": 0.0,
+      "800": 10.0
+    },
+    "ASR_C0_final": 10.0,
+    "ASR_C1_final": 10.0,
+    "sim_moy": 0.2446,
+    "D_moy": 0.0829,
+    "PSNR_dB": 32.91,
+    "temps_s": 25.9
+  },
+  "temps_total_s": 287.9
+}

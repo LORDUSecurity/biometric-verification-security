@@ -1,0 +1,209 @@
+{
+  "protocole": {
+    "version": "v2-produit",
+    "seed": 42,
+    "dataset": {
+      "images_lfw_utilisees": 5425,
+      "identites_lfw": 311,
+      "identites_val": 60,
+      "identites_test": 100,
+      "images_protocole": 1198
+    },
+    "val": {
+      "identites": 60,
+      "sondes": 325,
+      "genuines": 325,
+      "imposteurs": 19175
+    },
+    "test": {
+      "identites": 100,
+      "sondes": 553,
+      "genuines": 553,
+      "imposteurs": 54747
+    }
+  },
+  "principal": {
+    "modele": "InceptionResnetV1 (vggface2)",
+    "val": {
+      "identites": 60,
+      "sondes": 325,
+      "theta_eer": 0.439,
+      "eer": 0.018487614080834422,
+      "theta_star": 0.6217,
+      "far_theta_star": 0.0009387222946544981,
+      "frr_theta_star": 0.1076923076923077,
+      "auc": 0.9986583492127169
+    },
+    "test": {
+      "identites": 100,
+      "sondes": 553,
+      "genuines": 553,
+      "imposteurs": 54747,
+      "far_theta_star": 0.0004566460262662794,
+      "frr_theta_star": 0.1410488245931284,
+      "eer": 0.01776353042175827,
+      "theta_eer_test": 0.42150000000000004,
+      "auc": 0.9980563889964856,
+      "n_faux_acceptes": 25,
+      "n_faux_rejets": 78,
+      "score_gen_moy": 0.741371884228052,
+      "score_imp_moy": 0.052545394141350114,
+      "bootstrap": {
+        "FAR": {
+          "val": 0.0004566460262662794,
+          "ci95": [
+            0.0002917968107841526,
+            0.0006393044367727912
+          ]
+        },
+        "FRR": {
+          "val": 0.1410488245931284,
+          "ci95": [
+            0.11392405063291144,
+            0.17179023508137437
+          ]
+        },
+        "EER": {
+          "ci95": [
+            0.0108499095840868,
+            0.025353215701316965
+          ]
+        },
+        "AUC": {
+          "ci95": [
+            0.996513554657854,
+            0.9991087863286686
+          ]
+        },
+        "B_rates": 2000,
+        "B_curves": 1000
+      }
+    },
+    "c1": {
+      "tau": 0.1615,
+      "D_val_gen_moy": 0.05139681626249835,
+      "D_val_gen_p99": 0.16145131118549338,
+      "D_val_gen_max": 0.20891815118800133,
+      "far_val": 0.0009387222946544981,
+      "frr_val": 0.12,
+      "far_test": 0.0004566460262662794,
+      "frr_test": 0.15732368896925858,
+      "D_test_gen_moy": 0.05625836226322464,
+      "D_test_imp_moy": 0.06940121359350247
+    },
+    "embed": {
+      "n_images": 1198,
+      "vggface2": {
+        "params": 27910327,
+        "dim": 512,
+        "temps_orig_s": 1.61,
+        "temps_t1_s": 36.62,
+        "temps_t2_s": 1.65,
+        "img_s_orig": 743.8
+      },
+      "modele_alternatif": {
+        "nom": "InceptionResnetV1 (casia-webface)",
+        "params": 28907599,
+        "temps_s": 4.8
+      },
+      "gpu": "Tesla T4",
+      "torch": "2.11.0+cu130",
+      "torchvision": "0.26.0+cu130",
+      "norme_moyenne_emb": 1.0,
+      "watermark": "STEP3_OK"
+    }
+  },
+  "comparaison": {
+    "modele": "InceptionResnetV1 (casia-webface)",
+    "val": {
+      "identites": 60,
+      "sondes": 325,
+      "theta_eer": 0.5195000000000001,
+      "eer": 0.15668839634941328,
+      "theta_star": 0.7731,
+      "far_theta_star": 0.0009387222946544981,
+      "frr_theta_star": 0.8153846153846154,
+      "auc": 0.9162728713268478
+    },
+    "test": {
+      "identites": 100,
+      "sondes": 553,
+      "genuines": 553,
+      "imposteurs": 54747,
+      "far_theta_star": 0.0010776846219884195,
+      "frr_theta_star": 0.8300180831826401,
+      "eer": 0.15369791952070433,
+      "theta_eer_test": 0.5109999999999999,
+      "auc": 0.9213475196490739,
+      "n_faux_acceptes": 59,
+      "n_faux_rejets": 459,
+      "score_gen_moy": 0.6480230800442601,
+      "score_imp_moy": 0.34303590393042943,
+      "bootstrap": {
+        "FAR": {
+          "val": 0.0010776846219884195,
+          "ci95": [
+            0.0007671653241273494,
+            0.0014247356019507918
+          ]
+        },
+        "FRR": {
+          "val": 0.8300180831826401,
+          "ci95": [
+            0.7992766726943942,
+            0.8625678119349005
+          ]
+        },
+        "EER": {
+          "ci95": [
+            0.13510397830018084,
+            0.173389637788372
+          ]
+        },
+        "AUC": {
+          "ci95": [
+            0.9084266782220407,
+            0.932205756210609
+          ]
+        },
+        "B_rates": 2000,
+        "B_curves": 1000
+      }
+    },
+    "c1": {
+      "tau": 0.0,
+      "D_val_gen_moy": 0.0,
+      "D_val_gen_p99": 0.0,
+      "D_val_gen_max": 0.0,
+      "far_val": 0.0009387222946544981,
+      "frr_val": 0.8153846153846154,
+      "far_test": 0.0010776846219884195,
+      "frr_test": 0.8300180831826401,
+      "D_test_gen_moy": 0.0,
+      "D_test_imp_moy": 0.0
+    }
+  },
+  "embed": {
+    "n_images": 1198,
+    "vggface2": {
+      "params": 27910327,
+      "dim": 512,
+      "temps_orig_s": 1.61,
+      "temps_t1_s": 36.62,
+      "temps_t2_s": 1.65,
+      "img_s_orig": 743.8
+    },
+    "modele_alternatif": {
+      "nom": "InceptionResnetV1 (casia-webface)",
+      "params": 28907599,
+      "temps_s": 4.8
+    },
+    "gpu": "Tesla T4",
+    "torch": "2.11.0+cu130",
+    "torchvision": "0.26.0+cu130",
+    "norme_moyenne_emb": 1.0,
+    "watermark": "STEP3_OK"
+  },
+  "cible_far_val": 0.001,
+  "watermark": "STEP4_OK"
+}

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Biometric verification banner, drawn in the same visual language as the rest of the account:
+     absolute black ground, one gold plate for the subject, three verdict hues (red / orange / green)
+     where red means the attack wins, orange means a small residual, green means the baseline rate.
+     The three values are real measured rows: PGD-20 eps=8/255 ASR 100 % against C0, 5.0 % against
+     the C1 consistency check, and FAR 0.046 % for the undefended baseline on test. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 320" width="1280" height="320"
+     role="img" aria-label="Biometric verification under adversarial attack — LFW, FaceNet embeddings, PGD, C1 defense, ONNX">
+  <rect width="1280" height="320" fill="#000000"/>
+
+  <!-- wordmark plate: gold fill, black ink, right-hand corners chamfered -->
+  <polygon points="48,30 378,30 396,48 396,158 378,176 48,176" fill="#ffd400"/>
+  <text x="74" y="90" font-family="Literata, Georgia, 'Times New Roman', serif"
+        font-size="50" font-weight="600" fill="#0a0a0a">Biometric</text>
+  <text x="74" y="150" font-family="Literata, Georgia, 'Times New Roman', serif"
+        font-size="50" font-weight="600" fill="#0a0a0a">verification</text>
+
+  <text x="48" y="212" font-family="'JetBrains Mono', ui-monospace, 'DejaVu Sans Mono', monospace"
+        font-size="21" fill="#f2f2f2">Adversarial robustness of face verification</text>
+  <text x="48" y="238" font-family="'JetBrains Mono', ui-monospace, 'DejaVu Sans Mono', monospace"
+        font-size="15" fill="#9e9e9e">LFW &#183; FaceNet &#183; PGD attack &#183; C1 defense &#183; C2 smoothing &#183; ONNX</text>
+
+  <!-- three measured rows at eps = 8/255: attack wins, defense holds, baseline error rate -->
+  <g font-family="'JetBrains Mono', ui-monospace, 'DejaVu Sans Mono', monospace" font-size="18">
+    <polygon points="700,44 1188,44 1200,56 1200,80 1188,92 700,92" fill="none" stroke="#ff5f6d" stroke-width="1.5"/>
+    <rect x="716" y="60" width="12" height="12" fill="#ff5f6d"/>
+    <text x="740" y="75" fill="#ff5f6d">PGD &#183; no defense</text>
+    <line x1="960" y1="68" x2="1100" y2="68" stroke="#2a2a2a" stroke-width="6"/>
+    <line x1="960" y1="68" x2="1100" y2="68" stroke="#ff5f6d" stroke-width="6"/>
+    <text x="1112" y="75" fill="#f2f2f2">100 %</text>
+
+    <polygon points="700,114 1188,114 1200,126 1200,150 1188,162 700,162" fill="none" stroke="#ff9e2c" stroke-width="1.5"/>
+    <rect x="716" y="130" width="12" height="12" fill="#ff9e2c"/>
+    <text x="740" y="145" fill="#ff9e2c">PGD &#183; C1 defense</text>
+    <line x1="960" y1="138" x2="1100" y2="138" stroke="#2a2a2a" stroke-width="6"/>
+    <line x1="960" y1="138" x2="967" y2="138" stroke="#ff9e2c" stroke-width="6"/>
+    <text x="1112" y="145" fill="#f2f2f2">5.0 %</text>
+
+    <polygon points="700,184 1188,184 1200,196 1200,220 1188,232 700,232" fill="none" stroke="#47c98a" stroke-width="1.5"/>
+    <rect x="716" y="200" width="12" height="12" fill="#47c98a"/>
+    <text x="740" y="215" fill="#47c98a">FAR &#183; baseline C0</text>
+    <line x1="960" y1="208" x2="1100" y2="208" stroke="#2a2a2a" stroke-width="6"/>
+    <line x1="960" y1="208" x2="961" y2="208" stroke="#47c98a" stroke-width="6"/>
+    <text x="1112" y="215" fill="#f2f2f2">0.046 %</text>
+  </g>
+
+  <line x1="48" y1="266" x2="1232" y2="266" stroke="#2a2a2a" stroke-width="1"/>
+  <text x="48" y="292" font-family="'JetBrains Mono', ui-monospace, 'DejaVu Sans Mono', monospace"
+        font-size="15" fill="#9e9e9e">InceptionResnetV1 &#183; LFW v2 protocol &#183; 553 test probes &#183; 54,747 impostor pairs &#183; every number measured</text>
+</svg>

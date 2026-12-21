@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# model weights are fetched at first launch, never committed
+*.onnx
+resultats_bonus/

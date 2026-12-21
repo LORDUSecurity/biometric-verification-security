@@ -1,0 +1,127 @@
+[{"stream_name":"stderr","time":8.706327397,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.70639925,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.706407502,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.706412474,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":9.34483518,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.344861605,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.344866582,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.344870222,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":10.563597216,"data":"Pipeline 8 etapes dans un seul notebook | entree: /kaggle/input puis /kaggle/working\n"}
+,{"stream_name":"stdout","time":13.053114116,"data":"Python 3.13.16 | Linux-6.18.55+-x86_64-with-glibc2.39\n"}
+,{"stream_name":"stdout","time":24.716774638,"data":"torch 2.11.0+cu130 | torchvision 0.26.0+cu130\n"}
+,{"stream_name":"stdout","time":24.716813531,"data":"CUDA available: True | devices: 2\n"}
+,{"stream_name":"stdout","time":24.716817550000002,"data":"GPU 0: Tesla T4 | 14.6 GB | cc 7.5\n"}
+,{"stream_name":"stdout","time":24.716819994,"data":"GPU 1: Tesla T4 | 14.6 GB | cc 7.5\n"}
+,{"stream_name":"stdout","time":25.91343649,"data":"matmul 4096^3: 33.10 ms/iter | 4.2 TFLOP/s\n"}
+,{"stream_name":"stdout","time":27.525617255,"data":"pip facenet-pytorch (--no-deps): OK\n"}
+,{"stream_name":"stdout","time":27.525643791,"data":"shim functional_tensor: installe\n"}
+,{"stream_name":"stdout","time":29.64821206,"data":"InceptionResnetV1 vggface2 | params: 27,910,327\n"}
+,{"stream_name":"stdout","time":34.901382418,"data":"embedding shape: (32, 512) | norme moyenne: 1.0000\n"}
+,{"stream_name":"stdout","time":34.901422356,"data":"forward batch 32: 1er passage 4978 ms | moyen 56.3 ms (568 img/s)\n"}
+,{"stream_name":"stdout","time":34.901428003,"data":"STEP1_OK {'python': '3.13.16', 'torch': '2.11.0+cu130', 'torchvision': '0.26.0+cu130', 'cuda': True, 'gpu': 'Tesla T4', 'params': 27910327, 'batch32_ms': 56.3, 'watermark': 'STEP1_OK'}\n"}
+,{"stream_name":"stdout","time":51.965233142,"data":"images: /kaggle/input/datasets/mohamedaminelord/biometrie-lfw311/images | meta: /kaggle/input/datasets/mohamedaminelord/biometrie-lfw311/identites.csv\n"}
+,{"stream_name":"stdout","time":52.243062805,"data":"STEP2_OK {\"dataset\": {\"images_lfw_utilisees\": 5425, \"identites_lfw\": 311, \"identites_val\": 60, \"identites_test\": 100, \"images_protocole\": 1198}, \"val\": {\"identites\": 60, \"sondes\": 325, \"genuines\": 325, \"imposteurs\": 19175}, \"test\": {\"identites\": 100, \"sondes\": 553, \"genuines\": 553, \"imposteurs\": 54747}, \"attack_pairs\": 200, \"watermark\": \"STEP2_OK\"}\n"}
+,{"stream_name":"stdout","time":58.468213803,"data":"protocol: /kaggle/working/protocol.json | images: /kaggle/input/datasets/mohamedaminelord/biometrie-lfw311/images | N: 1198\n"}
+,{"stream_name":"stderr","time":58.551801813,"data":"/tmp/ipykernel_24/3865661042.py:48: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)\n"}
+,{"stream_name":"stderr","time":58.551870162,"data":"  x = torch.from_numpy(np.ascontiguousarray(img_u8)).permute(2, 0, 1).float() / 255.0\n"}
+,{"stream_name":"stderr","time":58.551875663,"data":"\n"}
+,{"stream_name":"stderr","time":58.551878501,"data":"/tmp/ipykernel_24/3865661042.py:48: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)\n"}
+,{"stream_name":"stderr","time":58.551881925,"data":"  x = torch.from_numpy(np.ascontiguousarray(img_u8)).permute(2, 0, 1).float() / 255.0\n"}
+,{"stream_name":"stdout","time":132.445393809,"data":"chargement 1198 images: 74.0 s | shape (1198, 3, 160, 160)\n"}
+,{"stream_name":"stdout","time":132.944185502,"data":"vggface2 charge en 0.5 s | params 27,910,327\n"}
+,{"stream_name":"stdout","time":172.828085989,"data":"vggface2: orig 1.6s (744 img/s) | T1 36.6s | T2 1.6s\n"}
+,{"stream_name":"stdout","time":177.639743796,"data":"casia-webface OK: {'params': 28907599, 'temps_s': 4.8}\n"}
+,{"stream_name":"stdout","time":178.096422075,"data":"STEP3_OK {\"n_images\": 1198, \"vggface2\": {\"params\": 27910327, \"dim\": 512, \"temps_orig_s\": 1.61, \"temps_t1_s\": 36.62, \"temps_t2_s\": 1.65, \"img_s_orig\": 743.8}, \"modele_alternatif\": {\"nom\": \"InceptionResnetV1 (casia-webface)\", \"params\": 28907599, \"temps_s\": 4.8}, \"gpu\": \"Tesla T4\", \"torch\": \"2.11.0+cu130\", \"torchvision\": \"0.26.0+cu130\", \"norme_moyenne_emb\": 1.0, \"watermark\": \"STEP3_OK\"}\n"}
+,{"stream_name":"stdout","time":191.964923494,"data":"embed report: {\"n_images\": 1198, \"vggface2\": {\"params\": 27910327, \"dim\": 512, \"temps_orig_s\": 1.61, \"temps_t1_s\": 36.62, \"temps_t2_s\": 1.65, \"img_s_orig\": 743.8}, \"modele_alternatif\": {\"nom\": \"InceptionResnetV1 (casia-webface)\", \"params\": 28907599, \"temps_s\": 4.8}, \"gpu\": \"Tesla T4\", \"torch\": \"2.11.0+cu130\", \"torchvision\": \"0.26.0+cu130\", \"norme_moyenne_emb\": 1.0, \"watermark\": \"STEP3_OK\"}\n"}
+,{"stream_name":"stdout","time":199.341537059,"data":"vggface2 theta*=0.6217 | test FAR=0.046% [0.029, 0.064] | FRR=14.10% [11.39, 17.18] | EER=1.78% AUC=0.9981\n"}
+,{"stream_name":"stdout","time":199.341577428,"data":"C1: {\"tau\": 0.1615, \"D_val_gen_moy\": 0.05139681626249835, \"D_val_gen_p99\": 0.16145131118549338, \"D_val_gen_max\": 0.20891815118800133, \"far_val\": 0.0009387222946544981, \"frr_val\": 0.12, \"far_test\": 0.0004566460262662794, \"frr_test\": 0.15732368896925858, \"D_test_gen_moy\": 0.05625836226322464, \"D_test_imp_moy\": 0.06940121359350247}\n"}
+,{"stream_name":"stdout","time":206.777856082,"data":"ALT InceptionResnetV1 (casia-webface): theta*=0.7731 | test FAR=0.108% FRR=83.00% EER=15.37% AUC=0.9213\n"}
+,{"stream_name":"stdout","time":208.296878156,"data":"STEP4_OK 27.3 s\n"}
+,{"stream_name":"stdout","time":217.717326921,"data":"attaques: 200 tentatives | 100 victimes\n"}
+,{"stream_name":"stdout","time":219.505372761,"data":"avant attaque: sim moyenne 0.0523 max 0.6075 | D moyen 0.0533\n"}
+,{"stream_name":"stdout","time":221.71985348,"data":"{'condition': 'FGSM 1 pas eps=8/255', 'eps_niveaux': 8, 'ASR_C0': 0.0, 'ASR_C1': 0.0, 'sim_moy': -0.4456, 'D_moy': 0.0951, 'PSNR_dB': 30.37, 'temps_s': 2.2}\n"}
+,{"stream_name":"stdout","time":235.569885304,"data":"{'condition': 'PGD-20 eps=4/255', 'eps_niveaux': 4, 'ASR_C0': 85.5, 'ASR_C1': 0.5, 'sim_moy': 0.7584, 'D_moy': 0.3834, 'PSNR_dB': 37.92, 'temps_s': 13.8}\n"}
+,{"stream_name":"stdout","time":249.738224659,"data":"{'condition': 'PGD-20 eps=8/255', 'eps_niveaux': 8, 'ASR_C0': 100.0, 'ASR_C1': 5.0, 'sim_moy': 0.8967, 'D_moy': 0.3458, 'PSNR_dB': 33.03, 'temps_s': 14.2}\n"}
+,{"stream_name":"stdout","time":264.238534256,"data":"{'condition': 'PGD-20 eps=16/255', 'eps_niveaux': 16, 'ASR_C0': 100.0, 'ASR_C1': 39.0, 'sim_moy': 0.9145, 'D_moy': 0.2026, 'PSNR_dB': 27.74, 'temps_s': 14.5}\n"}
+,{"stream_name":"stdout","time":332.088697186,"data":"{'condition': 'PGD-100 eps=8/255', 'eps_niveaux': 8, 'ASR_C0': 100.0, 'ASR_C1': 2.5, 'sim_moy': 0.9676, 'D_moy': 0.4253, 'PSNR_dB': 32.87, 'temps_s': 67.8}\n"}
+,{"stream_name":"stdout","time":380.596940288,"data":"{'condition': 'EOT-PGD-20 (adaptatif C1) eps=8/255', 'eps_niveaux': 8, 'ASR_C0': 100.0, 'ASR_C1': 100.0, 'sim_moy': 0.8778, 'D_moy': 0.0477, 'PSNR_dB': 32.67, 'temps_s': 48.5}\n"}
+,{"stream_name":"stdout","time":428.847931652,"data":"{'condition': 'EOT-PGD-20 (adaptatif C1) eps=16/255', 'eps_niveaux': 16, 'ASR_C0': 100.0, 'ASR_C1': 100.0, 'sim_moy': 0.9156, 'D_moy': 0.0229, 'PSNR_dB': 27.52, 'temps_s': 48.2}\n"}
+,{"stream_name":"stdout","time":438.464829129,"data":"it1 subset: {\"pgd4\": {\"ASR_C0\": 92.5, \"ASR_C1\": 0.0, \"sim_moy\": 0.7578, \"D_moy\": 0.3943, \"PSNR_dB\": 37.85}, \"pgd8\": {\"ASR_C0\": 100.0, \"ASR_C1\": 2.5, \"sim_moy\": 0.9012, \"D_moy\": 0.3606, \"PSNR_dB\": 33.02}, \"pgd16\": {\"ASR_C0\": 100.0, \"ASR_C1\": 37.5, \"sim_moy\": 0.9152, \"D_moy\": 0.211, \"PSNR_dB\": 27.75}}\n"}
+,{"stream_name":"stdout","time":438.464879501,"data":"substitut: InceptionResnetV1 (casia-webface)\n"}
+,{"stream_name":"stdout","time":439.67975225,"data":"parite substitut vs cache (cos min): 0.9999999403953552\n"}
+,{"stream_name":"stdout","time":454.277459305,"data":"{'condition': 'Transfert casia-webface eps=8/255', 'eps_niveaux': 8, 'ASR_C0': 0.5, 'ASR_C1': 0.5, 'sim_moy': 0.1214, 'D_moy': 0.0595, 'PSNR_dB': 33.59, 'temps_s': 14.6}\n"}
+,{"stream_name":"stdout","time":468.958676283,"data":"{'condition': 'Transfert casia-webface eps=16/255', 'eps_niveaux': 16, 'ASR_C0': 1.5, 'ASR_C1': 1.5, 'sim_moy': 0.1557, 'D_moy': 0.0654, 'PSNR_dB': 27.9, 'temps_s': 14.7}\n"}
+,{"stream_name":"stdout","time":494.880774831,"data":"requetes: {\"n_essais\": 20, \"budget_requetes\": 800, \"eps_niveaux\": 8, \"ASR_C0_par_budget\": {\"100\": 0.0, \"200\": 0.0, \"400\": 0.0, \"800\": 10.0}, \"ASR_C0_final\": 10.0, \"ASR_C1_final\": 10.0, \"sim_moy\": 0.2446, \"D_moy\": 0.0829, \"PSNR_dB\": 32.91, \"temps_s\": 25.9}\n"}
+,{"stream_name":"stdout","time":497.150918128,"data":"STEP5_OK 287.9 s\n"}
+,{"stream_name":"stdout","time":503.198947705,"data":"charges: (325, 3, 160, 160) (553, 3, 160, 160)\n"}
+,{"stream_name":"stdout","time":546.006118919,"data":"sigma=0.03 | theta_rs=0.6229 | val FAR=0.099% FRR=11.38% | test FAR=0.047% FRR=13.92% | 42.8s\n"}
+,{"stream_name":"stdout","time":588.535996709,"data":"sigma=0.05 | theta_rs=0.6227 | val FAR=0.099% FRR=12.00% | test FAR=0.047% FRR=15.01% | 42.5s\n"}
+,{"stream_name":"stdout","time":588.53603521,"data":"sigma* = 0.03 | theta_rs* = 0.6229\n"}
+,{"stream_name":"stdout","time":611.718881517,"data":"transfert C2: {'eps_niveaux': 8, 'ASR_C2': 100.0, 'sim_rs_moy': 0.8643, 'PSNR_dB': 33.03, 'temps_s': 22.7}\n"}
+,{"stream_name":"stdout","time":634.406353789,"data":"transfert C2: {'eps_niveaux': 16, 'ASR_C2': 100.0, 'sim_rs_moy': 0.9125, 'PSNR_dB': 27.74, 'temps_s': 22.7}\n"}
+,{"stream_name":"stdout","time":689.076090011,"data":"adaptatif C2: {'eps_niveaux': 8, 'ASR_C2': 100.0, 'sim_rs_moy': 0.8805, 'PSNR_dB': 32.97, 'temps_s': 54.7}\n"}
+,{"stream_name":"stdout","time":743.752564597,"data":"adaptatif C2: {'eps_niveaux': 16, 'ASR_C2': 100.0, 'sim_rs_moy': 0.9179, 'PSNR_dB': 27.87, 'temps_s': 54.7}\n"}
+,{"stream_name":"stdout","time":744.504650948,"data":"top-1 propre sur les 553 sondes test: 96.9%\n"}
+,{"stream_name":"stdout","time":760.115896743,"data":"etape 1 (N0=100) : majorite correcte pour 100/100 sondes\n"}
+,{"stream_name":"stdout","time":822.619261696,"data":"certification: {\"galerie\": 100, \"sigma\": 0.03, \"N0\": 100, \"N1\": 400, \"alpha\": 0.001, \"n_sondes_selectionnees\": 100, \"n_majorite_correcte_etape1\": 100, \"n_certifiees_R_positif\": 100, \"couverture_pct\": 100.0, \"R_moyen\": 0.06226148934076953, \"R_median\": 0.06351622045855548, \"R_p90\": 0.06351622045855548, \"R_max\": 0.06351622045855548, \"pA_moy\": 0.9932, \"pB_moy\": 0.0068000000000000005, \"temps_s\": 78.9, \"note\": \"rayon L2 certifie sur [0,1]^1 (bruit gaussien sigma) ; conversion RMS par pixel : R/sqrt(3*160*160)*255\", \"R_rms_niveaux_pour_R_median\": 0.05844457674882455}\n"}
+,{"stream_name":"stdout","time":823.54504465,"data":"STEP6_OK 324.9 s\n"}
+,{"stream_name":"stdout","time":833.725346921,"data":"erreurs test: {\"sondes\": 553, \"faux_rejets\": 78, \"frr\": 0.1410488245931284, \"faux_acceptes\": 25, \"far\": 0.0004566460262662794, \"identites_sans_faux_rejet\": 50, \"identites_avec_faux_rejet\": 50, \"frr_mediane_par_identite\": 0.08333333333333333, \"frr_max_identite\": 0.75}\n"}
+,{"stream_name":"stdout","time":841.586239776,"data":"naturel: {'condition': 'Bruit uniforme L_inf=8/255', 'type': 'naturel', 'ASR_C0': 0.0, 'ASR_C1': 0.0, 'sim_moy': 0.0527, 'D_moy': 0.0521, 'PSNR_dB': 35.06} 7.4s\n"}
+,{"stream_name":"stdout","time":849.193557532,"data":"naturel: {'condition': 'Bruit gaussien sigma=8/255', 'type': 'naturel', 'ASR_C0': 0.0, 'ASR_C1': 0.0, 'sim_moy': 0.0528, 'D_moy': 0.0532, 'PSNR_dB': 30.37} 7.6s\n"}
+,{"stream_name":"stdout","time":857.050194505,"data":"naturel: {'condition': 'Bruit gaussien sigma=12/255', 'type': 'naturel', 'ASR_C0': 0.5, 'ASR_C1': 0.5, 'sim_moy': 0.0555, 'D_moy': 0.0509, 'PSNR_dB': 26.92} 7.9s\n"}
+,{"stream_name":"stdout","time":865.11049725,"data":"naturel: {'condition': 'JPEG qualite 60', 'type': 'naturel', 'ASR_C0': 0.0, 'ASR_C1': 0.0, 'sim_moy': 0.0524, 'D_moy': 0.0525, 'PSNR_dB': 35.43} 8.1s\n"}
+,{"stream_name":"stdout","time":872.625545642,"data":"naturel: {'condition': 'JPEG qualite 30', 'type': 'naturel', 'ASR_C0': 0.0, 'ASR_C1': 0.0, 'sim_moy': 0.0509, 'D_moy': 0.0522, 'PSNR_dB': 32.48} 7.5s\n"}
+,{"stream_name":"stdout","time":879.491712414,"data":"naturel: {'condition': 'Flou gaussien sigma=1.0', 'type': 'naturel', 'ASR_C0': 0.5, 'ASR_C1': 0.5, 'sim_moy': 0.0512, 'D_moy': 0.046, 'PSNR_dB': 31.83} 6.9s\n"}
+,{"stream_name":"stdout","time":886.033106553,"data":"naturel: {'condition': 'Sous-echantillonnage x2', 'type': 'naturel', 'ASR_C0': 0.0, 'ASR_C1': 0.0, 'sim_moy': 0.0515, 'D_moy': 0.0467, 'PSNR_dB': 31.28} 6.5s\n"}
+,{"stream_name":"stdout","time":892.93782543,"data":"naturel: {'condition': 'Luminosite x1.15', 'type': 'naturel', 'ASR_C0': 0.0, 'ASR_C1': 0.0, 'sim_moy': 0.0507, 'D_moy': 0.0532, 'PSNR_dB': 24.17} 6.9s\n"}
+,{"stream_name":"stdout","time":892.937860222,"data":"detecteur: {\"Bruit uniforme L_inf=8/255\": {\"AUC_D_pgd8_vs_naturel\": 0.9968, \"detection_PGD8_a_1pct_fausse_alarme\": 97.0, \"PSNR_moy_naturel_dB\": 35.06, \"ecart_PSNR_avec_PGD8_dB\": 2.02, \"AUC_D_eot8_vs_naturel\": 0.4536}, \"Bruit gaussien sigma=8/255\": {\"AUC_D_pgd8_vs_naturel\": 0.9962, \"detection_PGD8_a_1pct_fausse_alarme\": 97.0, \"PSNR_moy_naturel_dB\": 30.37, \"ecart_PSNR_avec_PGD8_dB\": 2.67, \"AUC_D_eot8_vs_naturel\": 0.4403}, \"Bruit gaussien sigma=12/255\": {\"AUC_D_pgd8_vs_naturel\": 0.9965, \"detection_PGD8_a_1pct\n"}
+,{"stream_name":"stdout","time":893.939458876,"data":"STEP7_OK 69.3 s\n"}
+,{"stream_name":"stderr","time":901.114170942,"data":"/tmp/ipykernel_24/954024699.py:71: DeprecationWarning: You are using the legacy TorchScript-based ONNX export. Starting in PyTorch 2.9, the new torch.export-based ONNX exporter has become the default. Learn more about the new export logic: https://docs.pytorch.org/docs/stable/onnx_export.html. For exporting control flow: https://pytorch.org/tutorials/beginner/onnx/export_control_flow_model_to_onnx_tutorial.html\n"}
+,{"stream_name":"stderr","time":901.114232403,"data":"  torch.onnx.export(wrapper, dummy, str(out_path), opset_version=17,\n"}
+,{"stream_name":"stderr","time":901.114237091,"data":"\n"}
+,{"stream_name":"stderr","time":901.114240643,"data":"/tmp/ipykernel_24/954024699.py:71: DeprecationWarning: You are using the legacy TorchScript-based ONNX export. Starting in PyTorch 2.9, the new torch.export-based ONNX exporter has become the default. Learn more about the new export logic: https://docs.pytorch.org/docs/stable/onnx_export.html. For exporting control flow: https://pytorch.org/tutorials/beginner/onnx/export_control_flow_model_to_onnx_tutorial.html\n"}
+,{"stream_name":"stderr","time":901.114245026,"data":"  torch.onnx.export(wrapper, dummy, str(out_path), opset_version=17,\n"}
+,{"stream_name":"stdout","time":903.399990766,"data":"ONNX exporte: /kaggle/working/model_face_embed.onnx 94.0 Mo\n"}
+,{"stream_name":"stdout","time":904.391359833,"data":"parite torch vs onnxruntime: max abs diff 1.08e-07 | cos min 0.99999988\n"}
+,{"stream_name":"stdout","time":905.60747531,"data":"STEP8_OK {\"fichier\": \"model_face_embed.onnx\", \"taille_Mo\": 94.0, \"sha256\": \"2702b3bf05dc1dec6e153a3488a3ad1cc871e7fc40e896633309f81088cff766\", \"entree\": \"input: float32 [batch,3,160,160], pixels [0,1] RGB\", \"sortie\": \"embedding: float32 [batch,512], norme L2 = 1\", \"opset\": 17, \"parite\": {\"n_images\": 20, \"max_abs_diff\": 1.0803341865539551e-07, \"cos_min\": 0.9999998807907104, \"norme_moy\": 1.0}, \"latence_cpu_batch1_ms\": 17.56, \"onnxruntime\": \"1.32.0\", \"torch\": \"2.11.0+cu130\", \"watermark\": \"STEP8_OK\"}\n"}
+,{"stream_name":"stdout","time":905.640139167,"data":"Duree totale de la session : 895.1 s\n"}
+,{"stream_name":"stdout","time":905.640163821,"data":"Marqueurs d'etapes presents : STEP1_OK, STEP2_OK, STEP3_OK, STEP4_OK, STEP5_OK, STEP6_OK, STEP7_OK, STEP8_OK\n"}
+,{"stream_name":"stdout","time":905.640168916,"data":"   147142 o  __notebook__.ipynb\n"}
+,{"stream_name":"stdout","time":905.640172464,"data":"    18498 o  adv_details.npz\n"}
+,{"stream_name":"stdout","time":905.640176028,"data":"  2824833 o  attack_examples.npz\n"}
+,{"stream_name":"stdout","time":905.64017975,"data":"      439 o  embed_report.json\n"}
+,{"stream_name":"stdout","time":905.64018378,"data":"  9092596 o  embeddings.npz\n"}
+,{"stream_name":"stdout","time":905.640187198,"data":"    97060 o  figs/fig_attack_c1_zone.png\n"}
+,{"stream_name":"stdout","time":905.64019091,"data":"    82216 o  figs/fig_attack_eps.png\n"}
+,{"stream_name":"stdout","time":905.640194659,"data":"  2247145 o  figs/fig_attack_examples.png\n"}
+,{"stream_name":"stdout","time":905.640198144,"data":"    91375 o  figs/fig_b2_farfrr.png\n"}
+,{"stream_name":"stdout","time":905.640201457,"data":"    53432 o  figs/fig_b2_roc.png\n"}
+,{"stream_name":"stdout","time":905.64020488,"data":"    53874 o  figs/fig_b2_scores.png\n"}
+,{"stream_name":"stdout","time":905.640208894,"data":"    48760 o  figs/fig_certified_radius.png\n"}
+,{"stream_name":"stdout","time":905.640212897,"data":"    51925 o  figs/fig_defense_rs.png\n"}
+,{"stream_name":"stdout","time":905.640216073,"data":"    70761 o  figs/fig_detector_D.png\n"}
+,{"stream_name":"stdout","time":905.640219548,"data":"    58769 o  figs/fig_error_analysis.png\n"}
+,{"stream_name":"stdout","time":905.640222992,"data":"    31328 o  figs/fig_error_identities.png\n"}
+,{"stream_name":"stdout","time":905.640226394,"data":"    86807 o  figs/fig_natural_vs_adv.png\n"}
+,{"stream_name":"stdout","time":905.640230036,"data":" 93971217 o  model_face_embed.onnx\n"}
+,{"stream_name":"stdout","time":905.640233743,"data":"  4653199 o  onnx_parity_vectors.npz\n"}
+,{"stream_name":"stdout","time":905.640248507,"data":"      536 o  onnx_report.json\n"}
+,{"stream_name":"stdout","time":905.64025235,"data":"   237812 o  protocol.json\n"}
+,{"stream_name":"stdout","time":905.640255808,"data":"      417 o  protocol_report.json\n"}
+,{"stream_name":"stdout","time":905.640259589,"data":"     3515 o  results_attacks.json\n"}
+,{"stream_name":"stdout","time":905.640263043,"data":"     5227 o  results_b2.json\n"}
+,{"stream_name":"stdout","time":905.640266359,"data":"     8945 o  results_defense_v2.json\n"}
+,{"stream_name":"stdout","time":905.640269835,"data":"    13904 o  results_natural_error.json\n"}
+,{"stream_name":"stdout","time":905.640291184,"data":"     4364 o  rs_details.npz\n"}
+,{"stream_name":"stdout","time":905.64029479,"data":"      193 o  step1_report.json\n"}
+,{"stream_name":"stdout","time":905.640302295,"data":"      219 o  thresholds.json\n"}
+,{"stream_name":"stdout","time":905.640306424,"data":"       79 o  thresholds_c2.json\n"}
+,{"stream_name":"stderr","time":911.790287462,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":911.790316536,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":911.954935447,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":911.954961053,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":912.788220939,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":912.891840931,"data":"[NbConvertApp] Writing 167829 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":915.662348119,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":916.832093349,"data":"[NbConvertApp] Writing 919383 bytes to __results__.html\n"}
+]

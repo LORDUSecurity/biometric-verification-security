@@ -1,0 +1,9 @@
+{
+  "theta_star": 0.6217,
+  "theta_eer_val": 0.439,
+  "eer_val": 0.018487614080834422,
+  "tau": 0.1615,
+  "theta_star_alt": 0.7731,
+  "modele_alternatif": "InceptionResnetV1 (casia-webface)",
+  "watermark": "STEP4_OK"
+}
