@@ -31,7 +31,7 @@ streamlit run app.py
 ```
 
 Open http://localhost:8501. Models are picked up from this folder when present; otherwise the app downloads them
-on first launch via `kagglehub` from the public Kaggle datasets `mohamedaminelord/modeles-v2-securite-biometrique`
+on first launch via `kagglehub` from the public Kaggle datasets `mohamedaminelord/modeles-arcface-securite-biometrique`
 (arcface, arcface_robust, det_10g) and `mohamedaminelord/modele-onnx-securite-biometrique` (vggface2). Internet
 is needed on first launch; later launches use the kagglehub cache.
 

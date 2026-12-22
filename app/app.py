@@ -7,7 +7,7 @@ Trois extracteurs (configures dans app_config.json) :
   - vggface2       : FaceNet InceptionResnetV1 (vggface2, v1), redimensionnement direct 160x160
 Contrat des modeles : entree [S,S] RGB [0,1] -> embedding 512-d (normalisation L2 appliquee dans embed()).
 Les modeles sont pris a cote de app.py s'ils y sont, sinon telecharges via kagglehub :
-mohamedaminelord/modeles-v2-securite-biometrique (v3) et mohamedaminelord/modele-onnx-securite-biometrique (v1).
+mohamedaminelord/modeles-arcface-securite-biometrique (v3) et mohamedaminelord/modele-onnx-securite-biometrique (v1).
 """
 import json
 import logging
@@ -23,7 +23,7 @@ logging.getLogger("kagglehub").setLevel(logging.ERROR)
 
 ROOT = Path(__file__).resolve().parent
 CONFIG_PATH = ROOT / "app_config.json"
-DATASET_V2 = "mohamedaminelord/modeles-v2-securite-biometrique"
+DATASET_V2 = "mohamedaminelord/modeles-arcface-securite-biometrique"
 DATASET_V1 = "mohamedaminelord/modele-onnx-securite-biometrique"
 ARC_DST = np.array([[38.2946, 51.6963], [73.5318, 51.5014], [56.0252, 71.7366],
                     [41.5493, 92.3655], [70.7299, 92.3655]], dtype=np.float64)
