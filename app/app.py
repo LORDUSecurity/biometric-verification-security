@@ -23,7 +23,7 @@ logging.getLogger("kagglehub").setLevel(logging.ERROR)
 
 ROOT = Path(__file__).resolve().parent
 CONFIG_PATH = ROOT / "app_config.json"
-DATASET_V2 = "mohamedaminelord/modeles-arcface-securite-biometrique"
+DATASET_V2 = "mohamedaminelord/modeles-arcface-securite-biometrique/versions/1"
 DATASET_V1 = "mohamedaminelord/modele-onnx-securite-biometrique"
 ARC_DST = np.array([[38.2946, 51.6963], [73.5318, 51.5014], [56.0252, 71.7366],
                     [41.5493, 92.3655], [70.7299, 92.3655]], dtype=np.float64)
