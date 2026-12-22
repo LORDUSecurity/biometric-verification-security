@@ -14,16 +14,16 @@
     ],
     "corruptions_appliquees_en_250x250_puis_alignement_gele": true,
     "theta_star_base": 0.2053,
-    "theta_star_c3": 0.4113,
-    "tau_base": 0.1254,
-    "tau_c3": 0.0713
+    "theta_star_c3": 0.4651,
+    "tau_base": 0.1325,
+    "tau_c3": 0.054
   },
   "modeles": {
     "arcface": {
       "label": "ArcFace base",
       "setup": {
         "theta_star": 0.2053,
-        "tau": 0.1254,
+        "tau": 0.1325,
         "n_sondes": 200,
         "n_sondes_evaluees": 199,
         "ASR_C0_clean": 0.0,
@@ -32,40 +32,16 @@
       "erreurs": {
         "test": {
           "sondes": 553,
-          "faux_rejets": 8,
-          "frr": 0.014466546112115732,
+          "faux_rejets": 1,
+          "frr": 0.0018083182640144665,
           "faux_acceptes": 65,
           "far": 0.0011872796682923265,
-          "identites_sans_faux_rejet": 92,
-          "identites_avec_faux_rejet": 8,
+          "identites_sans_faux_rejet": 99,
+          "identites_avec_faux_rejet": 1,
           "frr_mediane_par_identite": 0.0,
           "frr_max_identite": 0.16666666666666666
         },
         "pires_identites": [
-          {
-            "identite": "Tung Chee-hwa",
-            "sondes": 6,
-            "faux_rejets": 1,
-            "frr": 0.16666666666666666,
-            "score_min": -0.014658890971182378,
-            "score_moy": 0.603398963008153
-          },
-          {
-            "identite": "Richard Armitage",
-            "sondes": 6,
-            "faux_rejets": 1,
-            "frr": 0.16666666666666666,
-            "score_min": 0.038216394726143306,
-            "score_moy": 0.602718566485171
-          },
-          {
-            "identite": "Luiz Inacio Lula da Silva",
-            "sondes": 6,
-            "faux_rejets": 1,
-            "frr": 0.16666666666666666,
-            "score_min": -0.05610354552537057,
-            "score_moy": 0.6458279761975853
-          },
           {
             "identite": "Mahmoud Abbas",
             "sondes": 6,
@@ -73,79 +49,12 @@
             "frr": 0.16666666666666666,
             "score_min": 0.052085411202322476,
             "score_moy": 0.6163744211730343
-          },
-          {
-            "identite": "Ariel Sharon",
-            "sondes": 6,
-            "faux_rejets": 1,
-            "frr": 0.16666666666666666,
-            "score_min": 0.034494249991672915,
-            "score_moy": 0.662574823626548
-          },
-          {
-            "identite": "Eduardo Duhalde",
-            "sondes": 6,
-            "faux_rejets": 1,
-            "frr": 0.16666666666666666,
-            "score_min": -0.01819615809945098,
-            "score_moy": 0.6569489836277542
-          },
-          {
-            "identite": "Naji Sabri",
-            "sondes": 6,
-            "faux_rejets": 1,
-            "frr": 0.16666666666666666,
-            "score_min": 0.07288605854119387,
-            "score_moy": 0.6539448229951444
-          },
-          {
-            "identite": "Joe Lieberman",
-            "sondes": 6,
-            "faux_rejets": 1,
-            "frr": 0.16666666666666666,
-            "score_min": -0.06483917783300831,
-            "score_moy": 0.6413999793001182
           }
         ],
         "paires_genuines_plus_difficiles": [
           {
-            "identite": "Joe Lieberman",
-            "score": -0.06483917783300831,
-            "rejete": true
-          },
-          {
-            "identite": "Luiz Inacio Lula da Silva",
-            "score": -0.05610354552537057,
-            "rejete": true
-          },
-          {
-            "identite": "Eduardo Duhalde",
-            "score": -0.01819615809945098,
-            "rejete": true
-          },
-          {
-            "identite": "Tung Chee-hwa",
-            "score": -0.014658890971182378,
-            "rejete": true
-          },
-          {
-            "identite": "Ariel Sharon",
-            "score": 0.034494249991672915,
-            "rejete": true
-          },
-          {
-            "identite": "Richard Armitage",
-            "score": 0.038216394726143306,
-            "rejete": true
-          },
-          {
             "identite": "Mahmoud Abbas",
             "score": 0.052085411202322476,
-            "rejete": true
-          },
-          {
-            "identite": "Naji Sabri",
-            "score": 0.07288605854119387,
             "rejete": true
           },
           {
@@ -154,33 +63,68 @@
             "rejete": false
           },
           {
-            "identite": "Hans Blix",
-            "score": 0.29356663752194345,
-            "rejete": false
-          },
-          {
             "identite": "Jennifer Lopez",
             "score": 0.3544999225919147,
             "rejete": false
           },
           {
-            "identite": "Hans Blix",
-            "score": 0.40681921479575833,
+            "identite": "Michael Schumacher",
+            "score": 0.5078651311708869,
             "rejete": false
           },
           {
-            "identite": "Hans Blix",
-            "score": 0.41503092449366746,
+            "identite": "Naomi Watts",
+            "score": 0.5230870680102826,
             "rejete": false
           },
           {
-            "identite": "Hans Blix",
-            "score": 0.42327395181243066,
+            "identite": "Jason Kidd",
+            "score": 0.5249107851266174,
             "rejete": false
           },
           {
-            "identite": "Hans Blix",
-            "score": 0.44430509815918984,
+            "identite": "Britney Spears",
+            "score": 0.5358439684611995,
+            "rejete": false
+          },
+          {
+            "identite": "Rubens Barrichello",
+            "score": 0.5396943254556715,
+            "rejete": false
+          },
+          {
+            "identite": "Larry Brown",
+            "score": 0.5415392243496128,
+            "rejete": false
+          },
+          {
+            "identite": "Cameron Diaz",
+            "score": 0.551077136718146,
+            "rejete": false
+          },
+          {
+            "identite": "Lance Armstrong",
+            "score": 0.551825919733925,
+            "rejete": false
+          },
+          {
+            "identite": "Keanu Reeves",
+            "score": 0.5577504525030854,
+            "rejete": false
+          },
+          {
+            "identite": "Natalie Coughlin",
+            "score": 0.5612770603109654,
+            "rejete": false
+          },
+          {
+            "identite": "Keanu Reeves",
+            "score": 0.568941525409566,
+            "rejete": false
+          },
+          {
+            "identite": "Steven Spielberg",
+            "score": 0.5692888765828364,
             "rejete": false
           }
         ],
@@ -224,16 +168,6 @@
             "sonde": "Robert Redford",
             "gabarit": "Bill Clinton",
             "score": 0.2648042927794804
-          },
-          {
-            "sonde": "Elton John",
-            "gabarit": "Edmund Stoiber",
-            "score": 0.23676198484299987
-          },
-          {
-            "sonde": "Rubens Barrichello",
-            "gabarit": "Edmund Stoiber",
-            "score": 0.20700925625299943
           },
           {
             "sonde": "Rubens Barrichello",
@@ -306,6 +240,16 @@
             "score": 0.25110403941204873
           },
           {
+            "sonde": "Mohammed Al-Douri",
+            "gabarit": "Hans Blix",
+            "score": 0.20703008744266083
+          },
+          {
+            "sonde": "Mohammed Al-Douri",
+            "gabarit": "Hans Blix",
+            "score": 0.20927644128700335
+          },
+          {
             "sonde": "Britney Spears",
             "gabarit": "Cameron Diaz",
             "score": 0.21690386267612832
@@ -314,11 +258,6 @@
             "sonde": "Britney Spears",
             "gabarit": "Cameron Diaz",
             "score": 0.24427125299009012
-          },
-          {
-            "sonde": "Ariel Sharon",
-            "gabarit": "Fernando Henrique Cardoso",
-            "score": 0.23460866125240556
           },
           {
             "sonde": "Pedro Almodovar",
@@ -349,6 +288,11 @@
             "sonde": "Natalie Coughlin",
             "gabarit": "Sheryl Crow",
             "score": 0.22725583537668842
+          },
+          {
+            "sonde": "Luis Ernesto Derbez Bautista",
+            "gabarit": "George W Bush",
+            "score": 0.21089918971871946
           },
           {
             "sonde": "Luis Ernesto Derbez Bautista",
@@ -471,11 +415,6 @@
             "score": 0.3373168841364218
           },
           {
-            "sonde": "Joe Lieberman",
-            "gabarit": "Colin Powell",
-            "score": 0.7852095142410238
-          },
-          {
             "sonde": "Yasser Arafat",
             "gabarit": "Jose Manuel Durao Barroso",
             "score": 0.21202495762810397
@@ -494,6 +433,11 @@
             "sonde": "Yasser Arafat",
             "gabarit": "Jose Manuel Durao Barroso",
             "score": 0.2172276879328165
+          },
+          {
+            "sonde": "Paul Bremer",
+            "gabarit": "George W Bush",
+            "score": 0.21641765882314512
           },
           {
             "sonde": "Paul Bremer",
@@ -518,7 +462,6 @@
           "Kim Ryong-sung": 1,
           "Pedro Almodovar": 1,
           "Bill Clinton": 1,
-          "Edmund Stoiber": 2,
           "Charles Moose": 1,
           "Keanu Reeves": 3,
           "Nicole Kidman": 1,
@@ -529,20 +472,21 @@
           "Luis Ernesto Derbez Bautista": 1,
           "Larry Brown": 1,
           "Jennifer Lopez": 1,
-          "Fernando Henrique Cardoso": 6,
+          "Hans Blix": 2,
           "Yoko Ono": 2,
           "Colin Farrell": 2,
           "Naomi Watts": 1,
           "Sheryl Crow": 4,
+          "George W Bush": 2,
           "Luiz Inacio Lula da Silva": 2,
           "Saddam Hussein": 1,
+          "Fernando Henrique Cardoso": 5,
           "Ariel Sharon": 1,
           "John Edwards": 2,
           "Robert Redford": 1,
           "Justine Pasek": 2,
           "Eduardo Duhalde": 6,
           "Vojislav Kostunica": 1,
-          "Colin Powell": 1,
           "Jose Manuel Durao Barroso": 4,
           "Bill Simon": 1,
           "Gerhard Schroeder": 2
@@ -553,38 +497,36 @@
           "Gerhard Schroeder": 1,
           "Jose Serra": 1,
           "Robert Redford": 1,
-          "Elton John": 1,
-          "Rubens Barrichello": 2,
+          "Rubens Barrichello": 1,
           "Diana Krall": 1,
           "Colin Farrell": 3,
           "Naomi Watts": 5,
           "Hans Blix": 1,
           "Alvaro Uribe": 2,
           "Justine Pasek": 1,
+          "Mohammed Al-Douri": 2,
           "Britney Spears": 2,
-          "Ariel Sharon": 1,
           "Pedro Almodovar": 1,
           "Keanu Reeves": 2,
           "Natalie Coughlin": 3,
-          "Luis Ernesto Derbez Bautista": 1,
+          "Luis Ernesto Derbez Bautista": 2,
           "Kim Dae-jung": 2,
           "Eduardo Duhalde": 7,
           "William Ford Jr": 2,
           "Yoko Ono": 1,
           "Jennifer Lopez": 4,
           "Fernando Henrique Cardoso": 7,
-          "Joe Lieberman": 1,
           "Yasser Arafat": 4,
-          "Paul Bremer": 1,
+          "Paul Bremer": 2,
           "Kim Ryong-sung": 2
         },
         "score_gen_quantiles_test": {
-          "0.01": 0.04542828329375648,
-          "0.05": 0.5355238055656957,
-          "0.10": 0.6010142526358978,
-          "0.25": 0.6732421466789602,
-          "0.50": 0.7351781770141801,
-          "0.90": 0.8213556783826681
+          "0.01": 0.5305960404606,
+          "0.05": 0.599538610090322,
+          "0.10": 0.6401336349797438,
+          "0.25": 0.6882019867463571,
+          "0.50": 0.7411759826619011,
+          "0.90": 0.8219200572477858
         }
       },
       "naturel_vs_intentionnel": {
@@ -594,8 +536,8 @@
             "type": "reference",
             "ASR_C0": 0.0,
             "ASR_C1": 0.0,
-            "sim_moy": 0.0019,
-            "D_moy": 0.02,
+            "sim_moy": 0.0016,
+            "D_moy": 0.0198,
             "PSNR_dB": null
           },
           {
@@ -603,8 +545,8 @@
             "type": "naturel",
             "ASR_C0": 0.0,
             "ASR_C1": 0.0,
-            "sim_moy": 0.0031,
-            "D_moy": 0.0203,
+            "sim_moy": 0.0025,
+            "D_moy": 0.0201,
             "PSNR_dB": 35.06
           },
           {
@@ -612,8 +554,8 @@
             "type": "naturel",
             "ASR_C0": 0.0,
             "ASR_C1": 0.0,
-            "sim_moy": 0.0031,
-            "D_moy": 0.0212,
+            "sim_moy": 0.0027,
+            "D_moy": 0.021,
             "PSNR_dB": 30.38
           },
           {
@@ -621,8 +563,8 @@
             "type": "naturel",
             "ASR_C0": 0.0,
             "ASR_C1": 0.0,
-            "sim_moy": 0.0022,
-            "D_moy": 0.0208,
+            "sim_moy": 0.001,
+            "D_moy": 0.0204,
             "PSNR_dB": 26.93
           },
           {
@@ -630,7 +572,7 @@
             "type": "naturel",
             "ASR_C0": 0.0,
             "ASR_C1": 0.0,
-            "sim_moy": 0.0017,
+            "sim_moy": 0.0012,
             "D_moy": 0.0196,
             "PSNR_dB": 38.13
           },
@@ -639,8 +581,8 @@
             "type": "naturel",
             "ASR_C0": 0.0,
             "ASR_C1": 0.0,
-            "sim_moy": 0.0019,
-            "D_moy": 0.0195,
+            "sim_moy": 0.0014,
+            "D_moy": 0.0197,
             "PSNR_dB": 34.78
           },
           {
@@ -648,8 +590,8 @@
             "type": "naturel",
             "ASR_C0": 0.0,
             "ASR_C1": 0.0,
-            "sim_moy": 0.0017,
-            "D_moy": 0.0178,
+            "sim_moy": 0.0011,
+            "D_moy": 0.0179,
             "PSNR_dB": 35.18
           },
           {
@@ -657,7 +599,7 @@
             "type": "naturel",
             "ASR_C0": 0.0,
             "ASR_C1": 0.0,
-            "sim_moy": 0.0018,
+            "sim_moy": 0.0013,
             "D_moy": 0.018,
             "PSNR_dB": 34.59
           },
@@ -666,27 +608,27 @@
             "type": "naturel",
             "ASR_C0": 0.0,
             "ASR_C1": 0.0,
-            "sim_moy": 0.0022,
-            "D_moy": 0.0202,
+            "sim_moy": 0.0018,
+            "D_moy": 0.02,
             "PSNR_dB": 24.19
           },
           {
             "condition": "PGD-20 eps=8/255 (intentionnel)",
             "type": "intentionnel",
             "ASR_C0": 100.0,
-            "ASR_C1": 0.5,
-            "sim_moy": 0.8065,
-            "D_moy": 0.3639,
-            "PSNR_dB": 38.03
+            "ASR_C1": 0.0,
+            "sim_moy": 0.8091,
+            "D_moy": 0.3664,
+            "PSNR_dB": 37.92
           },
           {
             "condition": "EOT adaptatif eps=8/255 (intentionnel)",
             "type": "intentionnel",
             "ASR_C0": 100.0,
             "ASR_C1": 99.5,
-            "sim_moy": 0.7838,
-            "D_moy": 0.0617,
-            "PSNR_dB": 37.8
+            "sim_moy": 0.7867,
+            "D_moy": 0.0619,
+            "PSNR_dB": 37.69
           }
         ],
         "detecteur_D": {
@@ -694,60 +636,60 @@
             "AUC_D_pgd8_vs_naturel": 1.0,
             "detection_PGD8_a_1pct_fausse_alarme": 100.0,
             "PSNR_moy_naturel_dB": 35.06,
-            "ecart_PSNR_avec_PGD8_dB": 2.97,
-            "AUC_D_eot8_vs_naturel": 0.9627
+            "ecart_PSNR_avec_PGD8_dB": 2.85,
+            "AUC_D_eot8_vs_naturel": 0.9644
           },
           "Bruit gaussien sigma=8/255": {
             "AUC_D_pgd8_vs_naturel": 1.0,
             "detection_PGD8_a_1pct_fausse_alarme": 100.0,
             "PSNR_moy_naturel_dB": 30.38,
-            "ecart_PSNR_avec_PGD8_dB": 7.65,
-            "AUC_D_eot8_vs_naturel": 0.9639
+            "ecart_PSNR_avec_PGD8_dB": 7.54,
+            "AUC_D_eot8_vs_naturel": 0.9669
           },
           "Bruit gaussien sigma=12/255": {
             "AUC_D_pgd8_vs_naturel": 1.0,
             "detection_PGD8_a_1pct_fausse_alarme": 100.0,
             "PSNR_moy_naturel_dB": 26.93,
-            "ecart_PSNR_avec_PGD8_dB": 11.1,
-            "AUC_D_eot8_vs_naturel": 0.9582
+            "ecart_PSNR_avec_PGD8_dB": 10.99,
+            "AUC_D_eot8_vs_naturel": 0.9615
           },
           "JPEG qualite 60": {
             "AUC_D_pgd8_vs_naturel": 1.0,
             "detection_PGD8_a_1pct_fausse_alarme": 100.0,
             "PSNR_moy_naturel_dB": 38.13,
-            "ecart_PSNR_avec_PGD8_dB": 0.1,
-            "AUC_D_eot8_vs_naturel": 0.9666
+            "ecart_PSNR_avec_PGD8_dB": 0.21,
+            "AUC_D_eot8_vs_naturel": 0.9681
           },
           "JPEG qualite 30": {
             "AUC_D_pgd8_vs_naturel": 1.0,
             "detection_PGD8_a_1pct_fausse_alarme": 100.0,
             "PSNR_moy_naturel_dB": 34.78,
-            "ecart_PSNR_avec_PGD8_dB": 3.24,
-            "AUC_D_eot8_vs_naturel": 0.9654
+            "ecart_PSNR_avec_PGD8_dB": 3.13,
+            "AUC_D_eot8_vs_naturel": 0.9658
           },
           "Flou gaussien sigma=1.0": {
             "AUC_D_pgd8_vs_naturel": 1.0,
             "detection_PGD8_a_1pct_fausse_alarme": 100.0,
             "PSNR_moy_naturel_dB": 35.18,
-            "ecart_PSNR_avec_PGD8_dB": 2.85,
-            "AUC_D_eot8_vs_naturel": 0.9734
+            "ecart_PSNR_avec_PGD8_dB": 2.74,
+            "AUC_D_eot8_vs_naturel": 0.9751
           },
           "Sous-echantillonnage x2": {
             "AUC_D_pgd8_vs_naturel": 1.0,
             "detection_PGD8_a_1pct_fausse_alarme": 100.0,
             "PSNR_moy_naturel_dB": 34.59,
-            "ecart_PSNR_avec_PGD8_dB": 3.44,
-            "AUC_D_eot8_vs_naturel": 0.9723
+            "ecart_PSNR_avec_PGD8_dB": 3.33,
+            "AUC_D_eot8_vs_naturel": 0.9741
           },
           "Luminosite x1.15": {
             "AUC_D_pgd8_vs_naturel": 1.0,
             "detection_PGD8_a_1pct_fausse_alarme": 100.0,
             "PSNR_moy_naturel_dB": 24.19,
-            "ecart_PSNR_avec_PGD8_dB": 13.84,
-            "AUC_D_eot8_vs_naturel": 0.9621
+            "ecart_PSNR_avec_PGD8_dB": 13.73,
+            "AUC_D_eot8_vs_naturel": 0.9641
           },
           "_intentionnel_PGD8_vs_EOT8": {
-            "AUC_D": 0.9989
+            "AUC_D": 1.0
           }
         }
       }
@@ -755,888 +697,415 @@
     "c3": {
       "label": "C3 robuste",
       "setup": {
-        "theta_star": 0.4113,
-        "tau": 0.0713,
+        "theta_star": 0.4651,
+        "tau": 0.054,
         "n_sondes": 200,
-        "n_sondes_evaluees": 199,
+        "n_sondes_evaluees": 200,
         "ASR_C0_clean": 0.0,
         "ASR_C1_clean": 0.0
       },
       "erreurs": {
         "test": {
           "sondes": 553,
-          "faux_rejets": 12,
-          "frr": 0.0216998191681736,
-          "faux_acceptes": 120,
-          "far": 0.0021919009260781414,
-          "identites_sans_faux_rejet": 89,
-          "identites_avec_faux_rejet": 11,
+          "faux_rejets": 19,
+          "frr": 0.034358047016274866,
+          "faux_acceptes": 33,
+          "far": 0.0006027727546714888,
+          "identites_sans_faux_rejet": 83,
+          "identites_avec_faux_rejet": 17,
           "frr_mediane_par_identite": 0.0,
           "frr_max_identite": 0.3333333333333333
         },
         "pires_identites": [
           {
-            "identite": "Hans Blix",
+            "identite": "Nicole Kidman",
             "sondes": 6,
             "faux_rejets": 2,
             "frr": 0.3333333333333333,
-            "score_min": 0.3551890512802798,
-            "score_moy": 0.4326212263180175
+            "score_min": 0.24312658894589312,
+            "score_moy": 0.5717863258729764
           },
           {
-            "identite": "Tung Chee-hwa",
+            "identite": "Keanu Reeves",
+            "sondes": 6,
+            "faux_rejets": 2,
+            "frr": 0.3333333333333333,
+            "score_min": 0.4316656680924351,
+            "score_moy": 0.6486466710874713
+          },
+          {
+            "identite": "Dennis Hastert",
+            "sondes": 4,
+            "faux_rejets": 1,
+            "frr": 0.25,
+            "score_min": 0.4447048064177381,
+            "score_moy": 0.6737945474005712
+          },
+          {
+            "identite": "Natalie Coughlin",
+            "sondes": 4,
+            "faux_rejets": 1,
+            "frr": 0.25,
+            "score_min": 0.41981725840524675,
+            "score_moy": 0.6896136870297174
+          },
+          {
+            "identite": "William Donaldson",
+            "sondes": 5,
+            "faux_rejets": 1,
+            "frr": 0.2,
+            "score_min": 0.4649063296154146,
+            "score_moy": 0.59227107669939
+          },
+          {
+            "identite": "Justine Pasek",
+            "sondes": 5,
+            "faux_rejets": 1,
+            "frr": 0.2,
+            "score_min": 0.4285582047882077,
+            "score_moy": 0.6957380344365898
+          },
+          {
+            "identite": "John Travolta",
+            "sondes": 5,
+            "faux_rejets": 1,
+            "frr": 0.2,
+            "score_min": 0.43916031736721656,
+            "score_moy": 0.5914271180138126
+          },
+          {
+            "identite": "Silvio Berlusconi",
             "sondes": 6,
             "faux_rejets": 1,
             "frr": 0.16666666666666666,
-            "score_min": 0.06427350875696872,
-            "score_moy": 0.6040150464322537
+            "score_min": 0.4647252356207255,
+            "score_moy": 0.5823370388271205
           },
           {
-            "identite": "Richard Armitage",
+            "identite": "Robert Redford",
             "sondes": 6,
             "faux_rejets": 1,
             "frr": 0.16666666666666666,
-            "score_min": 0.21229117655881305,
-            "score_moy": 0.602860012420914
+            "score_min": 0.43802954958891693,
+            "score_moy": 0.5976548518826834
           },
           {
-            "identite": "Nicole Kidman",
+            "identite": "Rubens Barrichello",
             "sondes": 6,
             "faux_rejets": 1,
             "frr": 0.16666666666666666,
-            "score_min": 0.21646959534317978,
-            "score_moy": 0.6016771544926279
+            "score_min": 0.44654322688538384,
+            "score_moy": 0.5729272293612722
           },
           {
-            "identite": "Luiz Inacio Lula da Silva",
+            "identite": "Naomi Watts",
             "sondes": 6,
             "faux_rejets": 1,
             "frr": 0.16666666666666666,
-            "score_min": 0.08285342504323057,
-            "score_moy": 0.6883329423336223
+            "score_min": 0.4397800902443359,
+            "score_moy": 0.6456579936276977
           },
           {
-            "identite": "Mahmoud Abbas",
+            "identite": "Ralf Schumacher",
             "sondes": 6,
             "faux_rejets": 1,
             "frr": 0.16666666666666666,
-            "score_min": 0.13429642814303244,
-            "score_moy": 0.6901969140264113
-          },
-          {
-            "identite": "Ariel Sharon",
-            "sondes": 6,
-            "faux_rejets": 1,
-            "frr": 0.16666666666666666,
-            "score_min": 0.12430304977082517,
-            "score_moy": 0.6925087671605623
-          },
-          {
-            "identite": "Eduardo Duhalde",
-            "sondes": 6,
-            "faux_rejets": 1,
-            "frr": 0.16666666666666666,
-            "score_min": 0.06980560047440276,
-            "score_moy": 0.6140036184467249
-          },
-          {
-            "identite": "Naji Sabri",
-            "sondes": 6,
-            "faux_rejets": 1,
-            "frr": 0.16666666666666666,
-            "score_min": 0.3294049450532166,
-            "score_moy": 0.7510969423033838
-          },
-          {
-            "identite": "Jennifer Lopez",
-            "sondes": 6,
-            "faux_rejets": 1,
-            "frr": 0.16666666666666666,
-            "score_min": 0.37412497104532894,
-            "score_moy": 0.5707721813764541
-          },
-          {
-            "identite": "Joe Lieberman",
-            "sondes": 6,
-            "faux_rejets": 1,
-            "frr": 0.16666666666666666,
-            "score_min": 0.1635032505906702,
-            "score_moy": 0.6497999093874888
+            "score_min": 0.4281863587936505,
+            "score_moy": 0.579471652284061
           }
         ],
         "paires_genuines_plus_difficiles": [
           {
-            "identite": "Tung Chee-hwa",
-            "score": 0.06427350875696872,
-            "rejete": true
-          },
-          {
-            "identite": "Eduardo Duhalde",
-            "score": 0.06980560047440276,
-            "rejete": true
-          },
-          {
-            "identite": "Luiz Inacio Lula da Silva",
-            "score": 0.08285342504323057,
-            "rejete": true
-          },
-          {
-            "identite": "Ariel Sharon",
-            "score": 0.12430304977082517,
-            "rejete": true
-          },
-          {
             "identite": "Mahmoud Abbas",
-            "score": 0.13429642814303244,
-            "rejete": true
-          },
-          {
-            "identite": "Joe Lieberman",
-            "score": 0.1635032505906702,
-            "rejete": true
-          },
-          {
-            "identite": "Richard Armitage",
-            "score": 0.21229117655881305,
+            "score": 0.08593946970774917,
             "rejete": true
           },
           {
             "identite": "Nicole Kidman",
-            "score": 0.21646959534317978,
+            "score": 0.24312658894589312,
             "rejete": true
           },
           {
-            "identite": "Naji Sabri",
-            "score": 0.3294049450532166,
+            "identite": "Natalie Coughlin",
+            "score": 0.41981725840524675,
             "rejete": true
           },
           {
-            "identite": "Hans Blix",
-            "score": 0.3551890512802798,
+            "identite": "Richard Armitage",
+            "score": 0.42041257076163363,
+            "rejete": true
+          },
+          {
+            "identite": "Ralf Schumacher",
+            "score": 0.4281863587936505,
+            "rejete": true
+          },
+          {
+            "identite": "Justine Pasek",
+            "score": 0.4285582047882077,
+            "rejete": true
+          },
+          {
+            "identite": "Keanu Reeves",
+            "score": 0.4316656680924351,
+            "rejete": true
+          },
+          {
+            "identite": "Keanu Reeves",
+            "score": 0.43290761664130567,
+            "rejete": true
+          },
+          {
+            "identite": "Robert Redford",
+            "score": 0.43802954958891693,
+            "rejete": true
+          },
+          {
+            "identite": "John Travolta",
+            "score": 0.43916031736721656,
+            "rejete": true
+          },
+          {
+            "identite": "Naomi Watts",
+            "score": 0.4397800902443359,
             "rejete": true
           },
           {
             "identite": "Jennifer Lopez",
-            "score": 0.37412497104532894,
+            "score": 0.44455413767873864,
             "rejete": true
           },
           {
-            "identite": "Hans Blix",
-            "score": 0.39815283046624717,
+            "identite": "Dennis Hastert",
+            "score": 0.4447048064177381,
             "rejete": true
           },
           {
-            "identite": "Hans Blix",
-            "score": 0.41505549380311,
-            "rejete": false
+            "identite": "Rubens Barrichello",
+            "score": 0.44654322688538384,
+            "rejete": true
           },
           {
-            "identite": "Hans Blix",
-            "score": 0.4425411675442721,
-            "rejete": false
-          },
-          {
-            "identite": "Naomi Watts",
-            "score": 0.46000239304411883,
-            "rejete": false
+            "identite": "Nicole Kidman",
+            "score": 0.45274958064001625,
+            "rejete": true
           }
         ],
         "faux_acceptes": [
           {
-            "sonde": "Ben Affleck",
-            "gabarit": "Valentino Rossi",
-            "score": 0.4300602241534659
-          },
-          {
-            "sonde": "Ben Affleck",
-            "gabarit": "Valentino Rossi",
-            "score": 0.41937387508945434
-          },
-          {
-            "sonde": "Gwyneth Paltrow",
-            "gabarit": "Cameron Diaz",
-            "score": 0.41349191079316194
-          },
-          {
-            "sonde": "Gwyneth Paltrow",
-            "gabarit": "Britney Spears",
-            "score": 0.4141615142203936
-          },
-          {
-            "sonde": "Gwyneth Paltrow",
-            "gabarit": "Jennifer Lopez",
-            "score": 0.4165704567291547
-          },
-          {
             "sonde": "Cameron Diaz",
-            "gabarit": "Naomi Watts",
-            "score": 0.4190190226193231
+            "gabarit": "Britney Spears",
+            "score": 0.48757230452778566
           },
           {
             "sonde": "Cameron Diaz",
             "gabarit": "Britney Spears",
-            "score": 0.4279268445866392
-          },
-          {
-            "sonde": "Cameron Diaz",
-            "gabarit": "Britney Spears",
-            "score": 0.48274520994251796
-          },
-          {
-            "sonde": "Cameron Diaz",
-            "gabarit": "Naomi Watts",
-            "score": 0.41237072181320045
-          },
-          {
-            "sonde": "Cameron Diaz",
-            "gabarit": "Britney Spears",
-            "score": 0.5210917662407473
-          },
-          {
-            "sonde": "Steve Lavin",
-            "gabarit": "Ben Affleck",
-            "score": 0.41263670146707454
-          },
-          {
-            "sonde": "Steve Lavin",
-            "gabarit": "Lucio Gutierrez",
-            "score": 0.41186756593993235
+            "score": 0.4902802356864249
           },
           {
             "sonde": "Serena Williams",
             "gabarit": "Charles Moose",
-            "score": 0.45860727214491204
+            "score": 0.5009388089115256
           },
           {
             "sonde": "Serena Williams",
             "gabarit": "Charles Moose",
-            "score": 0.4783590274333659
-          },
-          {
-            "sonde": "Serena Williams",
-            "gabarit": "Charles Moose",
-            "score": 0.46732165596651776
-          },
-          {
-            "sonde": "Serena Williams",
-            "gabarit": "Charles Moose",
-            "score": 0.44260595894176535
-          },
-          {
-            "sonde": "Serena Williams",
-            "gabarit": "Charles Moose",
-            "score": 0.42166645369907835
+            "score": 0.510201280497564
           },
           {
             "sonde": "Jose Serra",
             "gabarit": "John Negroponte",
-            "score": 0.44752513657013915
+            "score": 0.4818632711340504
           },
           {
             "sonde": "Jose Serra",
-            "gabarit": "Vojislav Kostunica",
-            "score": 0.41263503175624217
+            "gabarit": "John Negroponte",
+            "score": 0.4680025899890818
           },
           {
-            "sonde": "Robert De Niro",
-            "gabarit": "Steven Spielberg",
-            "score": 0.44755662734947743
-          },
-          {
-            "sonde": "Robert De Niro",
-            "gabarit": "Pervez Musharraf",
-            "score": 0.487340690978053
+            "sonde": "Jose Serra",
+            "gabarit": "John Negroponte",
+            "score": 0.4713048108107629
           },
           {
             "sonde": "Jacques Chirac",
             "gabarit": "Jeremy Greenstock",
-            "score": 0.44863538643653406
-          },
-          {
-            "sonde": "Jacques Chirac",
-            "gabarit": "Jeremy Greenstock",
-            "score": 0.45369304816266276
-          },
-          {
-            "sonde": "Jacques Chirac",
-            "gabarit": "Jeremy Greenstock",
-            "score": 0.45920468159003036
-          },
-          {
-            "sonde": "Julie Gerberding",
-            "gabarit": "Diana Krall",
-            "score": 0.414368707224586
+            "score": 0.4904938204211906
           },
           {
             "sonde": "Robert Redford",
             "gabarit": "John Edwards",
-            "score": 0.41801935920375033
-          },
-          {
-            "sonde": "Robert Redford",
-            "gabarit": "Bill Simon",
-            "score": 0.45589141877637884
-          },
-          {
-            "sonde": "Elton John",
-            "gabarit": "Edmund Stoiber",
-            "score": 0.4476534473155891
-          },
-          {
-            "sonde": "Hugo Chavez",
-            "gabarit": "Lucio Gutierrez",
-            "score": 0.45915017858756524
-          },
-          {
-            "sonde": "Hugo Chavez",
-            "gabarit": "Lucio Gutierrez",
-            "score": 0.4116010166522399
-          },
-          {
-            "sonde": "Hugo Chavez",
-            "gabarit": "Jose Manuel Durao Barroso",
-            "score": 0.41470809295710276
-          },
-          {
-            "sonde": "Hugo Chavez",
-            "gabarit": "Jose Manuel Durao Barroso",
-            "score": 0.4173927215356563
-          },
-          {
-            "sonde": "Diana Krall",
-            "gabarit": "Britney Spears",
-            "score": 0.4396995414834308
+            "score": 0.48006416463274043
           },
           {
             "sonde": "Diana Krall",
             "gabarit": "Julie Gerberding",
-            "score": 0.4513716073639068
-          },
-          {
-            "sonde": "Diana Krall",
-            "gabarit": "Julie Gerberding",
-            "score": 0.4377986839156708
-          },
-          {
-            "sonde": "Colin Farrell",
-            "gabarit": "Pete Sampras",
-            "score": 0.42803101458195103
-          },
-          {
-            "sonde": "Naomi Watts",
-            "gabarit": "Nicole Kidman",
-            "score": 0.4583801426194643
+            "score": 0.48083427506870124
           },
           {
             "sonde": "Naomi Watts",
             "gabarit": "Britney Spears",
-            "score": 0.45807953026705556
+            "score": 0.5018847273120638
+          },
+          {
+            "sonde": "Naomi Watts",
+            "gabarit": "Nicole Kidman",
+            "score": 0.4794937152864177
           },
           {
             "sonde": "Naomi Watts",
             "gabarit": "Cameron Diaz",
-            "score": 0.4165997892378921
+            "score": 0.5098997929628215
           },
           {
-            "sonde": "Naomi Watts",
-            "gabarit": "Nicole Kidman",
-            "score": 0.48374019541441393
+            "sonde": "Richard Armitage",
+            "gabarit": "Mohammed Al-Douri",
+            "score": 0.47778396835078585
           },
           {
-            "sonde": "Naomi Watts",
-            "gabarit": "Nicole Kidman",
-            "score": 0.4591397999183495
+            "sonde": "Richard Armitage",
+            "gabarit": "Michael Schumacher",
+            "score": 0.4872554663532223
           },
           {
-            "sonde": "Naomi Watts",
-            "gabarit": "Sheryl Crow",
-            "score": 0.4122678524108695
-          },
-          {
-            "sonde": "Naomi Watts",
-            "gabarit": "Britney Spears",
-            "score": 0.48411450146796875
-          },
-          {
-            "sonde": "Naomi Watts",
-            "gabarit": "Cameron Diaz",
-            "score": 0.4600540040137485
-          },
-          {
-            "sonde": "Naomi Watts",
-            "gabarit": "Nicole Kidman",
-            "score": 0.4882878843321913
-          },
-          {
-            "sonde": "Naomi Watts",
-            "gabarit": "Britney Spears",
-            "score": 0.4557618702715731
-          },
-          {
-            "sonde": "Saddam Hussein",
-            "gabarit": "Naji Sabri",
-            "score": 0.4320410813713129
-          },
-          {
-            "sonde": "Tang Jiaxuan",
-            "gabarit": "Thaksin Shinawatra",
-            "score": 0.44597500183235944
-          },
-          {
-            "sonde": "Charles Moose",
-            "gabarit": "Serena Williams",
-            "score": 0.4394262343320524
-          },
-          {
-            "sonde": "Charles Moose",
-            "gabarit": "Serena Williams",
-            "score": 0.4145768082841388
-          },
-          {
-            "sonde": "Charles Moose",
-            "gabarit": "Serena Williams",
-            "score": 0.4584827430844899
-          },
-          {
-            "sonde": "Joschka Fischer",
-            "gabarit": "Bill Gates",
-            "score": 0.42099335087666606
-          },
-          {
-            "sonde": "Joschka Fischer",
-            "gabarit": "Dennis Hastert",
-            "score": 0.4608873697273542
-          },
-          {
-            "sonde": "Bill Gates",
-            "gabarit": "Bill Simon",
-            "score": 0.44776351454091373
-          },
-          {
-            "sonde": "Sheryl Crow",
-            "gabarit": "Jennifer Lopez",
-            "score": 0.4999173547130149
-          },
-          {
-            "sonde": "Sheryl Crow",
-            "gabarit": "Jennifer Lopez",
-            "score": 0.47875842474300667
-          },
-          {
-            "sonde": "Sheryl Crow",
-            "gabarit": "Jennifer Lopez",
-            "score": 0.4468218502003101
-          },
-          {
-            "sonde": "Sheryl Crow",
-            "gabarit": "Naomi Watts",
-            "score": 0.4330658789433192
-          },
-          {
-            "sonde": "Sheryl Crow",
+            "sonde": "Hillary Clinton",
             "gabarit": "Natalie Coughlin",
-            "score": 0.4278004136333192
+            "score": 0.4803028359831767
           },
           {
             "sonde": "Sheryl Crow",
             "gabarit": "Jennifer Lopez",
-            "score": 0.4505232987850992
+            "score": 0.5219962740354925
           },
           {
-            "sonde": "Justin Timberlake",
-            "gabarit": "Ralf Schumacher",
-            "score": 0.4197313412887812
+            "sonde": "Sheryl Crow",
+            "gabarit": "Jennifer Lopez",
+            "score": 0.4862018663839036
+          },
+          {
+            "sonde": "Sheryl Crow",
+            "gabarit": "Hillary Clinton",
+            "score": 0.4914375039472204
+          },
+          {
+            "sonde": "Sheryl Crow",
+            "gabarit": "Jennifer Lopez",
+            "score": 0.47864678274702244
           },
           {
             "sonde": "Gonzalo Sanchez de Lozada",
             "gabarit": "Fernando Henrique Cardoso",
-            "score": 0.4665550805297423
-          },
-          {
-            "sonde": "Justine Pasek",
-            "gabarit": "Gwyneth Paltrow",
-            "score": 0.44426248125334095
-          },
-          {
-            "sonde": "Gunter Pleuger",
-            "gabarit": "Naji Sabri",
-            "score": 0.4174974898211278
+            "score": 0.4808233753079394
           },
           {
             "sonde": "Gunter Pleuger",
             "gabarit": "David Wells",
-            "score": 0.4871111497511851
+            "score": 0.5280685938515167
           },
           {
-            "sonde": "Gunter Pleuger",
-            "gabarit": "Naji Sabri",
-            "score": 0.5133925286445358
-          },
-          {
-            "sonde": "Gunter Pleuger",
-            "gabarit": "Naji Sabri",
-            "score": 0.4158125563063335
-          },
-          {
-            "sonde": "Gunter Pleuger",
-            "gabarit": "Naji Sabri",
-            "score": 0.482234885374202
+            "sonde": "Nicole Kidman",
+            "gabarit": "Cameron Diaz",
+            "score": 0.48023771853038294
           },
           {
             "sonde": "Nicole Kidman",
             "gabarit": "Naomi Watts",
-            "score": 0.43794935693842635
-          },
-          {
-            "sonde": "Nicole Kidman",
-            "gabarit": "Julie Gerberding",
-            "score": 0.4385706568309814
-          },
-          {
-            "sonde": "Nicole Kidman",
-            "gabarit": "Naomi Watts",
-            "score": 0.4788301045777811
-          },
-          {
-            "sonde": "Nicole Kidman",
-            "gabarit": "Naomi Watts",
-            "score": 0.4354605247224563
-          },
-          {
-            "sonde": "Britney Spears",
-            "gabarit": "Diana Krall",
-            "score": 0.43923246680083405
-          },
-          {
-            "sonde": "Britney Spears",
-            "gabarit": "Naomi Watts",
-            "score": 0.4128393986936551
+            "score": 0.48393891888776985
           },
           {
             "sonde": "Britney Spears",
             "gabarit": "Cameron Diaz",
-            "score": 0.4405040954765206
-          },
-          {
-            "sonde": "Britney Spears",
-            "gabarit": "Diana Krall",
-            "score": 0.466113969407779
-          },
-          {
-            "sonde": "Britney Spears",
-            "gabarit": "Naomi Watts",
-            "score": 0.5093277328540137
+            "score": 0.5058073247426054
           },
           {
             "sonde": "Britney Spears",
             "gabarit": "Cameron Diaz",
-            "score": 0.4598408035336483
-          },
-          {
-            "sonde": "Britney Spears",
-            "gabarit": "Naomi Watts",
-            "score": 0.46347484925507676
-          },
-          {
-            "sonde": "Britney Spears",
-            "gabarit": "Nicole Kidman",
-            "score": 0.45104329855172354
+            "score": 0.4999116936974241
           },
           {
             "sonde": "Britney Spears",
             "gabarit": "Cameron Diaz",
-            "score": 0.43243935277875467
-          },
-          {
-            "sonde": "Britney Spears",
-            "gabarit": "Naomi Watts",
-            "score": 0.5713822374360393
-          },
-          {
-            "sonde": "Britney Spears",
-            "gabarit": "Nicole Kidman",
-            "score": 0.4506754806503972
-          },
-          {
-            "sonde": "Britney Spears",
-            "gabarit": "Cameron Diaz",
-            "score": 0.5126634701429612
-          },
-          {
-            "sonde": "Britney Spears",
-            "gabarit": "Julie Gerberding",
-            "score": 0.41642667440826064
-          },
-          {
-            "sonde": "Britney Spears",
-            "gabarit": "Naomi Watts",
-            "score": 0.47579569795972
-          },
-          {
-            "sonde": "Britney Spears",
-            "gabarit": "Cameron Diaz",
-            "score": 0.5399896761553068
-          },
-          {
-            "sonde": "Britney Spears",
-            "gabarit": "Naomi Watts",
-            "score": 0.468357954462045
-          },
-          {
-            "sonde": "Jeremy Greenstock",
-            "gabarit": "Jacques Chirac",
-            "score": 0.44555980399413253
-          },
-          {
-            "sonde": "Jeremy Greenstock",
-            "gabarit": "Jacques Chirac",
-            "score": 0.4235188024789797
-          },
-          {
-            "sonde": "Jeremy Greenstock",
-            "gabarit": "Jacques Chirac",
-            "score": 0.4295016361876994
-          },
-          {
-            "sonde": "Pervez Musharraf",
-            "gabarit": "Lucio Gutierrez",
-            "score": 0.4162332033216238
-          },
-          {
-            "sonde": "Pervez Musharraf",
-            "gabarit": "Lucio Gutierrez",
-            "score": 0.4289668253632356
-          },
-          {
-            "sonde": "Pervez Musharraf",
-            "gabarit": "Lucio Gutierrez",
-            "score": 0.41157417710148325
-          },
-          {
-            "sonde": "Mahmoud Abbas",
-            "gabarit": "David Wells",
-            "score": 0.46801687123393476
+            "score": 0.554779575628761
           },
           {
             "sonde": "Ariel Sharon",
-            "gabarit": "Alvaro Uribe",
-            "score": 0.4237081529209451
+            "gabarit": "Edmund Stoiber",
+            "score": 0.4717725167173916
           },
           {
-            "sonde": "Pedro Almodovar",
-            "gabarit": "Bill Gates",
-            "score": 0.4328916515974275
+            "sonde": "Ariel Sharon",
+            "gabarit": "Edmund Stoiber",
+            "score": 0.47029194302140476
           },
           {
-            "sonde": "Lucio Gutierrez",
-            "gabarit": "Hugo Chavez",
-            "score": 0.41476118957317276
-          },
-          {
-            "sonde": "Lucio Gutierrez",
-            "gabarit": "Binyamin Ben-Eliezer",
-            "score": 0.46234860030749775
-          },
-          {
-            "sonde": "Lucio Gutierrez",
-            "gabarit": "Hugo Chavez",
-            "score": 0.43057338469406675
-          },
-          {
-            "sonde": "Lucio Gutierrez",
-            "gabarit": "Binyamin Ben-Eliezer",
-            "score": 0.4596761772352279
-          },
-          {
-            "sonde": "Lucio Gutierrez",
-            "gabarit": "Marco Antonio Barrera",
-            "score": 0.46774027664140433
-          },
-          {
-            "sonde": "Lucio Gutierrez",
-            "gabarit": "Binyamin Ben-Eliezer",
-            "score": 0.4236286610090223
-          },
-          {
-            "sonde": "Natalie Coughlin",
-            "gabarit": "Sheryl Crow",
-            "score": 0.4850089887015018
-          },
-          {
-            "sonde": "Natalie Coughlin",
-            "gabarit": "Sheryl Crow",
-            "score": 0.48393273115673163
-          },
-          {
-            "sonde": "Marco Antonio Barrera",
-            "gabarit": "Lucio Gutierrez",
-            "score": 0.41455799607101956
-          },
-          {
-            "sonde": "Marco Antonio Barrera",
-            "gabarit": "Lucio Gutierrez",
-            "score": 0.43071619135869377
-          },
-          {
-            "sonde": "Vojislav Kostunica",
-            "gabarit": "Bill Simon",
-            "score": 0.4251662949172458
-          },
-          {
-            "sonde": "Albert Costa",
-            "gabarit": "Valentino Rossi",
-            "score": 0.41351260566168235
-          },
-          {
-            "sonde": "Eduardo Duhalde",
-            "gabarit": "Robert De Niro",
-            "score": 0.4551576331178579
-          },
-          {
-            "sonde": "Naji Sabri",
-            "gabarit": "Gunter Pleuger",
-            "score": 0.4999101394265547
-          },
-          {
-            "sonde": "Naji Sabri",
-            "gabarit": "Gunter Pleuger",
-            "score": 0.4724384462376816
-          },
-          {
-            "sonde": "Naji Sabri",
-            "gabarit": "Gunter Pleuger",
-            "score": 0.5048140062057809
-          },
-          {
-            "sonde": "Naji Sabri",
-            "gabarit": "Gunter Pleuger",
-            "score": 0.503744795352103
-          },
-          {
-            "sonde": "Naji Sabri",
-            "gabarit": "Gunter Pleuger",
-            "score": 0.4731795812777537
+            "sonde": "Heizo Takenaka",
+            "gabarit": "Kim Ryong-sung",
+            "score": 0.4661246388701886
           },
           {
             "sonde": "Jennifer Lopez",
             "gabarit": "Sheryl Crow",
-            "score": 0.4771001149319096
+            "score": 0.49987716714396174
+          },
+          {
+            "sonde": "Jennifer Lopez",
+            "gabarit": "Gloria Macapagal Arroyo",
+            "score": 0.4924822103571573
           },
           {
             "sonde": "Jennifer Lopez",
             "gabarit": "Sheryl Crow",
-            "score": 0.5729793216146712
-          },
-          {
-            "sonde": "Jennifer Lopez",
-            "gabarit": "Natalie Coughlin",
-            "score": 0.45966050262086633
-          },
-          {
-            "sonde": "Fernando Henrique Cardoso",
-            "gabarit": "Eduardo Duhalde",
-            "score": 0.4286566793771422
-          },
-          {
-            "sonde": "Joe Lieberman",
-            "gabarit": "Colin Powell",
-            "score": 0.7237339011159792
+            "score": 0.562704315755018
           }
         ],
         "faux_acceptes_par_gabarit": {
-          "Valentino Rossi": 3,
-          "Cameron Diaz": 8,
-          "Britney Spears": 8,
-          "Jennifer Lopez": 5,
-          "Naomi Watts": 12,
-          "Ben Affleck": 1,
-          "Lucio Gutierrez": 8,
-          "Charles Moose": 5,
-          "John Negroponte": 1,
-          "Vojislav Kostunica": 1,
-          "Steven Spielberg": 1,
-          "Pervez Musharraf": 1,
-          "Jeremy Greenstock": 3,
-          "Diana Krall": 3,
+          "Britney Spears": 3,
+          "Charles Moose": 2,
+          "John Negroponte": 3,
+          "Jeremy Greenstock": 1,
           "John Edwards": 1,
-          "Bill Simon": 3,
-          "Edmund Stoiber": 1,
-          "Jose Manuel Durao Barroso": 2,
-          "Julie Gerberding": 4,
-          "Pete Sampras": 1,
-          "Nicole Kidman": 6,
-          "Sheryl Crow": 5,
-          "Naji Sabri": 5,
-          "Thaksin Shinawatra": 1,
-          "Serena Williams": 3,
-          "Bill Gates": 2,
-          "Dennis Hastert": 1,
-          "Natalie Coughlin": 2,
-          "Ralf Schumacher": 1,
+          "Julie Gerberding": 1,
+          "Nicole Kidman": 1,
+          "Cameron Diaz": 5,
+          "Mohammed Al-Douri": 1,
+          "Michael Schumacher": 1,
+          "Natalie Coughlin": 1,
+          "Jennifer Lopez": 3,
+          "Hillary Clinton": 1,
           "Fernando Henrique Cardoso": 1,
-          "Gwyneth Paltrow": 1,
-          "David Wells": 2,
-          "Jacques Chirac": 3,
-          "Alvaro Uribe": 1,
-          "Hugo Chavez": 2,
-          "Binyamin Ben-Eliezer": 3,
-          "Marco Antonio Barrera": 1,
-          "Robert De Niro": 1,
-          "Gunter Pleuger": 5,
-          "Eduardo Duhalde": 1,
-          "Colin Powell": 1
+          "David Wells": 1,
+          "Naomi Watts": 1,
+          "Edmund Stoiber": 2,
+          "Kim Ryong-sung": 1,
+          "Sheryl Crow": 2,
+          "Gloria Macapagal Arroyo": 1
         },
         "faux_acceptes_par_sonde": {
-          "Ben Affleck": 2,
-          "Gwyneth Paltrow": 3,
-          "Cameron Diaz": 5,
-          "Steve Lavin": 2,
-          "Serena Williams": 5,
-          "Jose Serra": 2,
-          "Robert De Niro": 2,
-          "Jacques Chirac": 3,
-          "Julie Gerberding": 1,
-          "Robert Redford": 2,
-          "Elton John": 1,
-          "Hugo Chavez": 4,
-          "Diana Krall": 3,
-          "Colin Farrell": 1,
-          "Naomi Watts": 10,
-          "Saddam Hussein": 1,
-          "Tang Jiaxuan": 1,
-          "Charles Moose": 3,
-          "Joschka Fischer": 2,
-          "Bill Gates": 1,
-          "Sheryl Crow": 6,
-          "Justin Timberlake": 1,
+          "Cameron Diaz": 2,
+          "Serena Williams": 2,
+          "Jose Serra": 3,
+          "Jacques Chirac": 1,
+          "Robert Redford": 1,
+          "Diana Krall": 1,
+          "Naomi Watts": 3,
+          "Richard Armitage": 2,
+          "Hillary Clinton": 1,
+          "Sheryl Crow": 4,
           "Gonzalo Sanchez de Lozada": 1,
-          "Justine Pasek": 1,
-          "Gunter Pleuger": 5,
-          "Nicole Kidman": 4,
-          "Britney Spears": 16,
-          "Jeremy Greenstock": 3,
-          "Pervez Musharraf": 3,
-          "Mahmoud Abbas": 1,
-          "Ariel Sharon": 1,
-          "Pedro Almodovar": 1,
-          "Lucio Gutierrez": 6,
-          "Natalie Coughlin": 2,
-          "Marco Antonio Barrera": 2,
-          "Vojislav Kostunica": 1,
-          "Albert Costa": 1,
-          "Eduardo Duhalde": 1,
-          "Naji Sabri": 5,
-          "Jennifer Lopez": 3,
-          "Fernando Henrique Cardoso": 1,
-          "Joe Lieberman": 1
+          "Gunter Pleuger": 1,
+          "Nicole Kidman": 2,
+          "Britney Spears": 3,
+          "Ariel Sharon": 2,
+          "Heizo Takenaka": 1,
+          "Jennifer Lopez": 3
         },
         "score_gen_quantiles_test": {
-          "0.01": 0.1888729720941045,
-          "0.05": 0.500876769458252,
-          "0.10": 0.5688622791260014,
-          "0.25": 0.6627154505505285,
-          "0.50": 0.7281869393346159,
-          "0.90": 0.8420693510809054
+          "0.01": 0.430174085706406,
+          "0.05": 0.49944824035041246,
+          "0.10": 0.5494743471470965,
+          "0.25": 0.6315085502895018,
+          "0.50": 0.7053725528212502,
+          "0.90": 0.8224195237003703
         }
       },
       "naturel_vs_intentionnel": {
@@ -1646,8 +1115,8 @@
             "type": "reference",
             "ASR_C0": 0.0,
             "ASR_C1": 0.0,
-            "sim_moy": 0.1078,
-            "D_moy": 0.0175,
+            "sim_moy": 0.113,
+            "D_moy": 0.0162,
             "PSNR_dB": null
           },
           {
@@ -1655,8 +1124,8 @@
             "type": "naturel",
             "ASR_C0": 0.0,
             "ASR_C1": 0.0,
-            "sim_moy": 0.1081,
-            "D_moy": 0.0164,
+            "sim_moy": 0.1124,
+            "D_moy": 0.0154,
             "PSNR_dB": 35.06
           },
           {
@@ -1664,8 +1133,8 @@
             "type": "naturel",
             "ASR_C0": 0.0,
             "ASR_C1": 0.0,
-            "sim_moy": 0.1087,
-            "D_moy": 0.0166,
+            "sim_moy": 0.1137,
+            "D_moy": 0.0153,
             "PSNR_dB": 30.37
           },
           {
@@ -1673,8 +1142,8 @@
             "type": "naturel",
             "ASR_C0": 0.0,
             "ASR_C1": 0.0,
-            "sim_moy": 0.1081,
-            "D_moy": 0.0163,
+            "sim_moy": 0.1129,
+            "D_moy": 0.0155,
             "PSNR_dB": 26.93
           },
           {
@@ -1682,8 +1151,8 @@
             "type": "naturel",
             "ASR_C0": 0.0,
             "ASR_C1": 0.0,
-            "sim_moy": 0.1076,
-            "D_moy": 0.0169,
+            "sim_moy": 0.113,
+            "D_moy": 0.0159,
             "PSNR_dB": 38.13
           },
           {
@@ -1691,8 +1160,8 @@
             "type": "naturel",
             "ASR_C0": 0.0,
             "ASR_C1": 0.0,
-            "sim_moy": 0.1069,
-            "D_moy": 0.0174,
+            "sim_moy": 0.1129,
+            "D_moy": 0.0158,
             "PSNR_dB": 34.79
           },
           {
@@ -1700,8 +1169,8 @@
             "type": "naturel",
             "ASR_C0": 0.0,
             "ASR_C1": 0.0,
-            "sim_moy": 0.1068,
-            "D_moy": 0.0168,
+            "sim_moy": 0.1135,
+            "D_moy": 0.0161,
             "PSNR_dB": 35.18
           },
           {
@@ -1709,36 +1178,36 @@
             "type": "naturel",
             "ASR_C0": 0.0,
             "ASR_C1": 0.0,
-            "sim_moy": 0.1068,
-            "D_moy": 0.0166,
-            "PSNR_dB": 34.59
+            "sim_moy": 0.1136,
+            "D_moy": 0.0159,
+            "PSNR_dB": 34.6
           },
           {
             "condition": "Luminosite x1.15",
             "type": "naturel",
             "ASR_C0": 0.0,
             "ASR_C1": 0.0,
-            "sim_moy": 0.106,
-            "D_moy": 0.0177,
-            "PSNR_dB": 24.19
+            "sim_moy": 0.1105,
+            "D_moy": 0.016,
+            "PSNR_dB": 24.17
           },
           {
             "condition": "PGD-20 eps=8/255 (intentionnel)",
             "type": "intentionnel",
-            "ASR_C0": 100.0,
-            "ASR_C1": 0.5,
-            "sim_moy": 0.7243,
-            "D_moy": 0.2731,
-            "PSNR_dB": 37.32
+            "ASR_C0": 92.0,
+            "ASR_C1": 0.0,
+            "sim_moy": 0.6211,
+            "D_moy": 0.1941,
+            "PSNR_dB": 36.97
           },
           {
             "condition": "EOT adaptatif eps=8/255 (intentionnel)",
             "type": "intentionnel",
-            "ASR_C0": 99.0,
-            "ASR_C1": 50.8,
-            "sim_moy": 0.6948,
-            "D_moy": 0.0732,
-            "PSNR_dB": 37.13
+            "ASR_C0": 88.0,
+            "ASR_C1": 44.0,
+            "sim_moy": 0.5934,
+            "D_moy": 0.0548,
+            "PSNR_dB": 36.79
           }
         ],
         "detecteur_D": {
@@ -1746,65 +1215,65 @@
             "AUC_D_pgd8_vs_naturel": 1.0,
             "detection_PGD8_a_1pct_fausse_alarme": 100.0,
             "PSNR_moy_naturel_dB": 35.06,
-            "ecart_PSNR_avec_PGD8_dB": 2.26,
-            "AUC_D_eot8_vs_naturel": 0.9962
+            "ecart_PSNR_avec_PGD8_dB": 1.9,
+            "AUC_D_eot8_vs_naturel": 0.9859
           },
           "Bruit gaussien sigma=8/255": {
-            "AUC_D_pgd8_vs_naturel": 0.9999,
+            "AUC_D_pgd8_vs_naturel": 1.0,
             "detection_PGD8_a_1pct_fausse_alarme": 100.0,
             "PSNR_moy_naturel_dB": 30.37,
-            "ecart_PSNR_avec_PGD8_dB": 6.94,
-            "AUC_D_eot8_vs_naturel": 0.9945
+            "ecart_PSNR_avec_PGD8_dB": 6.59,
+            "AUC_D_eot8_vs_naturel": 0.9849
           },
           "Bruit gaussien sigma=12/255": {
-            "AUC_D_pgd8_vs_naturel": 0.9999,
+            "AUC_D_pgd8_vs_naturel": 1.0,
             "detection_PGD8_a_1pct_fausse_alarme": 100.0,
             "PSNR_moy_naturel_dB": 26.93,
-            "ecart_PSNR_avec_PGD8_dB": 10.39,
-            "AUC_D_eot8_vs_naturel": 0.9947
+            "ecart_PSNR_avec_PGD8_dB": 10.04,
+            "AUC_D_eot8_vs_naturel": 0.9846
           },
           "JPEG qualite 60": {
             "AUC_D_pgd8_vs_naturel": 1.0,
             "detection_PGD8_a_1pct_fausse_alarme": 100.0,
             "PSNR_moy_naturel_dB": 38.13,
-            "ecart_PSNR_avec_PGD8_dB": 0.81,
-            "AUC_D_eot8_vs_naturel": 0.9948
+            "ecart_PSNR_avec_PGD8_dB": 1.17,
+            "AUC_D_eot8_vs_naturel": 0.9848
           },
           "JPEG qualite 30": {
             "AUC_D_pgd8_vs_naturel": 1.0,
             "detection_PGD8_a_1pct_fausse_alarme": 100.0,
             "PSNR_moy_naturel_dB": 34.79,
-            "ecart_PSNR_avec_PGD8_dB": 2.53,
-            "AUC_D_eot8_vs_naturel": 0.9962
+            "ecart_PSNR_avec_PGD8_dB": 2.18,
+            "AUC_D_eot8_vs_naturel": 0.986
           },
           "Flou gaussien sigma=1.0": {
             "AUC_D_pgd8_vs_naturel": 1.0,
             "detection_PGD8_a_1pct_fausse_alarme": 100.0,
             "PSNR_moy_naturel_dB": 35.18,
-            "ecart_PSNR_avec_PGD8_dB": 2.14,
-            "AUC_D_eot8_vs_naturel": 0.996
+            "ecart_PSNR_avec_PGD8_dB": 1.78,
+            "AUC_D_eot8_vs_naturel": 0.9832
           },
           "Sous-echantillonnage x2": {
             "AUC_D_pgd8_vs_naturel": 1.0,
             "detection_PGD8_a_1pct_fausse_alarme": 100.0,
-            "PSNR_moy_naturel_dB": 34.59,
-            "ecart_PSNR_avec_PGD8_dB": 2.73,
-            "AUC_D_eot8_vs_naturel": 0.9963
+            "PSNR_moy_naturel_dB": 34.6,
+            "ecart_PSNR_avec_PGD8_dB": 2.37,
+            "AUC_D_eot8_vs_naturel": 0.9837
           },
           "Luminosite x1.15": {
             "AUC_D_pgd8_vs_naturel": 1.0,
             "detection_PGD8_a_1pct_fausse_alarme": 100.0,
-            "PSNR_moy_naturel_dB": 24.19,
-            "ecart_PSNR_avec_PGD8_dB": 13.13,
-            "AUC_D_eot8_vs_naturel": 0.9941
+            "PSNR_moy_naturel_dB": 24.17,
+            "ecart_PSNR_avec_PGD8_dB": 12.79,
+            "AUC_D_eot8_vs_naturel": 0.9838
           },
           "_intentionnel_PGD8_vs_EOT8": {
-            "AUC_D": 0.9957
+            "AUC_D": 1.0
           }
         }
       }
     }
   },
-  "temps_total_s": 48.4,
+  "temps_total_s": 47.3,
   "watermark": "STEP11_OK"
 }

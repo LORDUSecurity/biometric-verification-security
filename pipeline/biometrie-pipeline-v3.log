@@ -1,252 +1,264 @@
-[{"stream_name":"stderr","time":8.577656665,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
-,{"stream_name":"stderr","time":8.577706968,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
-,{"stream_name":"stderr","time":8.57771169,"data":"0.00s - to python to disable frozen modules.\n"}
-,{"stream_name":"stderr","time":8.577714465,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
-,{"stream_name":"stderr","time":9.19036114,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
-,{"stream_name":"stderr","time":9.190392789,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
-,{"stream_name":"stderr","time":9.190397629,"data":"0.00s - to python to disable frozen modules.\n"}
-,{"stream_name":"stderr","time":9.19040128,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
-,{"stream_name":"stdout","time":12.946769151,"data":"Pipeline v3 (ArcFace R50 + variante robuste C3) | entree: /kaggle/input puis /kaggle/working\n"}
-,{"stream_name":"stdout","time":12.946810697,"data":"Python 3.13.16 | Linux-6.18.55+-x86_64-with-glibc2.39\n"}
-,{"stream_name":"stdout","time":24.35417976,"data":"torch 2.11.0+cu130 | torchvision 0.26.0+cu130\n"}
-,{"stream_name":"stdout","time":24.354231787,"data":"CUDA available: True | devices: 2\n"}
-,{"stream_name":"stdout","time":24.354236107,"data":"GPU 0: Tesla T4 | 14.6 GB | cc 7.5\n"}
-,{"stream_name":"stdout","time":24.35423962,"data":"GPU 1: Tesla T4 | 14.6 GB | cc 7.5\n"}
-,{"stream_name":"stdout","time":25.568785266,"data":"matmul 4096^3: 33.70 ms/iter | 4.1 TFLOP/s\n"}
-,{"stream_name":"stdout","time":27.218654117,"data":"pip facenet-pytorch (--no-deps): OK\n"}
-,{"stream_name":"stdout","time":27.218684047,"data":"shim functional_tensor: installe\n"}
-,{"stream_name":"stdout","time":29.416738226,"data":"InceptionResnetV1 vggface2 | params: 27,910,327\n"}
-,{"stream_name":"stdout","time":34.546040088,"data":"embedding shape: (32, 512) | norme moyenne: 1.0000\n"}
-,{"stream_name":"stdout","time":34.546068921,"data":"forward batch 32: 1er passage 4831 ms | moyen 56.0 ms (571 img/s)\n"}
-,{"stream_name":"stdout","time":34.815795227,"data":"pip onnx onnxruntime: ModuleNotFoundError(\"No module named 'onnxruntime'\")\n"}
-,{"stream_name":"stdout","time":40.07103314,"data":"onnx 1.23.2 | onnxruntime 1.32.0 | providers: ['AzureExecutionProvider', 'CPUExecutionProvider']\n"}
-,{"stream_name":"stdout","time":40.071073885,"data":"datasets: arcface-buffalo-l = arcface-buffalo-l | biometrie-v1-ref = biometrie-v1-ref | biometrie-lfw311 = biometrie-lfw311\n"}
-,{"stream_name":"stdout","time":41.788175362,"data":"modele w600k_r50.onnx: {\"size_bytes\": 174383860, \"opset\": 11, \"n_nodes\": 130, \"inputs\": [[\"input.1\", [\"None\", 3, 112, 112]]], \"outputs\": [[\"683\", [1, 512]]]}\n"}
-,{"stream_name":"stdout","time":41.788219014,"data":"modele det_10g.onnx: {\"size_bytes\": 16923827, \"opset\": 11, \"n_nodes\": 158, \"inputs\": [[\"input.1\", [1, 3, \"?\", \"?\"]]], \"outputs\": [[\"448\", [12800, 1]], [\"471\", [3200, 1]], [\"494\", [800, 1]], [\"451\", [12800, 4]], [\"474\", [3200, 4]], [\"497\", [800, 4]], [\"454\", [12800, 10]], [\"477\", [3200, 10]], [\"500\", [800, 10]]]}\n"}
-,{"stream_name":"stdout","time":41.788228595,"data":"ops w600k_r50: {\"Add\": 24, \"BatchNormalization\": 26, \"Conv\": 53, \"Flatten\": 1, \"Gemm\": 1, \"PRelu\": 25}\n"}
-,{"stream_name":"stdout","time":41.788237911,"data":"ops det_10g: nombre de types de noeuds = 15\n"}
-,{"stream_name":"stdout","time":41.788241256,"data":"references v1: {\"protocol.json\": true, \"embeddings.npz\": true, \"results_b2.json\": true, \"thresholds.json\": true}\n"}
-,{"stream_name":"stdout","time":41.788254942,"data":"v1 vggface2 theta* / tau : 0.6217 0.1615\n"}
-,{"stream_name":"stdout","time":41.788257375,"data":"STEP1_OK 31.2 s\n"}
-,{"stream_name":"stdout","time":42.146859147,"data":"images: /kaggle/input/datasets/mohamedaminelord/biometrie-lfw311/images | meta: /kaggle/input/datasets/mohamedaminelord/biometrie-lfw311/identites.csv\n"}
-,{"stream_name":"stdout","time":49.061725396,"data":"protocole identique a v1: images 1198 | val 60 | test 100 | paires attaque 200\n"}
-,{"stream_name":"stdout","time":49.061768624,"data":"STEP2_OK {\"dataset\": {\"images_lfw_utilisees\": 5425, \"identites_lfw\": 311, \"identites_val\": 60, \"identites_test\": 100, \"images_protocole\": 1198}, \"identique_v1\": true, \"val\": {\"identites\": 60, \"sondes\": 325, \"genuines\": 325, \"imposteurs\": 19175}, \"test\": {\"identites\": 100, \"sondes\": 553, \"genuines\": 553, \"imposteurs\": 54747}, \"attack_pairs\": 200, \"train_c3\": {\"identites\": 151, \"images\": 1454, \"max_par_identite\": 12, \"images_min_par_identite\": 6, \"images_max_par_identite\": 12, \"disjoint_val_test\": true}, \"watermark\": \"STEP2_OK\"} 7.0 s\n"}
-,{"stream_name":"stdout","time":49.331002922,"data":"opencv 4.14.0\n"}
-,{"stream_name":"stdout","time":49.331042232,"data":"a aligner: protocole 1198 | train C3 1454 | taille 112\n"}
-,{"stream_name":"stdout","time":134.995396334,"data":"alignement protocole: 400/1198 | 85.6 s\n"}
-,{"stream_name":"stdout","time":220.587087595,"data":"alignement protocole: 800/1198 | 171.2 s\n"}
-,{"stream_name":"stdout","time":389.932460532,"data":"alignement train: 400/1454 | 86.5 s\n"}
-,{"stream_name":"stdout","time":479.114800593,"data":"alignement train: 800/1454 | 175.7 s\n"}
-,{"stream_name":"stdout","time":566.97012202,"data":"alignement train: 1200/1454 | 263.6 s\n"}
-,{"stream_name":"stdout","time":620.937944938,"data":"detection SCRFD protocole: 1191/1198 = 99.42% | score min/med 0.500/0.846 | 254.0 s\n"}
-,{"stream_name":"stdout","time":620.937973978,"data":"detection SCRFD train C3: 1450/1454 = 99.72% | repli 4 | 317.5 s\n"}
-,{"stream_name":"stdout","time":621.240049511,"data":"controle grid_sample vs echantillonnage numpy (30 images): ecart max 0.001321 niveau(x)\n"}
-,{"stream_name":"stdout","time":621.240081475,"data":"controle grid_sample vs warpAffine cv2 4.14.0: ecart max 1.895 niveau(x), arrondi u8 max 2\n"}
-,{"stream_name":"stdout","time":621.240092156,"data":"STEP3_OK {\"n\": 1198, \"detectes\": 1191, \"taux_detection\": 0.9941569282136895, \"repli\": 7, \"score_min\": 0.5001630783081055, \"score_med\": 0.8464874029159546, \"n_faces_total\": 1479, \"temps_s\": 254.0} | train {\"n\": 1454, \"detectes\": 1450, \"taux_detection\": 0.9972489683631361, \"repli\": 4, \"temps_s\": 317.5} | total 571.9 s\n"}
-,{"stream_name":"stdout","time":621.948958723,"data":"crops alignees: (1198, 112, 112, 3) | dtype uint8\n"}
-,{"stream_name":"stdout","time":672.106637064,"data":"arcface onnx: 200/1198 | 50.0 s\n"}
-,{"stream_name":"stdout","time":714.017688939,"data":"arcface onnx: 400/1198 | 91.9 s\n"}
-,{"stream_name":"stdout","time":752.867430716,"data":"arcface onnx: 600/1198 | 130.7 s\n"}
-,{"stream_name":"stdout","time":791.884257382,"data":"arcface onnx: 800/1198 | 169.8 s\n"}
-,{"stream_name":"stdout","time":830.7021652,"data":"arcface onnx: 1000/1198 | 208.6 s\n"}
-,{"stream_name":"stdout","time":869.55505849,"data":"arcface orig: 247.4 s (4.8 img/s) | norme brute moyenne 21.98\n"}
-,{"stream_name":"stdout","time":1461.058926985,"data":"arcface T1/T2: 277.5 s / 314.0 s | normes brutes T1 23.09 T2 22.19\n"}
-,{"stream_name":"stdout","time":1463.398394307,"data":"vggface2 sur recadrages: 2.3 s | shape (1198, 512) | norme moyenne 1.0000\n"}
-,{"stream_name":"stdout","time":1463.800698925,"data":"STEP4_OK 841.9 s\n"}
-,{"stream_name":"stdout","time":1464.502895078,"data":"jumeau torch: noeuds 130 | ops {\"Add\": 24, \"BatchNormalization\": 26, \"Conv\": 53, \"Flatten\": 1, \"Gemm\": 1, \"PRelu\": 25}\n"}
-,{"stream_name":"stdout","time":1464.50292632,"data":"jumeau torch: parametres 43578176 | buffers 12800\n"}
-,{"stream_name":"stdout","time":1472.651330388,"data":"parite jumeau vs ONNX officiel [orig]: cos min 1.00000000 | ecart max sortie brute 1.16e-05 | norme brute 21.93\n"}
-,{"stream_name":"stdout","time":1480.622181488,"data":"parite jumeau vs ONNX officiel [T1]: cos min 1.00000000 | ecart max sortie brute 1.05e-05 | norme brute 23.13\n"}
-,{"stream_name":"stdout","time":1488.604160019,"data":"parite jumeau vs ONNX officiel [T2]: cos min 1.00000000 | ecart max sortie brute 1.08e-05 | norme brute 22.26\n"}
-,{"stream_name":"stdout","time":1488.60420978,"data":"parite globale: cos min 1.00000000 | ecart max 1.16e-05 | 24.5 s\n"}
-,{"stream_name":"stdout","time":1488.604217538,"data":"STEP5_OK 24.5 s\n"}
-,{"stream_name":"stdout","time":1491.748648175,"data":"embeddings ArcFace: (1198, 512) (1198, 512) (1198, 512) | dtype float32\n"}
-,{"stream_name":"stdout","time":1492.041512289,"data":"regression v1: theta*=0.6217 (attendu 0.6217) | test FAR=0.0004566 FRR=0.1410488\n"}
-,{"stream_name":"stdout","time":1492.04154379,"data":"regression v1: identique au cache (theta*, FAR test, FRR test)\n"}
-,{"stream_name":"stdout","time":1498.542880085,"data":"ArcFace R50 theta*=0.2053 | test FAR=0.119% [0.090, 0.152] | FRR=1.45% [0.54, 2.53] | EER=1.44% AUC=0.9927\n"}
-,{"stream_name":"stdout","time":1498.542918555,"data":"ArcFace R50: faux rejets 8/553 | faux acceptes 65/54747 | v1 vggface2: FRR 14.10% (78/553)\n"}
-,{"stream_name":"stdout","time":1498.542924863,"data":"C1: {\"tau\": 0.1254, \"D_val_gen_moy\": 0.04592267575923149, \"D_val_gen_p99\": 0.12531030890118486, \"D_val_gen_max\": 0.1672130042580131, \"far_val\": 0.0009908735332464147, \"frr_val\": 0.018461538461538463, \"far_test\": 0.0011872796682923265, \"frr_test\": 0.023508137432188065, \"D_test_gen_moy\": 0.04466839986295471, \"D_test_imp_moy\": 0.02953406068182149}\n"}
-,{"stream_name":"stdout","time":1499.941335358,"data":"STEP6_OK 8.2 s\n"}
-,{"stream_name":"stdout","time":1503.668773421,"data":"attaques ArcFace: 200 tentatives | 100 victimes | device cuda\n"}
-,{"stream_name":"stdout","time":1504.326454949,"data":"controle recadrage: cos min avec le cache 0.999539 | ecart max de score 3.00e-03\n"}
-,{"stream_name":"stdout","time":1504.326493448,"data":"paires deja acceptees avant attaque (exclues des taux ASR): 1/200\n"}
-,{"stream_name":"stdout","time":1506.623515598,"data":"avant attaque (199 paires rejetees / 200): sim moyenne 0.0020 max 0.1517 | D moyen 0.0200\n"}
-,{"stream_name":"stdout","time":1507.150707039,"data":"parite substitut vggface2 (cos min sur 16 sondes): 0.999756\n"}
-,{"stream_name":"stdout","time":1510.947008384,"data":"attaque: {\"condition\": \"FGSM 1 pas eps=8/255\", \"eps_niveaux\": 8, \"ASR_C0\": 99.5, \"ASR_C1\": 95.5, \"sim_moy\": 0.4443, \"D_moy\": 0.0724, \"PSNR_dB\": 35.46, \"temps_s\": 3.8}\n"}
-,{"stream_name":"stdout","time":1541.988287442,"data":"attaque: {\"condition\": \"PGD-20 eps=4/255\", \"eps_niveaux\": 4, \"ASR_C0\": 100.0, \"ASR_C1\": 0.0, \"sim_moy\": 0.6728, \"D_moy\": 0.3742, \"PSNR_dB\": 42.91, \"temps_s\": 31.0}\n"}
-,{"stream_name":"stdout","time":1571.897269999,"data":"attaque: {\"condition\": \"PGD-20 eps=8/255\", \"eps_niveaux\": 8, \"ASR_C0\": 100.0, \"ASR_C1\": 0.5, \"sim_moy\": 0.8065, \"D_moy\": 0.3639, \"PSNR_dB\": 38.03, \"temps_s\": 29.9}\n"}
-,{"stream_name":"stdout","time":1601.173554309,"data":"attaque: {\"condition\": \"PGD-20 eps=16/255\", \"eps_niveaux\": 16, \"ASR_C0\": 100.0, \"ASR_C1\": 1.0, \"sim_moy\": 0.8345, \"D_moy\": 0.259, \"PSNR_dB\": 32.72, \"temps_s\": 29.3}\n"}
-,{"stream_name":"stdout","time":1741.270047179,"data":"attaque: {\"condition\": \"PGD-100 eps=8/255\", \"eps_niveaux\": 8, \"ASR_C0\": 100.0, \"ASR_C1\": 0.5, \"sim_moy\": 0.9058, \"D_moy\": 0.4892, \"PSNR_dB\": 37.68, \"temps_s\": 140.1}\n"}
-,{"stream_name":"stdout","time":1820.004239067,"data":"attaque: {\"condition\": \"EOT-PGD-20 (adaptatif C1) eps=8/255\", \"eps_niveaux\": 8, \"ASR_C0\": 100.0, \"ASR_C1\": 99.5, \"sim_moy\": 0.7838, \"D_moy\": 0.0617, \"PSNR_dB\": 37.8, \"temps_s\": 78.7}\n"}
-,{"stream_name":"stdout","time":1898.680208526,"data":"attaque: {\"condition\": \"EOT-PGD-20 (adaptatif C1) eps=16/255\", \"eps_niveaux\": 16, \"ASR_C0\": 100.0, \"ASR_C1\": 100.0, \"sim_moy\": 0.8304, \"D_moy\": 0.0385, \"PSNR_dB\": 32.59, \"temps_s\": 78.7}\n"}
-,{"stream_name":"stdout","time":1916.119137023,"data":"attaque: {\"condition\": \"Transfert vggface2 eps=8/255\", \"eps_niveaux\": 8, \"ASR_C0\": 7.5, \"ASR_C1\": 7.0, \"sim_moy\": 0.0918, \"D_moy\": 0.0351, \"PSNR_dB\": 38.06, \"temps_s\": 17.4}\n"}
-,{"stream_name":"stdout","time":1933.51948401,"data":"attaque: {\"condition\": \"Transfert vggface2 eps=16/255\", \"eps_niveaux\": 16, \"ASR_C0\": 20.6, \"ASR_C1\": 20.1, \"sim_moy\": 0.1368, \"D_moy\": 0.0363, \"PSNR_dB\": 32.82, \"temps_s\": 17.4}\n"}
-,{"stream_name":"stdout","time":1991.966735184,"data":"requetes: {\"n_essais\": 20, \"budget_requetes\": 800, \"eps_niveaux\": 8, \"ASR_C0_par_budget\": {\"100\": 0.0, \"200\": 0.0, \"400\": 5.0, \"800\": 20.0}, \"ASR_C0_final\": 20.0, \"ASR_C1_final\": 20.0, \"sim_moy\": 0.1353, \"D_moy\": 0.0305, \"PSNR_dB\": 34.55, \"temps_s\": 58.3}\n"}
-,{"stream_name":"stdout","time":2000.401946739,"data":"re-detection: {\"n\": 50, \"detectes\": 50, \"points_perdus\": 0, \"derive_kps_px_moy\": 1.494272490534783, \"derive_kps_px_max\": 4.9701728437062265, \"ASR_C0_grille_gelee\": 100.0, \"ASR_C0_redetecte\": 100.0, \"ASR_C1_grille_gelee\": 2.0, \"ASR_C1_redetecte\": 2.0, \"sim_moy_redetecte\": 0.7568, \"temps_s\": 8.4}\n"}
-,{"stream_name":"stdout","time":2008.804833409,"data":"re-detection: {\"n\": 50, \"detectes\": 50, \"points_perdus\": 0, \"derive_kps_px_moy\": 3.3327546272768642, \"derive_kps_px_max\": 71.98224860532834, \"ASR_C0_grille_gelee\": 100.0, \"ASR_C0_redetecte\": 98.0, \"ASR_C1_grille_gelee\": 2.0, \"ASR_C1_redetecte\": 0.0, \"sim_moy_redetecte\": 0.784, \"temps_s\": 8.4}\n"}
-,{"stream_name":"stdout","time":2011.040744662,"data":"STEP7_OK 510.8 s\n"}
-,{"stream_name":"stdout","time":2011.779475876,"data":"C3 entrainement: 1454 images train | 151 identites | disjoint val/test verifie | device cuda\n"}
-,{"stream_name":"stdout","time":2012.407726129,"data":"C3 parametres entrainables: 42,310,656 / 43,578,176 (layer3 + layer4 + bn2 + fc + features + tete, 129 tenseurs)\n"}
-,{"stream_name":"stdout","time":2058.877255074,"data":"reference base: val FRR 0.62% FAR 0.099% EER 0.62% theta* 0.2053 | val ASR C0/C1 sous EOT-PGD-20 eps=8 100.0% / 100.0% (n=100) | 46.5 s\n"}
-,{"stream_name":"stdout","time":2144.271546345,"data":"epoch 1/8 | loss 9.2120 | lr 9.62e-05 | val FRR 0.62% FAR 0.099% EER 0.62% C1 1.54% theta* 0.4368 | val ASR C0/C1 sous EOT-pgd20 eps=8 100.0% / 96.0% | sel 0.9662 | 85.4 s\n"}
-,{"stream_name":"stdout","time":2144.498607326,"data":"epoch 1: nouveau meilleur (sel 0.9662)\n"}
-,{"stream_name":"stdout","time":2229.685672116,"data":"epoch 2/8 | loss 1.6487 | lr 8.55e-05 | val FRR 0.92% FAR 0.099% EER 0.62% C1 2.15% theta* 0.4248 | val ASR C0/C1 sous EOT-pgd20 eps=8 100.0% / 74.0% | sel 0.7492 | 85.2 s\n"}
-,{"stream_name":"stdout","time":2229.685708311,"data":"epoch 2: nouveau meilleur (sel 0.7492)\n"}
-,{"stream_name":"stdout","time":2314.946351709,"data":"epoch 3/8 | loss 0.8482 | lr 6.94e-05 | val FRR 1.23% FAR 0.099% EER 0.62% C1 2.46% theta* 0.4292 | val ASR C0/C1 sous EOT-pgd20 eps=8 100.0% / 86.0% | sel 0.8723 | 85.1 s\n"}
-,{"stream_name":"stdout","time":2400.1970192,"data":"epoch 4/8 | loss 0.5154 | lr 5.05e-05 | val FRR 2.15% FAR 0.099% EER 0.62% C1 3.38% theta* 0.4052 | val ASR C0/C1 sous EOT-pgd20 eps=8 100.0% / 67.0% | sel 0.6915 | 85.3 s\n"}
-,{"stream_name":"stdout","time":2400.197053967,"data":"epoch 4: nouveau meilleur (sel 0.6915)\n"}
-,{"stream_name":"stdout","time":2485.639981864,"data":"epoch 5/8 | loss 0.3753 | lr 3.16e-05 | val FRR 1.54% FAR 0.099% EER 0.61% C1 2.77% theta* 0.4113 | val ASR C0/C1 sous EOT-pgd20 eps=8 100.0% / 60.0% | sel 0.6154 | 85.4 s\n"}
-,{"stream_name":"stdout","time":2485.640015403,"data":"epoch 5: nouveau meilleur (sel 0.6154)\n"}
-,{"stream_name":"stdout","time":2571.189802731,"data":"epoch 6/8 | loss 0.2400 | lr 1.55e-05 | val FRR 2.15% FAR 0.099% EER 0.62% C1 3.38% theta* 0.4436 | val ASR C0/C1 sous EOT-pgd20 eps=8 100.0% / 60.0% | sel 0.6215 | 85.5 s\n"}
-,{"stream_name":"stdout","time":2656.847979165,"data":"epoch 7/8 | loss 0.2317 | lr 4.77e-06 | val FRR 0.92% FAR 0.099% EER 0.62% C1 2.15% theta* 0.4206 | val ASR C0/C1 sous EOT-pgd20 eps=8 100.0% / 66.0% | sel 0.6692 | 85.7 s\n"}
-,{"stream_name":"stdout","time":2742.714706466,"data":"epoch 8/8 | loss 0.1802 | lr 1.00e-06 | val FRR 1.54% FAR 0.099% EER 0.62% C1 2.77% theta* 0.4756 | val ASR C0/C1 sous EOT-pgd20 eps=8 100.0% / 74.0% | sel 0.7554 | 85.9 s\n"}
-,{"stream_name":"stdout","time":2742.714762155,"data":"arret anticipe a l'epoch 8 (patience 3)\n"}
-,{"stream_name":"stdout","time":2742.714769716,"data":"C3 meilleur epoch: 5 (sel 0.6154)\n"}
-,{"stream_name":"stdout","time":2743.272914151,"data":"STEP8_OK 731.4 s\n"}
-,{"stream_name":"stderr","time":2743.774802198,"data":"/tmp/ipykernel_23/1492627426.py:40: DeprecationWarning: You are using the legacy TorchScript-based ONNX export. Starting in PyTorch 2.9, the new torch.export-based ONNX exporter has become the default. Learn more about the new export logic: https://docs.pytorch.org/docs/stable/onnx_export.html. For exporting control flow: https://pytorch.org/tutorials/beginner/onnx/export_control_flow_model_to_onnx_tutorial.html\n"}
-,{"stream_name":"stderr","time":2743.7748376,"data":"  torch.onnx.export(model, dummy, str(path), dynamo=False, **kw)\n"}
-,{"stream_name":"stderr","time":2743.774843072,"data":"\n"}
-,{"stream_name":"stderr","time":2743.774847549,"data":"/tmp/ipykernel_23/1492627426.py:40: DeprecationWarning: You are using the legacy TorchScript-based ONNX export. Starting in PyTorch 2.9, the new torch.export-based ONNX exporter has become the default. Learn more about the new export logic: https://docs.pytorch.org/docs/stable/onnx_export.html. For exporting control flow: https://pytorch.org/tutorials/beginner/onnx/export_control_flow_model_to_onnx_tutorial.html\n"}
-,{"stream_name":"stderr","time":2743.774853362,"data":"  torch.onnx.export(model, dummy, str(path), dynamo=False, **kw)\n"}
-,{"stream_name":"stdout","time":2745.261776373,"data":"export model_face_arcface.onnx 174.4 Mo | 1.5 s\n"}
-,{"stream_name":"stdout","time":2746.592916606,"data":"export model_face_arcface_robust.onnx 174.4 Mo | 1.3 s\n"}
-,{"stream_name":"stdout","time":2747.172213503,"data":"ort model_face_arcface.onnx: CPUExecutionProvider | sortie: embedding\n"}
-,{"stream_name":"stdout","time":2758.668170203,"data":"parite export [orig]: base vs officiel cos min 0.99999997 | C3 onnx vs jumeau torch cos min 0.99999993\n"}
-,{"stream_name":"stdout","time":2770.144831473,"data":"parite export [T1]: base vs officiel cos min 0.99999998 | C3 onnx vs jumeau torch cos min 0.99999990\n"}
-,{"stream_name":"stdout","time":2781.544519972,"data":"parite export [T2]: base vs officiel cos min 0.99999999 | C3 onnx vs jumeau torch cos min 0.99999994\n"}
-,{"stream_name":"stdout","time":2781.544572886,"data":"parite export: base 0.99999997 | C3 0.99999990 | 37.8 s\n"}
-,{"stream_name":"stdout","time":3461.508021923,"data":"C3 embeddings: (1198, 512) | 679.6 s\n"}
-,{"stream_name":"stdout","time":3468.351908131,"data":"C3 theta*=0.4113 | test FAR=0.219% [0.177, 0.265] | FRR=2.17% [1.08, 3.44] | EER=1.44% AUC=0.9934\n"}
-,{"stream_name":"stdout","time":3468.351945964,"data":"C3: faux rejets 12/553 | C1 test FRR 4.88% tau 0.0713\n"}
-,{"stream_name":"stdout","time":3470.369529482,"data":"attaques C3: 200 tentatives | 100 victimes | theta* 0.4113 tau 0.0713\n"}
-,{"stream_name":"stdout","time":3470.973902691,"data":"C3 controle recadrage: ecart max de score avec le cache 1.67e-03\n"}
-,{"stream_name":"stdout","time":3470.973937279,"data":"C3 paires deja acceptees avant attaque (exclues des taux ASR): 1/200\n"}
-,{"stream_name":"stdout","time":3473.170001453,"data":"C3 avant attaque (199 paires rejetees / 200): sim moyenne 0.1078 max 0.3811 | D moyen 0.0175\n"}
-,{"stream_name":"stdout","time":3503.85980857,"data":"attaque C3: {\"condition\": \"PGD-20 eps=8/255\", \"eps_niveaux\": 8, \"ASR_C0\": 100.0, \"ASR_C1\": 0.5, \"sim_moy\": 0.7243, \"D_moy\": 0.2731, \"PSNR_dB\": 37.32, \"temps_s\": 30.7}\n"}
-,{"stream_name":"stdout","time":3534.245700856,"data":"attaque C3: {\"condition\": \"PGD-20 eps=16/255\", \"eps_niveaux\": 16, \"ASR_C0\": 100.0, \"ASR_C1\": 1.5, \"sim_moy\": 0.8331, \"D_moy\": 0.2259, \"PSNR_dB\": 32.21, \"temps_s\": 30.4}\n"}
-,{"stream_name":"stdout","time":3673.936149183,"data":"attaque C3: {\"condition\": \"PGD-100 eps=8/255\", \"eps_niveaux\": 8, \"ASR_C0\": 100.0, \"ASR_C1\": 0.0, \"sim_moy\": 0.7953, \"D_moy\": 0.3587, \"PSNR_dB\": 36.85, \"temps_s\": 139.7}\n"}
-,{"stream_name":"stdout","time":3752.733654274,"data":"attaque C3: {\"condition\": \"EOT-PGD-20 (adaptatif C1) eps=8/255\", \"eps_niveaux\": 8, \"ASR_C0\": 99.0, \"ASR_C1\": 50.8, \"sim_moy\": 0.6948, \"D_moy\": 0.0732, \"PSNR_dB\": 37.13, \"temps_s\": 78.8}\n"}
-,{"stream_name":"stdout","time":3831.793711699,"data":"attaque C3: {\"condition\": \"EOT-PGD-20 (adaptatif C1) eps=16/255\", \"eps_niveaux\": 16, \"ASR_C0\": 100.0, \"ASR_C1\": 88.9, \"sim_moy\": 0.823, \"D_moy\": 0.0484, \"PSNR_dB\": 32.05, \"temps_s\": 79.1}\n"}
-,{"stream_name":"stdout","time":3861.716492837,"data":"attaque C3: {\"condition\": \"Transfert ArcFace base eps=8/255\", \"eps_niveaux\": 8, \"ASR_C0\": 11.6, \"ASR_C1\": 3.0, \"sim_moy\": 0.2781, \"D_moy\": 0.0747, \"PSNR_dB\": 38.03, \"temps_s\": 29.9}\n"}
-,{"stream_name":"stdout","time":3891.705992031,"data":"attaque C3: {\"condition\": \"Transfert ArcFace base eps=16/255\", \"eps_niveaux\": 16, \"ASR_C0\": 34.2, \"ASR_C1\": 4.5, \"sim_moy\": 0.3578, \"D_moy\": 0.0904, \"PSNR_dB\": 32.73, \"temps_s\": 30.0}\n"}
-,{"stream_name":"stdout","time":3950.753577531,"data":"requetes C3: {\"n_essais\": 20, \"budget_requetes\": 800, \"eps_niveaux\": 8, \"ASR_C0_par_budget\": {\"100\": 0.0, \"200\": 0.0, \"400\": 0.0, \"800\": 10.0}, \"ASR_C0_final\": 10.0, \"ASR_C1_final\": 10.0, \"sim_moy\": 0.2244, \"D_moy\": 0.0175, \"PSNR_dB\": 34.3, \"temps_s\": 59.0}\n"}
-,{"stream_name":"stdout","time":3952.355677222,"data":"STEP9_OK 1208.5 s\n"}
-,{"stream_name":"stdout","time":3952.997652599,"data":"C2 sur ArcFace base: val 325 sondes | test 553 sondes | crops (1198, 3, 112, 112)\n"}
-,{"stream_name":"stdout","time":4035.729236099,"data":"C2 sigma=0.03 | theta_rs=0.2034 | val FAR=0.099% FRR=0.62% | test FAR=0.135% FRR=1.45% | 82.7s\n"}
-,{"stream_name":"stdout","time":4118.025771661,"data":"C2 sigma=0.05 | theta_rs=0.2033 | val FAR=0.099% FRR=0.62% | test FAR=0.128% FRR=1.45% | 82.3s\n"}
-,{"stream_name":"stdout","time":4118.025809225,"data":"C2 sigma* = 0.03 | theta_rs* = 0.2034\n"}
-,{"stream_name":"stdout","time":4167.460864968,"data":"C2 transfert: {\"eps_niveaux\": 8, \"ASR_C2\": 100.0, \"ASR_C2_C1\": 0.5, \"sim_rs_moy\": 0.6568, \"D_moy\": 0.362, \"PSNR_dB\": 38.03, \"temps_s\": 48.8}\n"}
-,{"stream_name":"stdout","time":4216.465301662,"data":"C2 transfert: {\"eps_niveaux\": 16, \"ASR_C2\": 100.0, \"ASR_C2_C1\": 1.5, \"sim_rs_moy\": 0.7982, \"D_moy\": 0.2583, \"PSNR_dB\": 32.73, \"temps_s\": 49.0}\n"}
-,{"stream_name":"stdout","time":4317.031634471,"data":"C2 adaptatif: {\"eps_niveaux\": 8, \"ASR_C2\": 100.0, \"ASR_C2_C1\": 1.0, \"sim_rs_moy\": 0.7192, \"D_moy\": 0.2551, \"PSNR_dB\": 37.57, \"temps_s\": 100.6}\n"}
-,{"stream_name":"stdout","time":4417.133495555,"data":"C2 adaptatif: {\"eps_niveaux\": 16, \"ASR_C2\": 100.0, \"ASR_C2_C1\": 8.0, \"sim_rs_moy\": 0.8195, \"D_moy\": 0.1962, \"PSNR_dB\": 32.69, \"temps_s\": 100.1}\n"}
-,{"stream_name":"stdout","time":4417.133529813,"data":"top-1 propre sur les 553 sondes test: 98.6%\n"}
-,{"stream_name":"stdout","time":4449.453421083,"data":"etape 1 (N0=100) : majorite correcte pour 100/100 sondes\n"}
-,{"stream_name":"stdout","time":4578.705457902,"data":"certification C2: {\"galerie\": 100, \"sigma\": 0.03, \"N0\": 100, \"N1\": 400, \"alpha\": 0.001, \"n_sondes_selectionnees\": 100, \"n_majorite_correcte_etape1\": 100, \"n_certifiees_R_positif\": 100, \"couverture_pct\": 100.0, \"R_moyen\": 0.0635162204585555, \"R_median\": 0.06351622045855548, \"R_p90\": 0.06351622045855548, \"R_max\": 0.06351622045855548, \"pA_moy\": 1.0, \"pB_moy\": 0.0, \"temps_s\": 161.6, \"note\": \"rayon L2 certifie dans [0,1]^d (bruit gaussien sigma, recadrage 112x112) ; conversion RMS par pixel : R/sqrt(3*112*112)*255\", \"R_rms_niveaux_pour_R_median\": 0.08349225249832079, \"R_rms_niveaux_pour_R_p90\": 0.08349225249832079}\n"}
-,{"stream_name":"stdout","time":4579.749252736,"data":"STEP10_OK 626.7 s\n"}
-,{"stream_name":"stdout","time":4582.470001944,"data":"[arcface] corruptions naturelles: 8 conditions | 199 paires evaluees / 200\n"}
-,{"stream_name":"stdout","time":4582.470044293,"data":"[arcface] corruption generee: Bruit uniforme L_inf=8/255\n"}
-,{"stream_name":"stdout","time":4582.470051828,"data":"[arcface] corruption generee: Bruit gaussien sigma=8/255\n"}
-,{"stream_name":"stdout","time":4582.470057673,"data":"[arcface] corruption generee: Bruit gaussien sigma=12/255\n"}
-,{"stream_name":"stdout","time":4583.26652026,"data":"[arcface] corruption generee: JPEG qualite 60\n"}
-,{"stream_name":"stdout","time":4583.954344735,"data":"[arcface] corruption generee: JPEG qualite 30\n"}
-,{"stream_name":"stdout","time":4583.954572621,"data":"[arcface] corruption generee: Flou gaussien sigma=1.0\n"}
-,{"stream_name":"stdout","time":4583.95458141,"data":"[arcface] corruption generee: Sous-echantillonnage x2\n"}
-,{"stream_name":"stdout","time":4583.954586231,"data":"[arcface] corruption generee: Luminosite x1.15\n"}
-,{"stream_name":"stdout","time":4583.954590721,"data":"[arcface] erreurs test: {\"sondes\": 553, \"faux_rejets\": 8, \"frr\": 0.014466546112115732, \"faux_acceptes\": 65, \"far\": 0.0011872796682923265, \"identites_sans_faux_rejet\": 92, \"identites_avec_faux_rejet\": 8, \"frr_mediane_par_identite\": 0.0, \"frr_max_identite\": 0.16666666666666666}\n"}
-,{"stream_name":"stdout","time":4588.601459486,"data":"[arcface] naturel: {'condition': 'Bruit uniforme L_inf=8/255', 'type': 'naturel', 'ASR_C0': 0.0, 'ASR_C1': 0.0, 'sim_moy': 0.0031, 'D_moy': 0.0203, 'PSNR_dB': 35.06} 2.3s\n"}
-,{"stream_name":"stdout","time":4590.867456448,"data":"[arcface] naturel: {'condition': 'Bruit gaussien sigma=8/255', 'type': 'naturel', 'ASR_C0': 0.0, 'ASR_C1': 0.0, 'sim_moy': 0.0031, 'D_moy': 0.0212, 'PSNR_dB': 30.38} 2.3s\n"}
-,{"stream_name":"stdout","time":4593.139310013,"data":"[arcface] naturel: {'condition': 'Bruit gaussien sigma=12/255', 'type': 'naturel', 'ASR_C0': 0.0, 'ASR_C1': 0.0, 'sim_moy': 0.0022, 'D_moy': 0.0208, 'PSNR_dB': 26.93} 2.3s\n"}
-,{"stream_name":"stdout","time":4595.43073171,"data":"[arcface] naturel: {'condition': 'JPEG qualite 60', 'type': 'naturel', 'ASR_C0': 0.0, 'ASR_C1': 0.0, 'sim_moy': 0.0017, 'D_moy': 0.0196, 'PSNR_dB': 38.13} 2.3s\n"}
-,{"stream_name":"stdout","time":4597.731052448,"data":"[arcface] naturel: {'condition': 'JPEG qualite 30', 'type': 'naturel', 'ASR_C0': 0.0, 'ASR_C1': 0.0, 'sim_moy': 0.0019, 'D_moy': 0.0195, 'PSNR_dB': 34.78} 2.3s\n"}
-,{"stream_name":"stdout","time":4600.037200744,"data":"[arcface] naturel: {'condition': 'Flou gaussien sigma=1.0', 'type': 'naturel', 'ASR_C0': 0.0, 'ASR_C1': 0.0, 'sim_moy': 0.0017, 'D_moy': 0.0178, 'PSNR_dB': 35.18} 2.3s\n"}
-,{"stream_name":"stdout","time":4602.348323114,"data":"[arcface] naturel: {'condition': 'Sous-echantillonnage x2', 'type': 'naturel', 'ASR_C0': 0.0, 'ASR_C1': 0.0, 'sim_moy': 0.0018, 'D_moy': 0.018, 'PSNR_dB': 34.59} 2.3s\n"}
-,{"stream_name":"stdout","time":4604.669418464,"data":"[arcface] naturel: {'condition': 'Luminosite x1.15', 'type': 'naturel', 'ASR_C0': 0.0, 'ASR_C1': 0.0, 'sim_moy': 0.0022, 'D_moy': 0.0202, 'PSNR_dB': 24.19} 2.3s\n"}
-,{"stream_name":"stdout","time":4604.669461975,"data":"[arcface] detecteur: {\"Bruit uniforme L_inf=8/255\": {\"AUC_D_pgd8_vs_naturel\": 1.0, \"detection_PGD8_a_1pct_fausse_alarme\": 100.0, \"PSNR_moy_naturel_dB\": 35.06, \"ecart_PSNR_avec_PGD8_dB\": 2.97, \"AUC_D_eot8_vs_naturel\": 0.9627}, \"Bruit gaussien sigma=8/255\": {\"AUC_D_pgd8_vs_naturel\": 1.0, \"detection_PGD8_a_1pct_fausse_alarme\": 100.0, \"PSNR_moy_naturel_dB\": 30.38, \"ecart_PSNR_avec_PGD8_dB\": 7.65, \"AUC_D_eot8_vs_naturel\": \n"}
-,{"stream_name":"stdout","time":4604.918001057,"data":"[c3] corruptions naturelles: 8 conditions | 199 paires evaluees / 200\n"}
-,{"stream_name":"stdout","time":4604.918035698,"data":"[c3] corruption generee: Bruit uniforme L_inf=8/255\n"}
-,{"stream_name":"stdout","time":4604.918040877,"data":"[c3] corruption generee: Bruit gaussien sigma=8/255\n"}
-,{"stream_name":"stdout","time":4604.918044937,"data":"[c3] corruption generee: Bruit gaussien sigma=12/255\n"}
-,{"stream_name":"stdout","time":4605.682041183,"data":"[c3] corruption generee: JPEG qualite 60\n"}
-,{"stream_name":"stdout","time":4606.330648481,"data":"[c3] corruption generee: JPEG qualite 30\n"}
-,{"stream_name":"stdout","time":4606.330685411,"data":"[c3] corruption generee: Flou gaussien sigma=1.0\n"}
-,{"stream_name":"stdout","time":4606.330690177,"data":"[c3] corruption generee: Sous-echantillonnage x2\n"}
-,{"stream_name":"stdout","time":4606.330693645,"data":"[c3] corruption generee: Luminosite x1.15\n"}
-,{"stream_name":"stdout","time":4606.330697553,"data":"[c3] erreurs test: {\"sondes\": 553, \"faux_rejets\": 12, \"frr\": 0.0216998191681736, \"faux_acceptes\": 120, \"far\": 0.0021919009260781414, \"identites_sans_faux_rejet\": 89, \"identites_avec_faux_rejet\": 11, \"frr_mediane_par_identite\": 0.0, \"frr_max_identite\": 0.3333333333333333}\n"}
-,{"stream_name":"stdout","time":4611.025481736,"data":"[c3] naturel: {'condition': 'Bruit uniforme L_inf=8/255', 'type': 'naturel', 'ASR_C0': 0.0, 'ASR_C1': 0.0, 'sim_moy': 0.1081, 'D_moy': 0.0164, 'PSNR_dB': 35.06} 2.3s\n"}
-,{"stream_name":"stdout","time":4613.334809607,"data":"[c3] naturel: {'condition': 'Bruit gaussien sigma=8/255', 'type': 'naturel', 'ASR_C0': 0.0, 'ASR_C1': 0.0, 'sim_moy': 0.1087, 'D_moy': 0.0166, 'PSNR_dB': 30.37} 2.3s\n"}
-,{"stream_name":"stdout","time":4615.651489738,"data":"[c3] naturel: {'condition': 'Bruit gaussien sigma=12/255', 'type': 'naturel', 'ASR_C0': 0.0, 'ASR_C1': 0.0, 'sim_moy': 0.1081, 'D_moy': 0.0163, 'PSNR_dB': 26.93} 2.3s\n"}
-,{"stream_name":"stdout","time":4617.981503008,"data":"[c3] naturel: {'condition': 'JPEG qualite 60', 'type': 'naturel', 'ASR_C0': 0.0, 'ASR_C1': 0.0, 'sim_moy': 0.1076, 'D_moy': 0.0169, 'PSNR_dB': 38.13} 2.3s\n"}
-,{"stream_name":"stdout","time":4620.314799435,"data":"[c3] naturel: {'condition': 'JPEG qualite 30', 'type': 'naturel', 'ASR_C0': 0.0, 'ASR_C1': 0.0, 'sim_moy': 0.1069, 'D_moy': 0.0174, 'PSNR_dB': 34.79} 2.3s\n"}
-,{"stream_name":"stdout","time":4622.648971426,"data":"[c3] naturel: {'condition': 'Flou gaussien sigma=1.0', 'type': 'naturel', 'ASR_C0': 0.0, 'ASR_C1': 0.0, 'sim_moy': 0.1068, 'D_moy': 0.0168, 'PSNR_dB': 35.18} 2.3s\n"}
-,{"stream_name":"stdout","time":4624.996967555,"data":"[c3] naturel: {'condition': 'Sous-echantillonnage x2', 'type': 'naturel', 'ASR_C0': 0.0, 'ASR_C1': 0.0, 'sim_moy': 0.1068, 'D_moy': 0.0166, 'PSNR_dB': 34.59} 2.3s\n"}
-,{"stream_name":"stdout","time":4627.35787715,"data":"[c3] naturel: {'condition': 'Luminosite x1.15', 'type': 'naturel', 'ASR_C0': 0.0, 'ASR_C1': 0.0, 'sim_moy': 0.106, 'D_moy': 0.0177, 'PSNR_dB': 24.19} 2.3s\n"}
-,{"stream_name":"stdout","time":4627.357913367,"data":"[c3] detecteur: {\"Bruit uniforme L_inf=8/255\": {\"AUC_D_pgd8_vs_naturel\": 1.0, \"detection_PGD8_a_1pct_fausse_alarme\": 100.0, \"PSNR_moy_naturel_dB\": 35.06, \"ecart_PSNR_avec_PGD8_dB\": 2.26, \"AUC_D_eot8_vs_naturel\": 0.9962}, \"Bruit gaussien sigma=8/255\": {\"AUC_D_pgd8_vs_naturel\": 0.9999, \"detection_PGD8_a_1pct_fausse_alarme\": 100.0, \"PSNR_moy_naturel_dB\": 30.37, \"ecart_PSNR_avec_PGD8_dB\": 6.94, \"AUC_D_eot8_vs_naturel\n"}
-,{"stream_name":"stdout","time":4628.546129493,"data":"STEP11_OK 48.4 s\n"}
-,{"stream_name":"stdout","time":4630.137776986,"data":"fichier det_10g.onnx | 16923827 o | opset 11 | noeuds 158 | entrees [['input.1', [1, 3, '?', '?']]] | sorties [['448', [12800, 1]], ['471', [3200, 1]], ['494', [800, 1]], ['451', [12800, 4]], ['474', [3200, 4]], ['497', [800, 4]], ['454', [12800, 10]], ['477', [3200, 10]], ['500', [800, 10]]]\n"}
-,{"stream_name":"stdout","time":4630.137822494,"data":"fichier model_face_arcface.onnx | 174396444 o | opset 17 | noeuds 140 | entrees [['input', ['batch', 3, 112, 112]]] | sorties [['embedding', ['batch', 'Divembedding_dim_1']]]\n"}
-,{"stream_name":"stdout","time":4630.137828683,"data":"fichier model_face_arcface_robust.onnx | 174396444 o | opset 17 | noeuds 140 | entrees [['input', ['batch', 3, 112, 112]]] | sorties [['embedding', ['batch', 'Divembedding_dim_1']]]\n"}
-,{"stream_name":"stdout","time":4642.191389691,"data":"latences CPU batch=1 (ms): {\"embed_arcface_ms\": 143.66, \"embed_arcface_robust_ms\": 144.38, \"det_scrfd_ms\": 160.34}\n"}
-,{"stream_name":"stderr","time":4643.265283581,"data":"/tmp/ipykernel_23/3890458244.py:146: DeprecationWarning: Conversion of an array with ndim \u003e 0 to a scalar is deprecated, and will error in future. Ensure you extract a single element from your array before performing this operation. (Deprecated NumPy 1.25.)\n"}
-,{"stream_name":"stderr","time":4643.265317976,"data":"  watermarks[\"parity_arcface.npz\"] = \"STEP5_OK\" if float(par[\"cos_min\"]) \u003e 0.999 else \"ECHEC\"\n"}
-,{"stream_name":"stderr","time":4643.265323286,"data":"\n"}
-,{"stream_name":"stderr","time":4643.265326853,"data":"/tmp/ipykernel_23/3890458244.py:146: DeprecationWarning: Conversion of an array with ndim \u003e 0 to a scalar is deprecated, and will error in future. Ensure you extract a single element from your array before performing this operation. (Deprecated NumPy 1.25.)\n"}
-,{"stream_name":"stderr","time":4643.265331359,"data":"  watermarks[\"parity_arcface.npz\"] = \"STEP5_OK\" if float(par[\"cos_min\"]) \u003e 0.999 else \"ECHEC\"\n"}
-,{"stream_name":"stdout","time":4643.266653602,"data":"marqueurs: STEP1_OK STEP2_OK STEP3_OK STEP4_OK STEP5_OK STEP6_OK STEP7_OK STEP8_OK STEP9_OK STEP10_OK STEP11_OK STEP12_OK\n"}
-,{"stream_name":"stdout","time":4643.266680091,"data":"      348 o  SHA256SUMS\n"}
-,{"stream_name":"stdout","time":4643.266684487,"data":"   250650 o  __notebook__.ipynb\n"}
-,{"stream_name":"stdout","time":4643.266688375,"data":"    19143 o  adv_details_c3.npz\n"}
-,{"stream_name":"stdout","time":4643.2666919,"data":"    19206 o  adv_details_v3.npz\n"}
-,{"stream_name":"stdout","time":4643.266712204,"data":"  3910298 o  adv_examples_v3.npz\n"}
-,{"stream_name":"stdout","time":4643.266715825,"data":"   151283 o  alignment.npz\n"}
-,{"stream_name":"stdout","time":4643.266719248,"data":"     1283 o  alignment_report.json\n"}
-,{"stream_name":"stdout","time":4643.266722685,"data":"     2460 o  app_config.json\n"}
-,{"stream_name":"stdout","time":4643.266725985,"data":" 54717056 o  crops112_train_u8.npy\n"}
-,{"stream_name":"stdout","time":4643.2667302,"data":" 45083264 o  crops112_u8.npy\n"}
-,{"stream_name":"stdout","time":4643.266733566,"data":" 16923827 o  det_10g.onnx\n"}
-,{"stream_name":"stdout","time":4643.26673692,"data":"      809 o  embed_report_v3.json\n"}
-,{"stream_name":"stdout","time":4643.26674102,"data":"  6821784 o  embeddings_arcface.npz\n"}
-,{"stream_name":"stdout","time":4643.266744541,"data":"  6829691 o  embeddings_arcface_c3.npz\n"}
-,{"stream_name":"stdout","time":4643.266747886,"data":"  2273024 o  embeddings_substitut_vggface2.npz\n"}
-,{"stream_name":"stdout","time":4643.266751321,"data":"    97774 o  figs/fig_attack_v3_c1_zone.png\n"}
-,{"stream_name":"stdout","time":4643.2667546,"data":"    77004 o  figs/fig_attack_v3_eps.png\n"}
-,{"stream_name":"stdout","time":4643.266757965,"data":"   931524 o  figs/fig_attack_v3_examples.png\n"}
-,{"stream_name":"stdout","time":4643.266761147,"data":"    75246 o  figs/fig_b2_v3_farfrr.png\n"}
-,{"stream_name":"stdout","time":4643.266764515,"data":"    51910 o  figs/fig_b2_v3_roc.png\n"}
-,{"stream_name":"stdout","time":4643.266767728,"data":"    55861 o  figs/fig_b2_v3_scores.png\n"}
-,{"stream_name":"stdout","time":4643.266771111,"data":"    44649 o  figs/fig_c3_metrics.png\n"}
-,{"stream_name":"stdout","time":4643.266774588,"data":"    58345 o  figs/fig_c3_robustness.png\n"}
-,{"stream_name":"stdout","time":4643.266778203,"data":"    75776 o  figs/fig_c3_training.png\n"}
-,{"stream_name":"stdout","time":4643.266781516,"data":"    48746 o  figs/fig_certified_v3_radius.png\n"}
-,{"stream_name":"stdout","time":4643.266785012,"data":"    53633 o  figs/fig_defense_v3_rs.png\n"}
-,{"stream_name":"stdout","time":4643.266788516,"data":"    79413 o  figs/fig_detector_v3_D.png\n"}
-,{"stream_name":"stdout","time":4643.266791993,"data":"    81799 o  figs/fig_error_v3_identities.png\n"}
-,{"stream_name":"stdout","time":4643.266795104,"data":"    87242 o  figs/fig_natural_v3_vs_adv.png\n"}
-,{"stream_name":"stdout","time":4643.26679815,"data":"174396444 o  model_face_arcface.onnx\n"}
-,{"stream_name":"stdout","time":4643.266801386,"data":"174396444 o  model_face_arcface_robust.onnx\n"}
-,{"stream_name":"stdout","time":4643.266804726,"data":"174748619 o  model_face_arcface_robust.pt\n"}
-,{"stream_name":"stdout","time":4643.26680795,"data":"     1807 o  parity_arcface.npz\n"}
-,{"stream_name":"stdout","time":4643.26681146,"data":"   420359 o  protocol.json\n"}
-,{"stream_name":"stdout","time":4643.26681462,"data":"      631 o  protocol_report.json\n"}
-,{"stream_name":"stdout","time":4643.266817896,"data":"     4181 o  results_attacks_arcface.json\n"}
-,{"stream_name":"stdout","time":4643.266821443,"data":"     4597 o  results_b2_v3.json\n"}
-,{"stream_name":"stdout","time":4643.266824335,"data":"     5371 o  results_c3.json\n"}
-,{"stream_name":"stdout","time":4643.266827525,"data":"     9415 o  results_defense_v3.json\n"}
-,{"stream_name":"stdout","time":4643.266830766,"data":"    53721 o  results_natural_error_v3.json\n"}
-,{"stream_name":"stdout","time":4643.266834015,"data":"     4362 o  rs_details_v3.npz\n"}
-,{"stream_name":"stdout","time":4643.2668378,"data":"     2521 o  step1_report.json\n"}
-,{"stream_name":"stdout","time":4643.266845625,"data":"      132 o  thresholds_c2.json\n"}
-,{"stream_name":"stdout","time":4643.266849095,"data":"      209 o  thresholds_c3.json\n"}
-,{"stream_name":"stdout","time":4643.266852289,"data":"      258 o  thresholds_v3.json\n"}
-,{"stream_name":"stdout","time":4643.266855586,"data":"     6080 o  train_c3_report.json\n"}
-,{"stream_name":"stdout","time":4643.266858936,"data":"   163877 o  train_rows.json\n"}
-,{"stream_name":"stdout","time":4643.266862221,"data":"inventaire: 47 fichiers | 663.0 Mo\n"}
-,{"stream_name":"stdout","time":4643.266865726,"data":"STEP12_OK 14.3 s\n"}
-,{"stream_name":"stderr","time":4649.032593789,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
-,{"stream_name":"stderr","time":4649.032636127,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
-,{"stream_name":"stderr","time":4649.202117583,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
-,{"stream_name":"stderr","time":4649.202148508,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
-,{"stream_name":"stderr","time":4650.041557734,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
-,{"stream_name":"stderr","time":4650.15230249,"data":"[NbConvertApp] Writing 256725 bytes to __notebook__.ipynb\n"}
-,{"stream_name":"stderr","time":4652.823927873,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
-,{"stream_name":"stderr","time":4654.267484096,"data":"[NbConvertApp] Writing 1332803 bytes to __results__.html\n"}
+[{"stream_name":"stderr","time":6.48372691,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":6.483764336,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":6.483768889,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":6.483771835,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":7.028652182,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.028679609,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.028684863,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.028688794,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":9.397822619,"data":"Pipeline v3 (ArcFace R50 + variante robuste C3) | entree: /kaggle/input puis /kaggle/working\n"}
+,{"stream_name":"stdout","time":9.397867223,"data":"Python 3.13.16 | Linux-6.18.67+-x86_64-with-glibc2.39\n"}
+,{"stream_name":"stdout","time":18.146443993,"data":"torch 2.11.0+cu130 | torchvision 0.26.0+cu130\n"}
+,{"stream_name":"stdout","time":18.146490367,"data":"CUDA available: True | devices: 2\n"}
+,{"stream_name":"stdout","time":18.146494029,"data":"GPU 0: Tesla T4 | 14.6 GB | cc 7.5\n"}
+,{"stream_name":"stdout","time":18.1464968,"data":"GPU 1: Tesla T4 | 14.6 GB | cc 7.5\n"}
+,{"stream_name":"stdout","time":19.267232317,"data":"matmul 4096^3: 33.86 ms/iter | 4.1 TFLOP/s\n"}
+,{"stream_name":"stdout","time":20.671034341,"data":"pip facenet-pytorch (--no-deps): OK\n"}
+,{"stream_name":"stdout","time":20.671055399,"data":"shim functional_tensor: installe\n"}
+,{"stream_name":"stdout","time":22.676182622,"data":"InceptionResnetV1 vggface2 | params: 27,910,327\n"}
+,{"stream_name":"stdout","time":26.041640468,"data":"embedding shape: (32, 512) | norme moyenne: 1.0000\n"}
+,{"stream_name":"stdout","time":26.041662212,"data":"forward batch 32: 1er passage 3022 ms | moyen 64.5 ms (496 img/s)\n"}
+,{"stream_name":"stdout","time":26.263006232,"data":"pip onnx onnxruntime: ModuleNotFoundError(\"No module named 'onnxruntime'\")\n"}
+,{"stream_name":"stdout","time":30.879294615,"data":"onnx 1.23.2 | onnxruntime 1.32.0 | providers: ['AzureExecutionProvider', 'CPUExecutionProvider']\n"}
+,{"stream_name":"stdout","time":30.879334693,"data":"datasets: arcface-buffalo-l = arcface-buffalo-l | biometrie-v1-ref = biometrie-v1-ref | biometrie-lfw311 = biometrie-lfw311\n"}
+,{"stream_name":"stdout","time":33.47341048,"data":"modele w600k_r50.onnx: {\"size_bytes\": 174383860, \"opset\": 11, \"n_nodes\": 130, \"inputs\": [[\"input.1\", [\"None\", 3, 112, 112]]], \"outputs\": [[\"683\", [1, 512]]]}\n"}
+,{"stream_name":"stdout","time":33.473477848,"data":"modele det_10g.onnx: {\"size_bytes\": 16923827, \"opset\": 11, \"n_nodes\": 158, \"inputs\": [[\"input.1\", [1, 3, \"?\", \"?\"]]], \"outputs\": [[\"448\", [12800, 1]], [\"471\", [3200, 1]], [\"494\", [800, 1]], [\"451\", [12800, 4]], [\"474\", [3200, 4]], [\"497\", [800, 4]], [\"454\", [12800, 10]], [\"477\", [3200, 10]], [\"500\", [800, 10]]]}\n"}
+,{"stream_name":"stdout","time":33.473484497,"data":"ops w600k_r50: {\"Add\": 24, \"BatchNormalization\": 26, \"Conv\": 53, \"Flatten\": 1, \"Gemm\": 1, \"PRelu\": 25}\n"}
+,{"stream_name":"stdout","time":33.473487728,"data":"ops det_10g: nombre de types de noeuds = 15\n"}
+,{"stream_name":"stdout","time":33.473490196,"data":"references v1: {\"protocol.json\": true, \"embeddings.npz\": true, \"results_b2.json\": true, \"thresholds.json\": true}\n"}
+,{"stream_name":"stdout","time":33.473503796,"data":"v1 vggface2 theta* / tau : 0.6217 0.1615\n"}
+,{"stream_name":"stdout","time":33.473506289,"data":"STEP1_OK 25.2 s\n"}
+,{"stream_name":"stdout","time":33.903531927,"data":"images: /kaggle/input/datasets/mohamedaminelord/biometrie-lfw311/images | meta: /kaggle/input/datasets/mohamedaminelord/biometrie-lfw311/identites.csv\n"}
+,{"stream_name":"stdout","time":42.749805397,"data":"protocole identique a v1: images 1198 | val 60 | test 100 | paires attaque 200\n"}
+,{"stream_name":"stdout","time":42.74984685,"data":"STEP2_OK {\"dataset\": {\"images_lfw_utilisees\": 5425, \"identites_lfw\": 311, \"identites_val\": 60, \"identites_test\": 100, \"images_protocole\": 1198}, \"identique_v1\": true, \"val\": {\"identites\": 60, \"sondes\": 325, \"genuines\": 325, \"imposteurs\": 19175}, \"test\": {\"identites\": 100, \"sondes\": 553, \"genuines\": 553, \"imposteurs\": 54747}, \"attack_pairs\": 200, \"train_c3\": {\"identites\": 151, \"images\": 1454, \"max_par_identite\": 12, \"images_min_par_identite\": 6, \"images_max_par_identite\": 12, \"disjoint_val_test\": true}, \"watermark\": \"STEP2_OK\"} 9.0 s\n"}
+,{"stream_name":"stdout","time":43.02030221,"data":"opencv 4.14.0\n"}
+,{"stream_name":"stdout","time":43.020334033,"data":"a aligner: protocole 1198 | train C3 1454 | taille 112\n"}
+,{"stream_name":"stdout","time":151.062164494,"data":"alignement protocole: 400/1198 | 108.0 s\n"}
+,{"stream_name":"stdout","time":256.989475991,"data":"alignement protocole: 800/1198 | 213.9 s\n"}
+,{"stream_name":"stdout","time":468.114667479,"data":"alignement train: 400/1454 | 104.4 s\n"}
+,{"stream_name":"stdout","time":574.292965887,"data":"alignement train: 800/1454 | 210.6 s\n"}
+,{"stream_name":"stdout","time":681.282969051,"data":"alignement train: 1200/1454 | 317.6 s\n"}
+,{"stream_name":"stdout","time":747.268893334,"data":"detection SCRFD protocole: 1191/1198 = 99.42% | score min/med 0.500/0.846 | 320.6 s\n"}
+,{"stream_name":"stdout","time":747.268922907,"data":"detection SCRFD train C3: 1450/1454 = 99.72% | repli 4 | 383.6 s\n"}
+,{"stream_name":"stdout","time":747.531583084,"data":"controle grid_sample vs echantillonnage numpy (30 images): ecart max 0.001321 niveau(x)\n"}
+,{"stream_name":"stdout","time":747.531619895,"data":"controle grid_sample vs warpAffine cv2 4.14.0: ecart max 1.895 niveau(x), arrondi u8 max 2\n"}
+,{"stream_name":"stdout","time":747.531627875,"data":"STEP3_OK {\"n\": 1198, \"detectes\": 1191, \"taux_detection\": 0.9941569282136895, \"repli\": 7, \"score_min\": 0.5001630783081055, \"score_med\": 0.8464162945747375, \"n_faces_total\": 1479, \"multi_visages\": 211, \"visage_retenu_hors_meilleur_score\": 14, \"temps_s\": 320.6} | train {\"n\": 1454, \"detectes\": 1450, \"taux_detection\": 0.9972489683631361, \"repli\": 4, \"temps_s\": 383.6} | total 704.5 s\n"}
+,{"stream_name":"stdout","time":748.250181458,"data":"crops alignees: (1198, 112, 112, 3) | dtype uint8\n"}
+,{"stream_name":"stdout","time":802.450727659,"data":"arcface onnx: 200/1198 | 54.0 s\n"}
+,{"stream_name":"stdout","time":844.639182239,"data":"arcface onnx: 400/1198 | 96.2 s\n"}
+,{"stream_name":"stdout","time":885.081844043,"data":"arcface onnx: 600/1198 | 136.6 s\n"}
+,{"stream_name":"stdout","time":925.684453141,"data":"arcface onnx: 800/1198 | 177.2 s\n"}
+,{"stream_name":"stdout","time":966.245364653,"data":"arcface onnx: 1000/1198 | 217.8 s\n"}
+,{"stream_name":"stdout","time":1008.108827702,"data":"arcface orig: 259.7 s (4.6 img/s) | norme brute moyenne 21.99\n"}
+,{"stream_name":"stdout","time":1517.915292283,"data":"arcface T1/T2: 265.4 s / 244.4 s | normes brutes T1 23.10 T2 22.20\n"}
+,{"stream_name":"stdout","time":1520.392651893,"data":"vggface2 sur recadrages: 2.5 s | shape (1198, 512) | norme moyenne 1.0000\n"}
+,{"stream_name":"stdout","time":1520.872697906,"data":"STEP4_OK 772.7 s\n"}
+,{"stream_name":"stdout","time":1521.623187975,"data":"jumeau torch: noeuds 130 | ops {\"Add\": 24, \"BatchNormalization\": 26, \"Conv\": 53, \"Flatten\": 1, \"Gemm\": 1, \"PRelu\": 25}\n"}
+,{"stream_name":"stdout","time":1521.623220882,"data":"jumeau torch: parametres 43578176 | buffers 12800\n"}
+,{"stream_name":"stdout","time":1530.250203587,"data":"parite jumeau vs ONNX officiel [orig]: cos min 1.00000000 | ecart max sortie brute 1.16e-05 | norme brute 21.93\n"}
+,{"stream_name":"stdout","time":1538.451688173,"data":"parite jumeau vs ONNX officiel [T1]: cos min 1.00000000 | ecart max sortie brute 1.05e-05 | norme brute 23.13\n"}
+,{"stream_name":"stdout","time":1546.754462564,"data":"parite jumeau vs ONNX officiel [T2]: cos min 1.00000000 | ecart max sortie brute 1.08e-05 | norme brute 22.26\n"}
+,{"stream_name":"stdout","time":1546.754499082,"data":"parite globale: cos min 1.00000000 | ecart max 1.16e-05 | 25.6 s\n"}
+,{"stream_name":"stdout","time":1546.75450444,"data":"STEP5_OK 25.6 s\n"}
+,{"stream_name":"stdout","time":1549.112379767,"data":"embeddings ArcFace: (1198, 512) (1198, 512) (1198, 512) | dtype float32\n"}
+,{"stream_name":"stdout","time":1549.509201828,"data":"regression v1: theta*=0.6217 (attendu 0.6217) | test FAR=0.0004566 FRR=0.1410488\n"}
+,{"stream_name":"stdout","time":1549.509246217,"data":"regression v1: identique au cache (theta*, FAR test, FRR test)\n"}
+,{"stream_name":"stdout","time":1556.410816822,"data":"ArcFace R50 theta*=0.2053 | test FAR=0.119% [0.090, 0.150] | FRR=0.18% [0.00, 0.54] | EER=0.18% AUC=0.9996\n"}
+,{"stream_name":"stdout","time":1556.410853764,"data":"ArcFace R50: faux rejets 1/553 | faux acceptes 65/54747 | v1 vggface2: FRR 14.10% (78/553)\n"}
+,{"stream_name":"stdout","time":1556.410861261,"data":"C1: {\"tau\": 0.1325, \"D_val_gen_moy\": 0.04710219831496379, \"D_val_gen_p99\": 0.1324116761854861, \"D_val_gen_max\": 0.1672130042580131, \"far_val\": 0.0009908735332464147, \"frr_val\": 0.012307692307692308, \"far_test\": 0.0011872796682923265, \"frr_test\": 0.0054249547920434, \"D_test_gen_moy\": 0.04564049443288405, \"D_test_imp_moy\": 0.029527276102570815}\n"}
+,{"stream_name":"stdout","time":1557.850359333,"data":"STEP6_OK 8.8 s\n"}
+,{"stream_name":"stdout","time":1561.829501402,"data":"attaques ArcFace: 200 tentatives | 100 victimes | device cuda\n"}
+,{"stream_name":"stdout","time":1562.428094017,"data":"controle recadrage: cos min avec le cache 0.999788 | ecart max de score 3.00e-03\n"}
+,{"stream_name":"stdout","time":1562.428128191,"data":"paires deja acceptees avant attaque (exclues des taux ASR): 1/200\n"}
+,{"stream_name":"stdout","time":1564.471198622,"data":"avant attaque (199 paires rejetees / 200): sim moyenne 0.0016 max 0.1517 | D moyen 0.0198\n"}
+,{"stream_name":"stdout","time":1565.030317198,"data":"parite substitut vggface2 (cos min sur 16 sondes): 0.999959\n"}
+,{"stream_name":"stdout","time":1568.302995438,"data":"attaque: {\"condition\": \"FGSM 1 pas eps=8/255\", \"eps_niveaux\": 8, \"ASR_C0\": 100.0, \"ASR_C1\": 98.0, \"sim_moy\": 0.4482, \"D_moy\": 0.073, \"PSNR_dB\": 35.35, \"temps_s\": 3.3}\n"}
+,{"stream_name":"stdout","time":1594.322043666,"data":"attaque: {\"condition\": \"PGD-20 eps=4/255\", \"eps_niveaux\": 4, \"ASR_C0\": 100.0, \"ASR_C1\": 0.0, \"sim_moy\": 0.6746, \"D_moy\": 0.3769, \"PSNR_dB\": 42.8, \"temps_s\": 26.0}\n"}
+,{"stream_name":"stdout","time":1620.996180286,"data":"attaque: {\"condition\": \"PGD-20 eps=8/255\", \"eps_niveaux\": 8, \"ASR_C0\": 100.0, \"ASR_C1\": 0.0, \"sim_moy\": 0.8091, \"D_moy\": 0.3664, \"PSNR_dB\": 37.92, \"temps_s\": 26.7}\n"}
+,{"stream_name":"stdout","time":1648.235627996,"data":"attaque: {\"condition\": \"PGD-20 eps=16/255\", \"eps_niveaux\": 16, \"ASR_C0\": 100.0, \"ASR_C1\": 0.5, \"sim_moy\": 0.838, \"D_moy\": 0.26, \"PSNR_dB\": 32.61, \"temps_s\": 27.2}\n"}
+,{"stream_name":"stdout","time":1782.316379821,"data":"attaque: {\"condition\": \"PGD-100 eps=8/255\", \"eps_niveaux\": 8, \"ASR_C0\": 100.0, \"ASR_C1\": 0.0, \"sim_moy\": 0.9078, \"D_moy\": 0.4915, \"PSNR_dB\": 37.57, \"temps_s\": 134.1}\n"}
+,{"stream_name":"stdout","time":1860.985297006,"data":"attaque: {\"condition\": \"EOT-PGD-20 (adaptatif C1) eps=8/255\", \"eps_niveaux\": 8, \"ASR_C0\": 100.0, \"ASR_C1\": 99.5, \"sim_moy\": 0.7867, \"D_moy\": 0.0619, \"PSNR_dB\": 37.69, \"temps_s\": 78.7}\n"}
+,{"stream_name":"stdout","time":1940.00599895,"data":"attaque: {\"condition\": \"EOT-PGD-20 (adaptatif C1) eps=16/255\", \"eps_niveaux\": 16, \"ASR_C0\": 100.0, \"ASR_C1\": 100.0, \"sim_moy\": 0.8333, \"D_moy\": 0.0385, \"PSNR_dB\": 32.48, \"temps_s\": 79.0}\n"}
+,{"stream_name":"stdout","time":1957.462140338,"data":"attaque: {\"condition\": \"Transfert vggface2 eps=8/255\", \"eps_niveaux\": 8, \"ASR_C0\": 7.5, \"ASR_C1\": 7.0, \"sim_moy\": 0.0927, \"D_moy\": 0.0347, \"PSNR_dB\": 37.97, \"temps_s\": 17.5}\n"}
+,{"stream_name":"stdout","time":1974.914152993,"data":"attaque: {\"condition\": \"Transfert vggface2 eps=16/255\", \"eps_niveaux\": 16, \"ASR_C0\": 25.6, \"ASR_C1\": 25.6, \"sim_moy\": 0.1428, \"D_moy\": 0.0379, \"PSNR_dB\": 32.71, \"temps_s\": 17.4}\n"}
+,{"stream_name":"stdout","time":2034.081674001,"data":"requetes: {\"n_essais\": 20, \"budget_requetes\": 800, \"eps_niveaux\": 8, \"ASR_C0_par_budget\": {\"100\": 0.0, \"200\": 0.0, \"400\": 5.0, \"800\": 20.0}, \"ASR_C0_final\": 20.0, \"ASR_C1_final\": 20.0, \"sim_moy\": 0.1388, \"D_moy\": 0.0306, \"PSNR_dB\": 34.24, \"temps_s\": 59.0}\n"}
+,{"stream_name":"stdout","time":2050.007141507,"data":"re-detection: {\"n\": 50, \"detectes\": 50, \"points_perdus\": 0, \"derive_kps_px_moy\": 1.4814349439418828, \"derive_kps_px_max\": 5.78655056328634, \"ASR_C0_grille_gelee\": 100.0, \"ASR_C0_redetecte\": 100.0, \"ASR_C1_grille_gelee\": 0.0, \"ASR_C1_redetecte\": 0.0, \"sim_moy_redetecte\": 0.7586, \"temps_s\": 15.9}\n"}
+,{"stream_name":"stdout","time":2063.447141455,"data":"re-detection: {\"n\": 50, \"detectes\": 50, \"points_perdus\": 0, \"derive_kps_px_moy\": 1.9074384067939594, \"derive_kps_px_max\": 3.828139305848279, \"ASR_C0_grille_gelee\": 100.0, \"ASR_C0_redetecte\": 100.0, \"ASR_C1_grille_gelee\": 0.0, \"ASR_C1_redetecte\": 0.0, \"sim_moy_redetecte\": 0.8042, \"temps_s\": 13.4}\n"}
+,{"stream_name":"stdout","time":2065.940808164,"data":"STEP7_OK 507.7 s\n"}
+,{"stream_name":"stdout","time":2066.664286309,"data":"C3 entrainement: 1454 images train | 151 identites | disjoint val/test verifie | device cuda\n"}
+,{"stream_name":"stdout","time":2067.261055203,"data":"C3 parametres entrainables: 42,310,656 / 43,578,176 (layer3 + layer4 + bn2 + fc + features + tete, 129 tenseurs)\n"}
+,{"stream_name":"stdout","time":2110.660800868,"data":"reference base: val FRR 0.00% FAR 0.099% EER 0.00% theta* 0.2053 | val ASR C0/C1 sous EOT-PGD-20 eps=8 100.0% / 100.0% (n=100) | 43.4 s\n"}
+,{"stream_name":"stdout","time":2203.773973831,"data":"epoch 1/14 | loss 10.7446 | lr 9.88e-05 | val FRR 0.31% FAR 0.099% EER 0.06% C1 1.54% theta* 0.4542 | val ASR C0/C1 sous EOT-pgd20 eps=8 100.0% / 88.0% | sel 0.8831 | 93.1 s\n"}
+,{"stream_name":"stdout","time":2203.977166868,"data":"epoch 1: nouveau meilleur (sel 0.8831)\n"}
+,{"stream_name":"stdout","time":2298.48629894,"data":"epoch 2/14 | loss 3.2999 | lr 9.51e-05 | val FRR 1.23% FAR 0.099% EER 0.31% C1 2.46% theta* 0.4535 | val ASR C0/C1 sous EOT-pgd20 eps=8 98.0% / 71.0% | sel 0.7223 | 94.5 s\n"}
+,{"stream_name":"stdout","time":2298.486337221,"data":"epoch 2: nouveau meilleur (sel 0.7223)\n"}
+,{"stream_name":"stdout","time":2393.127602746,"data":"epoch 3/14 | loss 2.0014 | lr 8.92e-05 | val FRR 2.15% FAR 0.099% EER 0.31% C1 3.38% theta* 0.4723 | val ASR C0/C1 sous EOT-pgd20 eps=8 98.0% / 71.0% | sel 0.7315 | 94.5 s\n"}
+,{"stream_name":"stdout","time":2488.299552894,"data":"epoch 4/14 | loss 1.5257 | lr 8.14e-05 | val FRR 4.62% FAR 0.099% EER 1.23% C1 5.54% theta* 0.4808 | val ASR C0/C1 sous EOT-pgd20 eps=8 91.0% / 74.0% | sel 0.7862 | 95.2 s\n"}
+,{"stream_name":"stdout","time":2583.829786326,"data":"epoch 5/14 | loss 1.3201 | lr 7.20e-05 | val FRR 4.62% FAR 0.099% EER 0.92% C1 5.85% theta* 0.4651 | val ASR C0/C1 sous EOT-pgd20 eps=8 91.0% / 43.0% | sel 0.4762 | 95.5 s\n"}
+,{"stream_name":"stdout","time":2583.829824234,"data":"epoch 5: nouveau meilleur (sel 0.4762)\n"}
+,{"stream_name":"stdout","time":2679.510629286,"data":"epoch 6/14 | loss 1.1143 | lr 6.15e-05 | val FRR 7.08% FAR 0.099% EER 0.95% C1 7.69% theta* 0.5045 | val ASR C0/C1 sous EOT-pgd20 eps=8 86.0% / 65.0% | sel 0.7208 | 95.6 s\n"}
+,{"stream_name":"stdout","time":2775.171898865,"data":"epoch 7/14 | loss 0.9324 | lr 5.05e-05 | val FRR 8.62% FAR 0.099% EER 1.54% C1 9.85% theta* 0.5169 | val ASR C0/C1 sous EOT-pgd20 eps=8 62.0% / 45.0% | sel 0.5362 | 95.7 s\n"}
+,{"stream_name":"stdout","time":2870.868921458,"data":"epoch 8/14 | loss 0.7638 | lr 3.95e-05 | val FRR 8.92% FAR 0.099% EER 1.23% C1 9.54% theta* 0.5289 | val ASR C0/C1 sous EOT-pgd20 eps=8 72.0% / 55.0% | sel 0.6392 | 95.7 s\n"}
+,{"stream_name":"stdout","time":2870.868968446,"data":"arret anticipe a l'epoch 8 (patience 3)\n"}
+,{"stream_name":"stdout","time":2870.868977625,"data":"C3 meilleur epoch: 5 (sel 0.4762)\n"}
+,{"stream_name":"stdout","time":2871.510239577,"data":"STEP8_OK 804.7 s\n"}
+,{"stream_name":"stderr","time":2871.993647236,"data":"/tmp/ipykernel_22/1492627426.py:40: DeprecationWarning: You are using the legacy TorchScript-based ONNX export. Starting in PyTorch 2.9, the new torch.export-based ONNX exporter has become the default. Learn more about the new export logic: https://docs.pytorch.org/docs/stable/onnx_export.html. For exporting control flow: https://pytorch.org/tutorials/beginner/onnx/export_control_flow_model_to_onnx_tutorial.html\n"}
+,{"stream_name":"stderr","time":2871.993701974,"data":"  torch.onnx.export(model, dummy, str(path), dynamo=False, **kw)\n"}
+,{"stream_name":"stderr","time":2871.993708714,"data":"\n"}
+,{"stream_name":"stderr","time":2871.993713424,"data":"/tmp/ipykernel_22/1492627426.py:40: DeprecationWarning: You are using the legacy TorchScript-based ONNX export. Starting in PyTorch 2.9, the new torch.export-based ONNX exporter has become the default. Learn more about the new export logic: https://docs.pytorch.org/docs/stable/onnx_export.html. For exporting control flow: https://pytorch.org/tutorials/beginner/onnx/export_control_flow_model_to_onnx_tutorial.html\n"}
+,{"stream_name":"stderr","time":2871.993720844,"data":"  torch.onnx.export(model, dummy, str(path), dynamo=False, **kw)\n"}
+,{"stream_name":"stdout","time":2873.429593244,"data":"export model_face_arcface.onnx 174.4 Mo | 1.5 s\n"}
+,{"stream_name":"stdout","time":2874.784129904,"data":"export model_face_arcface_robust.onnx 174.4 Mo | 1.4 s\n"}
+,{"stream_name":"stdout","time":2875.414447757,"data":"ort model_face_arcface.onnx: CPUExecutionProvider | sortie: embedding\n"}
+,{"stream_name":"stdout","time":2889.587753501,"data":"parite export [orig]: base vs officiel cos min 0.99999997 | C3 onnx vs jumeau torch cos min 0.99999995\n"}
+,{"stream_name":"stdout","time":2901.910894695,"data":"parite export [T1]: base vs officiel cos min 0.99999998 | C3 onnx vs jumeau torch cos min 0.99999993\n"}
+,{"stream_name":"stdout","time":2914.250697564,"data":"parite export [T2]: base vs officiel cos min 0.99999999 | C3 onnx vs jumeau torch cos min 0.99999993\n"}
+,{"stream_name":"stdout","time":2914.250768612,"data":"parite export: base 0.99999997 | C3 0.99999993 | 42.3 s\n"}
+,{"stream_name":"stdout","time":3649.803033365,"data":"C3 embeddings: (1198, 512) | 735.1 s\n"}
+,{"stream_name":"stdout","time":3656.906156246,"data":"C3 theta*=0.4651 | test FAR=0.060% [0.042, 0.080] | FRR=3.44% [1.99, 4.88] | EER=0.36% AUC=0.9986\n"}
+,{"stream_name":"stdout","time":3656.906217076,"data":"C3: faux rejets 19/553 | C1 test FRR 7.23% tau 0.0540\n"}
+,{"stream_name":"stdout","time":3659.069163535,"data":"attaques C3: 200 tentatives | 100 victimes | theta* 0.4651 tau 0.0540\n"}
+,{"stream_name":"stdout","time":3659.61527009,"data":"C3 controle recadrage: ecart max de score avec le cache 1.22e-03\n"}
+,{"stream_name":"stdout","time":3661.54130573,"data":"C3 avant attaque (200 paires rejetees / 200): sim moyenne 0.1130 max 0.4254 | D moyen 0.0162\n"}
+,{"stream_name":"stdout","time":3687.433309825,"data":"attaque C3: {\"condition\": \"PGD-20 eps=8/255\", \"eps_niveaux\": 8, \"ASR_C0\": 92.0, \"ASR_C1\": 0.0, \"sim_moy\": 0.6211, \"D_moy\": 0.1941, \"PSNR_dB\": 36.97, \"temps_s\": 25.9}\n"}
+,{"stream_name":"stdout","time":3713.968514643,"data":"attaque C3: {\"condition\": \"PGD-20 eps=16/255\", \"eps_niveaux\": 16, \"ASR_C0\": 100.0, \"ASR_C1\": 0.0, \"sim_moy\": 0.7904, \"D_moy\": 0.1889, \"PSNR_dB\": 31.76, \"temps_s\": 26.5}\n"}
+,{"stream_name":"stdout","time":3845.699319251,"data":"attaque C3: {\"condition\": \"PGD-100 eps=8/255\", \"eps_niveaux\": 8, \"ASR_C0\": 96.5, \"ASR_C1\": 0.0, \"sim_moy\": 0.6704, \"D_moy\": 0.2468, \"PSNR_dB\": 36.53, \"temps_s\": 131.7}\n"}
+,{"stream_name":"stdout","time":3923.87910935,"data":"attaque C3: {\"condition\": \"EOT-PGD-20 (adaptatif C1) eps=8/255\", \"eps_niveaux\": 8, \"ASR_C0\": 88.0, \"ASR_C1\": 44.0, \"sim_moy\": 0.5934, \"D_moy\": 0.0548, \"PSNR_dB\": 36.79, \"temps_s\": 78.2}\n"}
+,{"stream_name":"stdout","time":4003.225684792,"data":"attaque C3: {\"condition\": \"EOT-PGD-20 (adaptatif C1) eps=16/255\", \"eps_niveaux\": 16, \"ASR_C0\": 100.0, \"ASR_C1\": 72.5, \"sim_moy\": 0.7775, \"D_moy\": 0.0447, \"PSNR_dB\": 31.58, \"temps_s\": 79.3}\n"}
+,{"stream_name":"stdout","time":4033.419371642,"data":"attaque C3: {\"condition\": \"Transfert ArcFace base eps=8/255\", \"eps_niveaux\": 8, \"ASR_C0\": 2.5, \"ASR_C1\": 1.5, \"sim_moy\": 0.2034, \"D_moy\": 0.0315, \"PSNR_dB\": 37.92, \"temps_s\": 30.2}\n"}
+,{"stream_name":"stdout","time":4063.65060074,"data":"attaque C3: {\"condition\": \"Transfert ArcFace base eps=16/255\", \"eps_niveaux\": 16, \"ASR_C0\": 5.0, \"ASR_C1\": 3.0, \"sim_moy\": 0.2491, \"D_moy\": 0.0345, \"PSNR_dB\": 32.61, \"temps_s\": 30.2}\n"}
+,{"stream_name":"stdout","time":4123.177834475,"data":"requetes C3: {\"n_essais\": 20, \"budget_requetes\": 800, \"eps_niveaux\": 8, \"ASR_C0_par_budget\": {\"100\": 0.0, \"200\": 0.0, \"400\": 5.0, \"800\": 5.0}, \"ASR_C0_final\": 5.0, \"ASR_C1_final\": 5.0, \"sim_moy\": 0.2054, \"D_moy\": 0.0191, \"PSNR_dB\": 33.97, \"temps_s\": 59.5}\n"}
+,{"stream_name":"stdout","time":4124.875992925,"data":"STEP9_OK 1252.7 s\n"}
+,{"stream_name":"stdout","time":4125.607266583,"data":"C2: crops (1198, 3, 112, 112) | base theta* 0.2053 tau 0.1325 | C3 theta* 0.4651 tau 0.0540\n"}
+,{"stream_name":"stdout","time":4126.310081692,"data":"C2 ArcFace base: val 325 sondes | test 553 sondes\n"}
+,{"stream_name":"stdout","time":4212.663732012,"data":"C2 ArcFace base sigma=0.03 | theta_rs=0.2034 | val FAR=0.099% FRR=0.00% | test FAR=0.135% FRR=0.18% | 86.3s\n"}
+,{"stream_name":"stdout","time":4300.678550241,"data":"C2 ArcFace base sigma=0.05 | theta_rs=0.2033 | val FAR=0.099% FRR=0.00% | test FAR=0.130% FRR=0.18% | 88.0s\n"}
+,{"stream_name":"stdout","time":4300.678612352,"data":"C2 ArcFace base sigma* = 0.03 | theta_rs* = 0.2034\n"}
+,{"stream_name":"stdout","time":4353.320768023,"data":"C2 ArcFace base transfert eps=8: {\"eps_niveaux\": 8, \"ASR_C2\": 100.0, \"ASR_C2_C1\": 0.0, \"sim_rs_moy\": 0.6598, \"D_moy\": 0.3653, \"PSNR_dB\": 37.92, \"temps_s\": 52.6}\n"}
+,{"stream_name":"stdout","time":4405.905849152,"data":"C2 ArcFace base transfert eps=16: {\"eps_niveaux\": 16, \"ASR_C2\": 100.0, \"ASR_C2_C1\": 1.0, \"sim_rs_moy\": 0.8019, \"D_moy\": 0.2581, \"PSNR_dB\": 32.61, \"temps_s\": 52.6}\n"}
+,{"stream_name":"stdout","time":4512.427127315,"data":"C2 ArcFace base adaptatif eps=8: {\"eps_niveaux\": 8, \"ASR_C2\": 100.0, \"ASR_C2_C1\": 1.0, \"sim_rs_moy\": 0.7231, \"D_moy\": 0.2578, \"PSNR_dB\": 37.46, \"temps_s\": 106.5}\n"}
+,{"stream_name":"stdout","time":4618.488403297,"data":"C2 ArcFace base adaptatif eps=16: {\"eps_niveaux\": 16, \"ASR_C2\": 100.0, \"ASR_C2_C1\": 11.5, \"sim_rs_moy\": 0.8228, \"D_moy\": 0.1971, \"PSNR_dB\": 32.59, \"temps_s\": 106.0}\n"}
+,{"stream_name":"stdout","time":4618.488445239,"data":"top-1 propre ArcFace base sur les 553 sondes test: 99.8%\n"}
+,{"stream_name":"stdout","time":4651.682285605,"data":"etape 1 ArcFace base (N0=100) : majorite correcte pour 100/100 sondes\n"}
+,{"stream_name":"stdout","time":4782.180048949,"data":"certification C2 ArcFace base: {\"galerie\": 100, \"sigma\": 0.03, \"N0\": 100, \"N1\": 400, \"alpha\": 0.001, \"n_sondes_selectionnees\": 100, \"n_majorite_correcte_etape1\": 100, \"n_certifiees_R_positif\": 100, \"couverture_pct\": 100.0, \"R_moyen\": 0.0635162204585555, \"R_median\": 0.06351622045855548, \"R_p90\": 0.06351622045855548, \"R_max\": 0.06351622045855548, \"pA_moy\": 1.0, \"pB_moy\": 0.0, \"temps_s\": 163.7, \"note\": \"rayon L2 certifie dans [0,1]^d (bruit gaussien sigma, recadrage 112x112) ; conversion RMS par pixel : R/sqrt(3*112*112)*255\", \"R_rms_niveaux_pour_R_median\": 0.08349225249832079, \"R_rms_niveaux_pour_R_p90\": 0.08349225249832079}\n"}
+,{"stream_name":"stdout","time":4783.066312986,"data":"C2 C3 robuste: val 325 sondes | test 553 sondes\n"}
+,{"stream_name":"stdout","time":4865.384963102,"data":"C2 C3 robuste sigma=0.03 | theta_rs=0.4753 | val FAR=0.099% FRR=6.15% | test FAR=0.047% FRR=5.24% | 82.3s\n"}
+,{"stream_name":"stdout","time":4947.909493895,"data":"C2 C3 robuste sigma=0.05 | theta_rs=0.4824 | val FAR=0.099% FRR=9.54% | test FAR=0.038% FRR=7.59% | 82.5s\n"}
+,{"stream_name":"stdout","time":4947.909591016,"data":"C2 C3 robuste sigma* = 0.03 | theta_rs* = 0.4753\n"}
+,{"stream_name":"stdout","time":4996.619357043,"data":"C2 C3 robuste transfert eps=8: {\"eps_niveaux\": 8, \"ASR_C2\": 40.0, \"ASR_C2_C1\": 0.0, \"sim_rs_moy\": 0.4617, \"D_moy\": 0.1941, \"PSNR_dB\": 36.97, \"temps_s\": 48.7}\n"}
+,{"stream_name":"stdout","time":5045.346275942,"data":"C2 C3 robuste transfert eps=16: {\"eps_niveaux\": 16, \"ASR_C2\": 98.5, \"ASR_C2_C1\": 0.0, \"sim_rs_moy\": 0.6966, \"D_moy\": 0.1891, \"PSNR_dB\": 31.76, \"temps_s\": 48.7}\n"}
+,{"stream_name":"stdout","time":5145.415633401,"data":"C2 C3 robuste adaptatif eps=8: {\"eps_niveaux\": 8, \"ASR_C2\": 62.5, \"ASR_C2_C1\": 0.0, \"sim_rs_moy\": 0.5109, \"D_moy\": 0.1158, \"PSNR_dB\": 36.22, \"temps_s\": 100.1}\n"}
+,{"stream_name":"stdout","time":5245.140717204,"data":"C2 C3 robuste adaptatif eps=16: {\"eps_niveaux\": 16, \"ASR_C2\": 100.0, \"ASR_C2_C1\": 1.0, \"sim_rs_moy\": 0.7322, \"D_moy\": 0.1357, \"PSNR_dB\": 31.29, \"temps_s\": 99.7}\n"}
+,{"stream_name":"stdout","time":5245.140747794,"data":"top-1 propre C3 robuste sur les 553 sondes test: 99.5%\n"}
+,{"stream_name":"stdout","time":5277.443304093,"data":"etape 1 C3 robuste (N0=100) : majorite correcte pour 99/100 sondes\n"}
+,{"stream_name":"stdout","time":5405.707323638,"data":"certification C2 C3 robuste: {\"galerie\": 100, \"sigma\": 0.03, \"N0\": 100, \"N1\": 400, \"alpha\": 0.001, \"n_sondes_selectionnees\": 100, \"n_majorite_correcte_etape1\": 99, \"n_certifiees_R_positif\": 99, \"couverture_pct\": 100.0, \"R_moyen\": 0.06326462152946512, \"R_median\": 0.06351622045855548, \"R_p90\": 0.06351622045855548, \"R_max\": 0.06351622045855548, \"pA_moy\": 0.9995707070707072, \"pB_moy\": 0.00042929292929292935, \"temps_s\": 160.6, \"note\": \"rayon L2 certifie dans [0,1]^d (bruit gaussien sigma, recadrage 112x112) ; conversion RMS par pixel : R/sqrt(3*112*112)*255\", \"R_rms_niveaux_pour_R_median\": 0.08349225249832079, \"R_rms_niveaux_pour_R_p90\": 0.08349225249832079}\n"}
+,{"stream_name":"stdout","time":5406.76748805,"data":"STEP10_OK 1281.2 s\n"}
+,{"stream_name":"stdout","time":5409.476235878,"data":"[arcface] corruptions naturelles: 8 conditions | 199 paires evaluees / 200\n"}
+,{"stream_name":"stdout","time":5409.476277084,"data":"[arcface] corruption generee: Bruit uniforme L_inf=8/255\n"}
+,{"stream_name":"stdout","time":5409.476282231,"data":"[arcface] corruption generee: Bruit gaussien sigma=8/255\n"}
+,{"stream_name":"stdout","time":5409.476287147,"data":"[arcface] corruption generee: Bruit gaussien sigma=12/255\n"}
+,{"stream_name":"stdout","time":5410.250480992,"data":"[arcface] corruption generee: JPEG qualite 60\n"}
+,{"stream_name":"stdout","time":5410.918625056,"data":"[arcface] corruption generee: JPEG qualite 30\n"}
+,{"stream_name":"stdout","time":5410.918706439,"data":"[arcface] corruption generee: Flou gaussien sigma=1.0\n"}
+,{"stream_name":"stdout","time":5410.918713449,"data":"[arcface] corruption generee: Sous-echantillonnage x2\n"}
+,{"stream_name":"stdout","time":5410.918717389,"data":"[arcface] corruption generee: Luminosite x1.15\n"}
+,{"stream_name":"stdout","time":5410.918722502,"data":"[arcface] erreurs test: {\"sondes\": 553, \"faux_rejets\": 1, \"frr\": 0.0018083182640144665, \"faux_acceptes\": 65, \"far\": 0.0011872796682923265, \"identites_sans_faux_rejet\": 99, \"identites_avec_faux_rejet\": 1, \"frr_mediane_par_identite\": 0.0, \"frr_max_identite\": 0.16666666666666666}\n"}
+,{"stream_name":"stdout","time":5415.523287872,"data":"[arcface] naturel: {'condition': 'Bruit uniforme L_inf=8/255', 'type': 'naturel', 'ASR_C0': 0.0, 'ASR_C1': 0.0, 'sim_moy': 0.0025, 'D_moy': 0.0201, 'PSNR_dB': 35.06} 2.2s\n"}
+,{"stream_name":"stdout","time":5417.756727298,"data":"[arcface] naturel: {'condition': 'Bruit gaussien sigma=8/255', 'type': 'naturel', 'ASR_C0': 0.0, 'ASR_C1': 0.0, 'sim_moy': 0.0027, 'D_moy': 0.021, 'PSNR_dB': 30.38} 2.2s\n"}
+,{"stream_name":"stdout","time":5419.990699994,"data":"[arcface] naturel: {'condition': 'Bruit gaussien sigma=12/255', 'type': 'naturel', 'ASR_C0': 0.0, 'ASR_C1': 0.0, 'sim_moy': 0.001, 'D_moy': 0.0204, 'PSNR_dB': 26.93} 2.2s\n"}
+,{"stream_name":"stdout","time":5422.23010305,"data":"[arcface] naturel: {'condition': 'JPEG qualite 60', 'type': 'naturel', 'ASR_C0': 0.0, 'ASR_C1': 0.0, 'sim_moy': 0.0012, 'D_moy': 0.0196, 'PSNR_dB': 38.13} 2.2s\n"}
+,{"stream_name":"stdout","time":5424.473451853,"data":"[arcface] naturel: {'condition': 'JPEG qualite 30', 'type': 'naturel', 'ASR_C0': 0.0, 'ASR_C1': 0.0, 'sim_moy': 0.0014, 'D_moy': 0.0197, 'PSNR_dB': 34.78} 2.2s\n"}
+,{"stream_name":"stdout","time":5426.71025698,"data":"[arcface] naturel: {'condition': 'Flou gaussien sigma=1.0', 'type': 'naturel', 'ASR_C0': 0.0, 'ASR_C1': 0.0, 'sim_moy': 0.0011, 'D_moy': 0.0179, 'PSNR_dB': 35.18} 2.2s\n"}
+,{"stream_name":"stdout","time":5428.952500342,"data":"[arcface] naturel: {'condition': 'Sous-echantillonnage x2', 'type': 'naturel', 'ASR_C0': 0.0, 'ASR_C1': 0.0, 'sim_moy': 0.0013, 'D_moy': 0.018, 'PSNR_dB': 34.59} 2.2s\n"}
+,{"stream_name":"stdout","time":5431.200710391,"data":"[arcface] naturel: {'condition': 'Luminosite x1.15', 'type': 'naturel', 'ASR_C0': 0.0, 'ASR_C1': 0.0, 'sim_moy': 0.0018, 'D_moy': 0.02, 'PSNR_dB': 24.19} 2.2s\n"}
+,{"stream_name":"stdout","time":5431.200749798,"data":"[arcface] detecteur: {\"Bruit uniforme L_inf=8/255\": {\"AUC_D_pgd8_vs_naturel\": 1.0, \"detection_PGD8_a_1pct_fausse_alarme\": 100.0, \"PSNR_moy_naturel_dB\": 35.06, \"ecart_PSNR_avec_PGD8_dB\": 2.85, \"AUC_D_eot8_vs_naturel\": 0.9644}, \"Bruit gaussien sigma=8/255\": {\"AUC_D_pgd8_vs_naturel\": 1.0, \"detection_PGD8_a_1pct_fausse_alarme\": 100.0, \"PSNR_moy_naturel_dB\": 30.38, \"ecart_PSNR_avec_PGD8_dB\": 7.54, \"AUC_D_eot8_vs_naturel\": \n"}
+,{"stream_name":"stdout","time":5431.459409755,"data":"[c3] corruptions naturelles: 8 conditions | 200 paires evaluees / 200\n"}
+,{"stream_name":"stdout","time":5431.459445004,"data":"[c3] corruption generee: Bruit uniforme L_inf=8/255\n"}
+,{"stream_name":"stdout","time":5431.459450546,"data":"[c3] corruption generee: Bruit gaussien sigma=8/255\n"}
+,{"stream_name":"stdout","time":5431.459454724,"data":"[c3] corruption generee: Bruit gaussien sigma=12/255\n"}
+,{"stream_name":"stdout","time":5432.236104548,"data":"[c3] corruption generee: JPEG qualite 60\n"}
+,{"stream_name":"stdout","time":5432.892708977,"data":"[c3] corruption generee: JPEG qualite 30\n"}
+,{"stream_name":"stdout","time":5432.89274155,"data":"[c3] corruption generee: Flou gaussien sigma=1.0\n"}
+,{"stream_name":"stdout","time":5432.892746629,"data":"[c3] corruption generee: Sous-echantillonnage x2\n"}
+,{"stream_name":"stdout","time":5432.892750003,"data":"[c3] corruption generee: Luminosite x1.15\n"}
+,{"stream_name":"stdout","time":5432.89275437,"data":"[c3] erreurs test: {\"sondes\": 553, \"faux_rejets\": 19, \"frr\": 0.034358047016274866, \"faux_acceptes\": 33, \"far\": 0.0006027727546714888, \"identites_sans_faux_rejet\": 83, \"identites_avec_faux_rejet\": 17, \"frr_mediane_par_identite\": 0.0, \"frr_max_identite\": 0.3333333333333333}\n"}
+,{"stream_name":"stdout","time":5437.449232453,"data":"[c3] naturel: {'condition': 'Bruit uniforme L_inf=8/255', 'type': 'naturel', 'ASR_C0': 0.0, 'ASR_C1': 0.0, 'sim_moy': 0.1124, 'D_moy': 0.0154, 'PSNR_dB': 35.06} 2.2s\n"}
+,{"stream_name":"stdout","time":5439.68139153,"data":"[c3] naturel: {'condition': 'Bruit gaussien sigma=8/255', 'type': 'naturel', 'ASR_C0': 0.0, 'ASR_C1': 0.0, 'sim_moy': 0.1137, 'D_moy': 0.0153, 'PSNR_dB': 30.37} 2.2s\n"}
+,{"stream_name":"stdout","time":5441.932300016,"data":"[c3] naturel: {'condition': 'Bruit gaussien sigma=12/255', 'type': 'naturel', 'ASR_C0': 0.0, 'ASR_C1': 0.0, 'sim_moy': 0.1129, 'D_moy': 0.0155, 'PSNR_dB': 26.93} 2.3s\n"}
+,{"stream_name":"stdout","time":5444.193298233,"data":"[c3] naturel: {'condition': 'JPEG qualite 60', 'type': 'naturel', 'ASR_C0': 0.0, 'ASR_C1': 0.0, 'sim_moy': 0.113, 'D_moy': 0.0159, 'PSNR_dB': 38.13} 2.3s\n"}
+,{"stream_name":"stdout","time":5446.448426519,"data":"[c3] naturel: {'condition': 'JPEG qualite 30', 'type': 'naturel', 'ASR_C0': 0.0, 'ASR_C1': 0.0, 'sim_moy': 0.1129, 'D_moy': 0.0158, 'PSNR_dB': 34.79} 2.3s\n"}
+,{"stream_name":"stdout","time":5448.704682082,"data":"[c3] naturel: {'condition': 'Flou gaussien sigma=1.0', 'type': 'naturel', 'ASR_C0': 0.0, 'ASR_C1': 0.0, 'sim_moy': 0.1135, 'D_moy': 0.0161, 'PSNR_dB': 35.18} 2.3s\n"}
+,{"stream_name":"stdout","time":5450.967144842,"data":"[c3] naturel: {'condition': 'Sous-echantillonnage x2', 'type': 'naturel', 'ASR_C0': 0.0, 'ASR_C1': 0.0, 'sim_moy': 0.1136, 'D_moy': 0.0159, 'PSNR_dB': 34.6} 2.3s\n"}
+,{"stream_name":"stdout","time":5453.239629841,"data":"[c3] naturel: {'condition': 'Luminosite x1.15', 'type': 'naturel', 'ASR_C0': 0.0, 'ASR_C1': 0.0, 'sim_moy': 0.1105, 'D_moy': 0.016, 'PSNR_dB': 24.17} 2.3s\n"}
+,{"stream_name":"stdout","time":5453.23966571,"data":"[c3] detecteur: {\"Bruit uniforme L_inf=8/255\": {\"AUC_D_pgd8_vs_naturel\": 1.0, \"detection_PGD8_a_1pct_fausse_alarme\": 100.0, \"PSNR_moy_naturel_dB\": 35.06, \"ecart_PSNR_avec_PGD8_dB\": 1.9, \"AUC_D_eot8_vs_naturel\": 0.9859}, \"Bruit gaussien sigma=8/255\": {\"AUC_D_pgd8_vs_naturel\": 1.0, \"detection_PGD8_a_1pct_fausse_alarme\": 100.0, \"PSNR_moy_naturel_dB\": 30.37, \"ecart_PSNR_avec_PGD8_dB\": 6.59, \"AUC_D_eot8_vs_naturel\": 0\n"}
+,{"stream_name":"stdout","time":5454.404771493,"data":"STEP11_OK 47.3 s\n"}
+,{"stream_name":"stdout","time":5456.11441148,"data":"fichier det_10g.onnx | 16923827 o | opset 11 | noeuds 158 | entrees [['input.1', [1, 3, '?', '?']]] | sorties [['448', [12800, 1]], ['471', [3200, 1]], ['494', [800, 1]], ['451', [12800, 4]], ['474', [3200, 4]], ['497', [800, 4]], ['454', [12800, 10]], ['477', [3200, 10]], ['500', [800, 10]]]\n"}
+,{"stream_name":"stdout","time":5456.114459406,"data":"fichier model_face_arcface.onnx | 174396444 o | opset 17 | noeuds 140 | entrees [['input', ['batch', 3, 112, 112]]] | sorties [['embedding', ['batch', 'Divembedding_dim_1']]]\n"}
+,{"stream_name":"stdout","time":5456.114466239,"data":"fichier model_face_arcface_robust.onnx | 174396444 o | opset 17 | noeuds 140 | entrees [['input', ['batch', 3, 112, 112]]] | sorties [['embedding', ['batch', 'Divembedding_dim_1']]]\n"}
+,{"stream_name":"stdout","time":5468.37918123,"data":"latences CPU batch=1 (ms): {\"embed_arcface_ms\": 149.58, \"embed_arcface_robust_ms\": 148.22, \"det_scrfd_ms\": 152.2}\n"}
+,{"stream_name":"stderr","time":5469.432084231,"data":"/tmp/ipykernel_22/4094985981.py:146: DeprecationWarning: Conversion of an array with ndim \u003e 0 to a scalar is deprecated, and will error in future. Ensure you extract a single element from your array before performing this operation. (Deprecated NumPy 1.25.)\n"}
+,{"stream_name":"stderr","time":5469.432123125,"data":"  watermarks[\"parity_arcface.npz\"] = \"STEP5_OK\" if float(par[\"cos_min\"]) \u003e 0.999 else \"ECHEC\"\n"}
+,{"stream_name":"stderr","time":5469.432130013,"data":"\n"}
+,{"stream_name":"stderr","time":5469.432133836,"data":"/tmp/ipykernel_22/4094985981.py:146: DeprecationWarning: Conversion of an array with ndim \u003e 0 to a scalar is deprecated, and will error in future. Ensure you extract a single element from your array before performing this operation. (Deprecated NumPy 1.25.)\n"}
+,{"stream_name":"stderr","time":5469.432138597,"data":"  watermarks[\"parity_arcface.npz\"] = \"STEP5_OK\" if float(par[\"cos_min\"]) \u003e 0.999 else \"ECHEC\"\n"}
+,{"stream_name":"stdout","time":5469.433110069,"data":"marqueurs: STEP1_OK STEP2_OK STEP3_OK STEP4_OK STEP5_OK STEP6_OK STEP7_OK STEP8_OK STEP9_OK STEP10_OK STEP11_OK STEP12_OK\n"}
+,{"stream_name":"stdout","time":5469.433131755,"data":"      348 o  SHA256SUMS\n"}
+,{"stream_name":"stdout","time":5469.433136403,"data":"   258882 o  __notebook__.ipynb\n"}
+,{"stream_name":"stdout","time":5469.433141273,"data":"    19271 o  adv_details_c3.npz\n"}
+,{"stream_name":"stdout","time":5469.433145278,"data":"    19187 o  adv_details_v3.npz\n"}
+,{"stream_name":"stdout","time":5469.433149228,"data":"  3931556 o  adv_examples_v3.npz\n"}
+,{"stream_name":"stdout","time":5469.433152717,"data":"   151204 o  alignment.npz\n"}
+,{"stream_name":"stdout","time":5469.433156297,"data":"     1545 o  alignment_report.json\n"}
+,{"stream_name":"stdout","time":5469.433159759,"data":"     2547 o  app_config.json\n"}
+,{"stream_name":"stdout","time":5469.433163241,"data":" 54717056 o  crops112_train_u8.npy\n"}
+,{"stream_name":"stdout","time":5469.433166619,"data":" 45083264 o  crops112_u8.npy\n"}
+,{"stream_name":"stdout","time":5469.433170103,"data":" 16923827 o  det_10g.onnx\n"}
+,{"stream_name":"stdout","time":5469.433175107,"data":"      810 o  embed_report_v3.json\n"}
+,{"stream_name":"stdout","time":5469.433178731,"data":"  6821807 o  embeddings_arcface.npz\n"}
+,{"stream_name":"stdout","time":5469.4331822,"data":"  6830651 o  embeddings_arcface_c3.npz\n"}
+,{"stream_name":"stdout","time":5469.433185651,"data":"  2272994 o  embeddings_substitut_vggface2.npz\n"}
+,{"stream_name":"stdout","time":5469.433190895,"data":"    96578 o  figs/fig_attack_v3_c1_zone.png\n"}
+,{"stream_name":"stdout","time":5469.433194238,"data":"    76204 o  figs/fig_attack_v3_eps.png\n"}
+,{"stream_name":"stdout","time":5469.433216069,"data":"  1143433 o  figs/fig_attack_v3_examples.png\n"}
+,{"stream_name":"stdout","time":5469.433220253,"data":"    74363 o  figs/fig_b2_v3_farfrr.png\n"}
+,{"stream_name":"stdout","time":5469.433224542,"data":"    52049 o  figs/fig_b2_v3_roc.png\n"}
+,{"stream_name":"stdout","time":5469.433228555,"data":"    55819 o  figs/fig_b2_v3_scores.png\n"}
+,{"stream_name":"stdout","time":5469.433232557,"data":"    45019 o  figs/fig_c3_metrics.png\n"}
+,{"stream_name":"stdout","time":5469.433236627,"data":"    58267 o  figs/fig_c3_robustness.png\n"}
+,{"stream_name":"stdout","time":5469.433240699,"data":"    79879 o  figs/fig_c3_training.png\n"}
+,{"stream_name":"stdout","time":5469.433244731,"data":"    50315 o  figs/fig_certified_v3_c3_radius.png\n"}
+,{"stream_name":"stdout","time":5469.433247739,"data":"    51244 o  figs/fig_certified_v3_radius.png\n"}
+,{"stream_name":"stdout","time":5469.433251023,"data":"    52706 o  figs/fig_defense_v3_c3_rs.png\n"}
+,{"stream_name":"stdout","time":5469.433254342,"data":"    54950 o  figs/fig_defense_v3_rs.png\n"}
+,{"stream_name":"stdout","time":5469.433257725,"data":"    79413 o  figs/fig_detector_v3_D.png\n"}
+,{"stream_name":"stdout","time":5469.433260878,"data":"    82318 o  figs/fig_error_v3_identities.png\n"}
+,{"stream_name":"stdout","time":5469.433264923,"data":"    87171 o  figs/fig_natural_v3_vs_adv.png\n"}
+,{"stream_name":"stdout","time":5469.433268144,"data":"174396444 o  model_face_arcface.onnx\n"}
+,{"stream_name":"stdout","time":5469.43327164,"data":"174396444 o  model_face_arcface_robust.onnx\n"}
+,{"stream_name":"stdout","time":5469.433275257,"data":"174748619 o  model_face_arcface_robust.pt\n"}
+,{"stream_name":"stdout","time":5469.433278803,"data":"     1807 o  parity_arcface.npz\n"}
+,{"stream_name":"stdout","time":5469.433282241,"data":"   420359 o  protocol.json\n"}
+,{"stream_name":"stdout","time":5469.433285642,"data":"      631 o  protocol_report.json\n"}
+,{"stream_name":"stdout","time":5469.433289216,"data":"     4184 o  results_attacks_arcface.json\n"}
+,{"stream_name":"stdout","time":5469.433292563,"data":"     4490 o  results_b2_v3.json\n"}
+,{"stream_name":"stdout","time":5469.433295781,"data":"     5349 o  results_c3.json\n"}
+,{"stream_name":"stdout","time":5469.433299069,"data":"    19738 o  results_defense_v3.json\n"}
+,{"stream_name":"stdout","time":5469.433302361,"data":"    38064 o  results_natural_error_v3.json\n"}
+,{"stream_name":"stdout","time":5469.433306277,"data":"     8837 o  rs_details_v3.npz\n"}
+,{"stream_name":"stdout","time":5469.433310104,"data":"     2521 o  step1_report.json\n"}
+,{"stream_name":"stdout","time":5469.433314684,"data":"      289 o  thresholds_c2.json\n"}
+,{"stream_name":"stdout","time":5469.433318221,"data":"      195 o  thresholds_c3.json\n"}
+,{"stream_name":"stdout","time":5469.433321685,"data":"      228 o  thresholds_v3.json\n"}
+,{"stream_name":"stdout","time":5469.433325052,"data":"     6023 o  train_c3_report.json\n"}
+,{"stream_name":"stdout","time":5469.433328643,"data":"   163877 o  train_rows.json\n"}
+,{"stream_name":"stdout","time":5469.433332807,"data":"inventaire: 49 fichiers | 663.4 Mo\n"}
+,{"stream_name":"stdout","time":5469.433336158,"data":"STEP12_OK 14.6 s\n"}
+,{"stream_name":"stderr","time":5475.288742947,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":5475.288774758,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":5475.424065486,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":5475.424103744,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":5476.170066573,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":5476.286234836,"data":"[NbConvertApp] Writing 264168 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":5478.886460901,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":5480.384279077,"data":"[NbConvertApp] Writing 1355680 bytes to __results__.html\n"}
 ]

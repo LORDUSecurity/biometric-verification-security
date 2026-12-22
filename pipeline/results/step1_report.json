@@ -6,7 +6,7 @@
   "gpu": "Tesla T4",
   "n_gpu": 2,
   "vggface2_params": 27910327,
-  "batch32_ms": 56.0,
+  "batch32_ms": 64.5,
   "onnx": "1.23.2",
   "onnxruntime": "1.32.0",
   "ort_providers": [

@@ -142,7 +142,7 @@
     },
     "model_face_arcface_robust.onnx": {
       "taille_Mo": 174.4,
-      "sha256": "9d242e8d132c205e563f4978dd2db83e9d6d3099b8f6fa52e093baab25b1129e",
+      "sha256": "cdcc368db0a0af1d83d36fd7e0dc4c178baf9e15343b0130bec8b79266a942e6",
       "opset": 17,
       "n_nodes": 140,
       "inputs": [
@@ -183,50 +183,49 @@
     }
   },
   "latences_cpu_batch1_ms": {
-    "embed_arcface_ms": 143.66,
-    "embed_arcface_robust_ms": 144.38,
-    "det_scrfd_ms": 160.34
+    "embed_arcface_ms": 149.58,
+    "embed_arcface_robust_ms": 148.22,
+    "det_scrfd_ms": 152.2
   },
   "app_config": {
-    "version": "v3",
+    "version": "v3.1",
     "modele_defaut": "arcface",
     "models": {
       "arcface": {
         "label": "ArcFace R50 (WebFace600K, buffalo_l)",
         "fichier": "model_face_arcface.onnx",
         "taille_entree": 112,
-        "alignement": "SCRFD det_10g + Umeyama 5 points -> 112x112 (repli : recadrage centre 0,86x)",
+        "alignement": "SCRFD det_10g (visage le plus proche du centre si plusieurs) + Umeyama 5 points -> 112x112 (repli : recadrage centre 0,86x)",
         "theta_star": 0.2053,
-        "tau": 0.1254,
-        "theta_eer_val": 0.16699999999999998,
+        "tau": 0.1325,
+        "theta_eer_val": 0.2755,
         "sigma_rs": 0.03,
         "n_rs_app": 16,
         "theta_rs": 0.2034,
         "err_test": {
           "far": 0.0011872796682923265,
-          "frr": 0.014466546112115732,
-          "eer": 0.014448280271065081,
-          "auc": 0.9926933663056536
+          "frr": 0.0018083182640144665,
+          "eer": 0.0018265841050651177,
+          "auc": 0.9996088863944289
         }
       },
       "arcface_robust": {
         "label": "ArcFace R50 robuste (C3, fine-tuning adversarial)",
         "fichier": "model_face_arcface_robust.onnx",
         "taille_entree": 112,
-        "alignement": "SCRFD det_10g + Umeyama 5 points -> 112x112 (repli : recadrage centre 0,86x)",
-        "theta_star": 0.4113,
-        "tau": 0.0713,
-        "theta_eer_val": 0.35200000000000004,
-        "sigma_rs": null,
-        "n_rs_app": 0,
-        "theta_rs": null,
+        "alignement": "SCRFD det_10g (visage le plus proche du centre si plusieurs) + Umeyama 5 points -> 112x112 (repli : recadrage centre 0,86x)",
+        "theta_star": 0.4651,
+        "tau": 0.054,
+        "theta_eer_val": 0.3585,
+        "sigma_rs": 0.03,
+        "n_rs_app": 16,
+        "theta_rs": 0.4753,
         "err_test": {
-          "far": 0.0021919009260781414,
-          "frr": 0.0216998191681736,
-          "eer": 0.01443001443001443,
-          "auc": 0.9934070553247883
-        },
-        "note": "C2 (lissage aleatoire) non calibre pour C3 ; seuls C0 et C1 sont proposes."
+          "far": 0.0006027727546714888,
+          "frr": 0.034358047016274866,
+          "eer": 0.003625769448554259,
+          "auc": 0.998628674642134
+        }
       },
       "vggface2": {
         "label": "FaceNet InceptionResnetV1 (vggface2, v1)",
@@ -259,16 +258,17 @@
       ],
       "ancres_par_cellule": 2,
       "letterbox": "haut-gauche",
+      "selection": "plusieurs visages : centre de boite le plus proche du centre de l'image",
       "normalisation": "(BGR - 127.5) / 128"
     },
     "contrat": "modele : input float32 [batch,3,S,S] RGB [0,1] -> embedding float32 [batch,512] norme L2 = 1",
-    "note": "theta* et tau calibres sur la validation ; C2 : sigma et theta_RS calibres sur la validation avec N = 32 ; l'application utilise N = 16 (latence)."
+    "note": "theta* et tau calibres sur la validation ; C2 : sigma et theta_RS calibres par modele sur la validation avec N = 32 ; l'application utilise N = 16 (latence)."
   },
   "sha256sums": [
     "5838f7fe053675b1c7a08b633df49e7af5495cee0493c7dcf6697200b85b5b91  det_10g.onnx",
     "76f664afcbcfaa2e0d8880565c85d07117db38020723bef1cc9812412f30f0e1  model_face_arcface.onnx",
-    "9d242e8d132c205e563f4978dd2db83e9d6d3099b8f6fa52e093baab25b1129e  model_face_arcface_robust.onnx",
-    "e78adf45f81d4d0af539acc492df36253b66dcb5f2f6327077b9a78fc086bf07  app_config.json"
+    "cdcc368db0a0af1d83d36fd7e0dc4c178baf9e15343b0130bec8b79266a942e6  model_face_arcface_robust.onnx",
+    "804ba85737d038be5621199ec83fa6b7ad3a5baae95667a61f6ee85d4a8da187  app_config.json"
   ],
   "watermarks": {
     "step1_report.json": "STEP1_OK",
@@ -291,31 +291,31 @@
     },
     {
       "fichier": "__notebook__.ipynb",
-      "taille_o": 250650
+      "taille_o": 258882
     },
     {
       "fichier": "adv_details_c3.npz",
-      "taille_o": 19143
+      "taille_o": 19271
     },
     {
       "fichier": "adv_details_v3.npz",
-      "taille_o": 19206
+      "taille_o": 19187
     },
     {
       "fichier": "adv_examples_v3.npz",
-      "taille_o": 3910298
+      "taille_o": 3931556
     },
     {
       "fichier": "alignment.npz",
-      "taille_o": 151283
+      "taille_o": 151204
     },
     {
       "fichier": "alignment_report.json",
-      "taille_o": 1283
+      "taille_o": 1545
     },
     {
       "fichier": "app_config.json",
-      "taille_o": 2460
+      "taille_o": 2547
     },
     {
       "fichier": "crops112_train_u8.npy",
@@ -331,63 +331,71 @@
     },
     {
       "fichier": "embed_report_v3.json",
-      "taille_o": 809
+      "taille_o": 810
     },
     {
       "fichier": "embeddings_arcface.npz",
-      "taille_o": 6821784
+      "taille_o": 6821807
     },
     {
       "fichier": "embeddings_arcface_c3.npz",
-      "taille_o": 6829691
+      "taille_o": 6830651
     },
     {
       "fichier": "embeddings_substitut_vggface2.npz",
-      "taille_o": 2273024
+      "taille_o": 2272994
     },
     {
       "fichier": "figs/fig_attack_v3_c1_zone.png",
-      "taille_o": 97774
+      "taille_o": 96578
     },
     {
       "fichier": "figs/fig_attack_v3_eps.png",
-      "taille_o": 77004
+      "taille_o": 76204
     },
     {
       "fichier": "figs/fig_attack_v3_examples.png",
-      "taille_o": 931524
+      "taille_o": 1143433
     },
     {
       "fichier": "figs/fig_b2_v3_farfrr.png",
-      "taille_o": 75246
+      "taille_o": 74363
     },
     {
       "fichier": "figs/fig_b2_v3_roc.png",
-      "taille_o": 51910
+      "taille_o": 52049
     },
     {
       "fichier": "figs/fig_b2_v3_scores.png",
-      "taille_o": 55861
+      "taille_o": 55819
     },
     {
       "fichier": "figs/fig_c3_metrics.png",
-      "taille_o": 44649
+      "taille_o": 45019
     },
     {
       "fichier": "figs/fig_c3_robustness.png",
-      "taille_o": 58345
+      "taille_o": 58267
     },
     {
       "fichier": "figs/fig_c3_training.png",
-      "taille_o": 75776
+      "taille_o": 79879
+    },
+    {
+      "fichier": "figs/fig_certified_v3_c3_radius.png",
+      "taille_o": 50315
     },
     {
       "fichier": "figs/fig_certified_v3_radius.png",
-      "taille_o": 48746
+      "taille_o": 51244
+    },
+    {
+      "fichier": "figs/fig_defense_v3_c3_rs.png",
+      "taille_o": 52706
     },
     {
       "fichier": "figs/fig_defense_v3_rs.png",
-      "taille_o": 53633
+      "taille_o": 54950
     },
     {
       "fichier": "figs/fig_detector_v3_D.png",
@@ -395,11 +403,11 @@
     },
     {
       "fichier": "figs/fig_error_v3_identities.png",
-      "taille_o": 81799
+      "taille_o": 82318
     },
     {
       "fichier": "figs/fig_natural_v3_vs_adv.png",
-      "taille_o": 87242
+      "taille_o": 87171
     },
     {
       "fichier": "model_face_arcface.onnx",
@@ -427,27 +435,27 @@
     },
     {
       "fichier": "results_attacks_arcface.json",
-      "taille_o": 4181
+      "taille_o": 4184
     },
     {
       "fichier": "results_b2_v3.json",
-      "taille_o": 4597
+      "taille_o": 4490
     },
     {
       "fichier": "results_c3.json",
-      "taille_o": 5371
+      "taille_o": 5349
     },
     {
       "fichier": "results_defense_v3.json",
-      "taille_o": 9415
+      "taille_o": 19738
     },
     {
       "fichier": "results_natural_error_v3.json",
-      "taille_o": 53721
+      "taille_o": 38064
     },
     {
       "fichier": "rs_details_v3.npz",
-      "taille_o": 4362
+      "taille_o": 8837
     },
     {
       "fichier": "step1_report.json",
@@ -455,19 +463,19 @@
     },
     {
       "fichier": "thresholds_c2.json",
-      "taille_o": 132
+      "taille_o": 289
     },
     {
       "fichier": "thresholds_c3.json",
-      "taille_o": 209
+      "taille_o": 195
     },
     {
       "fichier": "thresholds_v3.json",
-      "taille_o": 258
+      "taille_o": 228
     },
     {
       "fichier": "train_c3_report.json",
-      "taille_o": 6080
+      "taille_o": 6023
     },
     {
       "fichier": "train_rows.json",
@@ -481,20 +489,20 @@
       "auc_test": 0.9980563889964856
     },
     "v3_arcface": {
-      "frr_test": 0.014466546112115732,
-      "eer_test": 0.014448280271065081,
-      "auc_test": 0.9926933663056536
+      "frr_test": 0.0018083182640144665,
+      "eer_test": 0.0018265841050651177,
+      "auc_test": 0.9996088863944289
     },
     "v3_c3": {
-      "frr_test": 0.0216998191681736,
-      "eer_test": 0.01443001443001443,
-      "auc_test": 0.9934070553247883
+      "frr_test": 0.034358047016274866,
+      "eer_test": 0.003625769448554259,
+      "auc_test": 0.998628674642134
     }
   },
   "gpu": "Tesla T4",
   "torch": "2.11.0+cu130",
   "onnxruntime": "1.32.0",
   "onnx": "1.23.2",
-  "temps_total_s": 14.3,
+  "temps_total_s": 14.6,
   "watermark": "STEP12_OK"
 }

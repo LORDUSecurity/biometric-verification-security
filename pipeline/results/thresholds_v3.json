@@ -1,8 +1,8 @@
 {
   "theta_star": 0.2053,
-  "theta_eer_val": 0.16699999999999998,
-  "eer_val": 0.006153846153846154,
-  "tau": 0.1254,
+  "theta_eer_val": 0.2755,
+  "eer_val": 0.0,
+  "tau": 0.1325,
   "modele": "ArcFace R50 WebFace600K (buffalo_l w600k_r50.onnx)",
   "reseau": "SCRFD det_10g + Umeyama 112x112",
   "watermark": "STEP6_OK"

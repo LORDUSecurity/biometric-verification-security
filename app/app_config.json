@@ -1,43 +1,42 @@
 {
-  "version": "v3",
+  "version": "v3.1",
   "modele_defaut": "arcface",
   "models": {
     "arcface": {
       "label": "ArcFace R50 (WebFace600K, buffalo_l)",
       "fichier": "model_face_arcface.onnx",
       "taille_entree": 112,
-      "alignement": "SCRFD det_10g + Umeyama 5 points -> 112x112 (repli : recadrage centre 0,86x)",
+      "alignement": "SCRFD det_10g (visage le plus proche du centre si plusieurs) + Umeyama 5 points -> 112x112 (repli : recadrage centre 0,86x)",
       "theta_star": 0.2053,
-      "tau": 0.1254,
-      "theta_eer_val": 0.16699999999999998,
+      "tau": 0.1325,
+      "theta_eer_val": 0.2755,
       "sigma_rs": 0.03,
       "n_rs_app": 16,
       "theta_rs": 0.2034,
       "err_test": {
         "far": 0.0011872796682923265,
-        "frr": 0.014466546112115732,
-        "eer": 0.014448280271065081,
-        "auc": 0.9926933663056536
+        "frr": 0.0018083182640144665,
+        "eer": 0.0018265841050651177,
+        "auc": 0.9996088863944289
       }
     },
     "arcface_robust": {
       "label": "ArcFace R50 robuste (C3, fine-tuning adversarial)",
       "fichier": "model_face_arcface_robust.onnx",
       "taille_entree": 112,
-      "alignement": "SCRFD det_10g + Umeyama 5 points -> 112x112 (repli : recadrage centre 0,86x)",
-      "theta_star": 0.4113,
-      "tau": 0.0713,
-      "theta_eer_val": 0.35200000000000004,
-      "sigma_rs": null,
-      "n_rs_app": 0,
-      "theta_rs": null,
+      "alignement": "SCRFD det_10g (visage le plus proche du centre si plusieurs) + Umeyama 5 points -> 112x112 (repli : recadrage centre 0,86x)",
+      "theta_star": 0.4651,
+      "tau": 0.054,
+      "theta_eer_val": 0.3585,
+      "sigma_rs": 0.03,
+      "n_rs_app": 16,
+      "theta_rs": 0.4753,
       "err_test": {
-        "far": 0.0021919009260781414,
-        "frr": 0.0216998191681736,
-        "eer": 0.01443001443001443,
-        "auc": 0.9934070553247883
-      },
-      "note": "C2 (lissage aleatoire) non calibre pour C3 ; seuls C0 et C1 sont proposes."
+        "far": 0.0006027727546714888,
+        "frr": 0.034358047016274866,
+        "eer": 0.003625769448554259,
+        "auc": 0.998628674642134
+      }
     },
     "vggface2": {
       "label": "FaceNet InceptionResnetV1 (vggface2, v1)",
@@ -70,8 +69,9 @@
     ],
     "ancres_par_cellule": 2,
     "letterbox": "haut-gauche",
+    "selection": "plusieurs visages : centre de boite le plus proche du centre de l'image",
     "normalisation": "(BGR - 127.5) / 128"
   },
   "contrat": "modele : input float32 [batch,3,S,S] RGB [0,1] -> embedding float32 [batch,512] norme L2 = 1",
-  "note": "theta* et tau calibres sur la validation ; C2 : sigma et theta_RS calibres sur la validation avec N = 32 ; l'application utilise N = 16 (latence)."
+  "note": "theta* et tau calibres sur la validation ; C2 : sigma et theta_RS calibres par modele sur la validation avec N = 32 ; l'application utilise N = 16 (latence)."
 }

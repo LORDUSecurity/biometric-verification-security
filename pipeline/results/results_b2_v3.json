@@ -27,12 +27,12 @@
     "val": {
       "identites": 60,
       "sondes": 325,
-      "theta_eer": 0.16699999999999998,
-      "eer": 0.006153846153846154,
+      "theta_eer": 0.2755,
+      "eer": 0.0,
       "theta_star": 0.2053,
       "far_theta_star": 0.0009908735332464147,
-      "frr_theta_star": 0.006153846153846154,
-      "auc": 0.9975328452512285
+      "frr_theta_star": 0.0,
+      "auc": 1.0
     },
     "test": {
       "identites": 100,
@@ -40,39 +40,39 @@
       "genuines": 553,
       "imposteurs": 54747,
       "far_theta_star": 0.0011872796682923265,
-      "frr_theta_star": 0.014466546112115732,
-      "eer": 0.014448280271065081,
-      "theta_eer_test": 0.14,
-      "auc": 0.9926933663056536,
+      "frr_theta_star": 0.0018083182640144665,
+      "eer": 0.0018265841050651177,
+      "theta_eer_test": 0.196,
+      "auc": 0.9996088863944289,
       "n_faux_acceptes": 65,
-      "n_faux_rejets": 8,
-      "score_gen_moy": 0.7123334659653203,
-      "score_imp_moy": 0.007717718149508767,
+      "n_faux_rejets": 1,
+      "score_gen_moy": 0.7312286182600453,
+      "score_imp_moy": 0.007778005192898836,
       "bootstrap": {
         "FAR": {
           "val": 0.0011872796682923265,
           "ci95": [
             0.0008950262114819077,
-            0.0015160648072040477
+            0.0014977989661533965
           ]
         },
         "FRR": {
-          "val": 0.01446654611211573,
+          "val": 0.001808318264014508,
           "ci95": [
-            0.005424954792043413,
-            0.025316455696202556
+            0.0,
+            0.005424954792043413
           ]
         },
         "EER": {
           "ci95": [
-            0.005424726469030266,
-            0.026980245492903718
+            0.0,
+            0.005443220633094051
           ]
         },
         "AUC": {
           "ci95": [
-            0.9857090404781937,
-            0.9976639054528358
+            0.9988160506272301,
+            1.0
           ]
         },
         "B_rates": 2000,
@@ -80,16 +80,16 @@
       }
     },
     "c1": {
-      "tau": 0.1254,
-      "D_val_gen_moy": 0.04592267575923149,
-      "D_val_gen_p99": 0.12531030890118486,
+      "tau": 0.1325,
+      "D_val_gen_moy": 0.04710219831496379,
+      "D_val_gen_p99": 0.1324116761854861,
       "D_val_gen_max": 0.1672130042580131,
       "far_val": 0.0009908735332464147,
-      "frr_val": 0.018461538461538463,
+      "frr_val": 0.012307692307692308,
       "far_test": 0.0011872796682923265,
-      "frr_test": 0.023508137432188065,
-      "D_test_gen_moy": 0.04466839986295471,
-      "D_test_imp_moy": 0.02953406068182149
+      "frr_test": 0.0054249547920434,
+      "D_test_gen_moy": 0.04564049443288405,
+      "D_test_imp_moy": 0.029527276102570815
     },
     "embed": {
       "n_images": 1198,
@@ -98,11 +98,11 @@
         "modele": "w600k_r50.onnx (ArcFace R50, WebFace600K, buffalo_l)",
         "dim": 512,
         "normalisation": "L2 (features brutes non normees)",
-        "norme_brute_moyenne": 21.98196107986019,
-        "temps_orig_s": 247.43,
-        "temps_t1_s": 277.53,
-        "temps_t2_s": 313.98,
-        "img_s_orig": 4.8,
+        "norme_brute_moyenne": 21.985592822418592,
+        "temps_orig_s": 259.67,
+        "temps_t1_s": 265.45,
+        "temps_t2_s": 244.36,
+        "img_s_orig": 4.6,
         "T1": "filtre median 5x5 sur le recadrage 112 en [0,1]",
         "T2": "decalage circulaire (2,-2) px"
       },
@@ -110,7 +110,7 @@
         "modele": "InceptionResnetV1 (vggface2)",
         "dim": 512,
         "entree": "recadrage 112 redimensionne 160 (bilineaire)",
-        "temps_s": 2.34,
+        "temps_s": 2.48,
         "norme_moyenne_emb": 1.0
       },
       "gpu": "Tesla T4",
@@ -130,7 +130,7 @@
     "n_faux_rejets": 78,
     "n_faux_acceptes": 25,
     "regression_ok": true,
-    "gain_frr_abs": -0.12658227848101267
+    "gain_frr_abs": -0.13924050632911392
   },
   "embed": {
     "n_images": 1198,
@@ -139,11 +139,11 @@
       "modele": "w600k_r50.onnx (ArcFace R50, WebFace600K, buffalo_l)",
       "dim": 512,
       "normalisation": "L2 (features brutes non normees)",
-      "norme_brute_moyenne": 21.98196107986019,
-      "temps_orig_s": 247.43,
-      "temps_t1_s": 277.53,
-      "temps_t2_s": 313.98,
-      "img_s_orig": 4.8,
+      "norme_brute_moyenne": 21.985592822418592,
+      "temps_orig_s": 259.67,
+      "temps_t1_s": 265.45,
+      "temps_t2_s": 244.36,
+      "img_s_orig": 4.6,
       "T1": "filtre median 5x5 sur le recadrage 112 en [0,1]",
       "T2": "decalage circulaire (2,-2) px"
     },
@@ -151,7 +151,7 @@
       "modele": "InceptionResnetV1 (vggface2)",
       "dim": 512,
       "entree": "recadrage 112 redimensionne 160 (bilineaire)",
-      "temps_s": 2.34,
+      "temps_s": 2.48,
       "norme_moyenne_emb": 1.0
     },
     "gpu": "Tesla T4",

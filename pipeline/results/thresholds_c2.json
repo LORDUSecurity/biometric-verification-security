@@ -3,5 +3,15 @@
   "N": 32,
   "theta_rs": 0.2034,
   "modele": "ArcFace R50 (WebFace600K, buffalo_l)",
+  "arcface": {
+    "sigma": 0.03,
+    "theta_rs": 0.2034,
+    "N": 32
+  },
+  "arcface_robust": {
+    "sigma": 0.03,
+    "theta_rs": 0.4753,
+    "N": 32
+  },
   "watermark": "STEP10_OK"
 }

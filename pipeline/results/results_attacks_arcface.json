@@ -5,11 +5,11 @@
     "n_paires_rejetees_avant_attaque": 199,
     "modele": "ArcFace R50 WebFace600K (jumeau torch)",
     "reseau": "SCRFD+Umeyama gele, grille grid_sample 250->112",
-    "sim_avant_moy": 0.0019873923156410456,
+    "sim_avant_moy": 0.001623071962967515,
     "sim_avant_max": 0.1517382711172104,
-    "D_clean_moy": 0.019975440576672554,
+    "D_clean_moy": 0.019838176667690277,
     "theta_star": 0.2053,
-    "tau": 0.1254,
+    "tau": 0.1325,
     "device": "cuda",
     "gpu": "Tesla T4"
   },
@@ -19,68 +19,68 @@
       "eps_niveaux": 0,
       "ASR_C0": 0.0,
       "ASR_C1": 0.0,
-      "sim_moy": 0.002,
-      "D_moy": 0.02,
+      "sim_moy": 0.0016,
+      "D_moy": 0.0198,
       "PSNR_dB": null
     },
     {
       "condition": "FGSM 1 pas eps=8/255",
       "eps_niveaux": 8,
-      "ASR_C0": 99.5,
-      "ASR_C1": 95.5,
-      "sim_moy": 0.4443,
-      "D_moy": 0.0724,
-      "PSNR_dB": 35.46,
-      "temps_s": 3.8
+      "ASR_C0": 100.0,
+      "ASR_C1": 98.0,
+      "sim_moy": 0.4482,
+      "D_moy": 0.073,
+      "PSNR_dB": 35.35,
+      "temps_s": 3.3
     },
     {
       "condition": "PGD-20 eps=4/255",
       "eps_niveaux": 4,
       "ASR_C0": 100.0,
       "ASR_C1": 0.0,
-      "sim_moy": 0.6728,
-      "D_moy": 0.3742,
-      "PSNR_dB": 42.91,
-      "temps_s": 31.0
+      "sim_moy": 0.6746,
+      "D_moy": 0.3769,
+      "PSNR_dB": 42.8,
+      "temps_s": 26.0
     },
     {
       "condition": "PGD-20 eps=8/255",
       "eps_niveaux": 8,
       "ASR_C0": 100.0,
-      "ASR_C1": 0.5,
-      "sim_moy": 0.8065,
-      "D_moy": 0.3639,
-      "PSNR_dB": 38.03,
-      "temps_s": 29.9
+      "ASR_C1": 0.0,
+      "sim_moy": 0.8091,
+      "D_moy": 0.3664,
+      "PSNR_dB": 37.92,
+      "temps_s": 26.7
     },
     {
       "condition": "PGD-20 eps=16/255",
       "eps_niveaux": 16,
       "ASR_C0": 100.0,
-      "ASR_C1": 1.0,
-      "sim_moy": 0.8345,
-      "D_moy": 0.259,
-      "PSNR_dB": 32.72,
-      "temps_s": 29.3
+      "ASR_C1": 0.5,
+      "sim_moy": 0.838,
+      "D_moy": 0.26,
+      "PSNR_dB": 32.61,
+      "temps_s": 27.2
     },
     {
       "condition": "PGD-100 eps=8/255",
       "eps_niveaux": 8,
       "ASR_C0": 100.0,
-      "ASR_C1": 0.5,
-      "sim_moy": 0.9058,
-      "D_moy": 0.4892,
-      "PSNR_dB": 37.68,
-      "temps_s": 140.1
+      "ASR_C1": 0.0,
+      "sim_moy": 0.9078,
+      "D_moy": 0.4915,
+      "PSNR_dB": 37.57,
+      "temps_s": 134.1
     },
     {
       "condition": "EOT-PGD-20 (adaptatif C1) eps=8/255",
       "eps_niveaux": 8,
       "ASR_C0": 100.0,
       "ASR_C1": 99.5,
-      "sim_moy": 0.7838,
-      "D_moy": 0.0617,
-      "PSNR_dB": 37.8,
+      "sim_moy": 0.7867,
+      "D_moy": 0.0619,
+      "PSNR_dB": 37.69,
       "temps_s": 78.7
     },
     {
@@ -88,36 +88,36 @@
       "eps_niveaux": 16,
       "ASR_C0": 100.0,
       "ASR_C1": 100.0,
-      "sim_moy": 0.8304,
+      "sim_moy": 0.8333,
       "D_moy": 0.0385,
-      "PSNR_dB": 32.59,
-      "temps_s": 78.7
+      "PSNR_dB": 32.48,
+      "temps_s": 79.0
     },
     {
       "condition": "Transfert vggface2 eps=8/255",
       "eps_niveaux": 8,
       "ASR_C0": 7.5,
       "ASR_C1": 7.0,
-      "sim_moy": 0.0918,
-      "D_moy": 0.0351,
-      "PSNR_dB": 38.06,
-      "temps_s": 17.4
+      "sim_moy": 0.0927,
+      "D_moy": 0.0347,
+      "PSNR_dB": 37.97,
+      "temps_s": 17.5
     },
     {
       "condition": "Transfert vggface2 eps=16/255",
       "eps_niveaux": 16,
-      "ASR_C0": 20.6,
-      "ASR_C1": 20.1,
-      "sim_moy": 0.1368,
-      "D_moy": 0.0363,
-      "PSNR_dB": 32.82,
+      "ASR_C0": 25.6,
+      "ASR_C1": 25.6,
+      "sim_moy": 0.1428,
+      "D_moy": 0.0379,
+      "PSNR_dB": 32.71,
       "temps_s": 17.4
     }
   ],
   "watermark": "STEP7_OK",
   "transfert": {
     "substitut": "InceptionResnetV1 (vggface2) sur recadrage 112->160",
-    "parite_cache_cos_min": 0.9997564554214478,
+    "parite_cache_cos_min": 0.9999594688415527,
     "cible": "gabarit substitut = moyenne des embeddings substitut des 2 images d'enrolement"
   },
   "requetes": {
@@ -132,10 +132,10 @@
     },
     "ASR_C0_final": 20.0,
     "ASR_C1_final": 20.0,
-    "sim_moy": 0.1353,
-    "D_moy": 0.0305,
-    "PSNR_dB": 34.55,
-    "temps_s": 58.3
+    "sim_moy": 0.1388,
+    "D_moy": 0.0306,
+    "PSNR_dB": 34.24,
+    "temps_s": 59.0
   },
   "redetection": {
     "note": "images adversariales quantifiees en uint8, SCRFD + Umeyama re-executes",
@@ -144,29 +144,29 @@
         "n": 50,
         "detectes": 50,
         "points_perdus": 0,
-        "derive_kps_px_moy": 1.494272490534783,
-        "derive_kps_px_max": 4.9701728437062265,
+        "derive_kps_px_moy": 1.4814349439418828,
+        "derive_kps_px_max": 5.78655056328634,
         "ASR_C0_grille_gelee": 100.0,
         "ASR_C0_redetecte": 100.0,
-        "ASR_C1_grille_gelee": 2.0,
-        "ASR_C1_redetecte": 2.0,
-        "sim_moy_redetecte": 0.7568,
-        "temps_s": 8.4
+        "ASR_C1_grille_gelee": 0.0,
+        "ASR_C1_redetecte": 0.0,
+        "sim_moy_redetecte": 0.7586,
+        "temps_s": 15.9
       },
       "16": {
         "n": 50,
         "detectes": 50,
         "points_perdus": 0,
-        "derive_kps_px_moy": 3.3327546272768642,
-        "derive_kps_px_max": 71.98224860532834,
+        "derive_kps_px_moy": 1.9074384067939594,
+        "derive_kps_px_max": 3.828139305848279,
         "ASR_C0_grille_gelee": 100.0,
-        "ASR_C0_redetecte": 98.0,
-        "ASR_C1_grille_gelee": 2.0,
+        "ASR_C0_redetecte": 100.0,
+        "ASR_C1_grille_gelee": 0.0,
         "ASR_C1_redetecte": 0.0,
-        "sim_moy_redetecte": 0.784,
-        "temps_s": 8.4
+        "sim_moy_redetecte": 0.8042,
+        "temps_s": 13.4
       }
     }
   },
-  "temps_total_s": 510.8
+  "temps_total_s": 507.7
 }

@@ -1,5 +1,6 @@
 {
   "detecteur": "SCRFD det_10g (buffalo_l), entree 640x640, seuil 0.5, NMS 0.4",
+  "selection": "si plusieurs visages : celui dont le centre de boite est le plus proche du centre de l'image (LFW : visage cible centre par funneling) ; egalite ou visage unique : inchange",
   "alignement": "Umeyama 5 points -> gabarit ArcFace 112x112, cv2.warpAffine INTER_LINEAR, repli = recadrage centre 0.86",
   "protocole": {
     "n": 1198,
@@ -7,16 +8,18 @@
     "taux_detection": 0.9941569282136895,
     "repli": 7,
     "score_min": 0.5001630783081055,
-    "score_med": 0.8464874029159546,
+    "score_med": 0.8464162945747375,
     "n_faces_total": 1479,
-    "temps_s": 254.0
+    "multi_visages": 211,
+    "visage_retenu_hors_meilleur_score": 14,
+    "temps_s": 320.6
   },
   "train_c3": {
     "n": 1454,
     "detectes": 1450,
     "taux_detection": 0.9972489683631361,
     "repli": 4,
-    "temps_s": 317.5
+    "temps_s": 383.6
   },
   "grid_sample_vs_warpaffine": {
     "n_images": 30,

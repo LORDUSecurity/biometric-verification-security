@@ -1,8 +1,8 @@
 {
-  "theta_star": 0.4113,
-  "theta_eer_val": 0.35200000000000004,
-  "eer_val": 0.006127770534550195,
-  "tau": 0.0713,
+  "theta_star": 0.4651,
+  "theta_eer_val": 0.3585,
+  "eer_val": 0.009230769230769232,
+  "tau": 0.054,
   "modele": "ArcFace R50 robuste C3 (fine-tuning adversarial)",
   "watermark": "STEP9_OK"
 }

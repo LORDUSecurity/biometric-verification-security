@@ -7,7 +7,7 @@ Trois extracteurs (configures dans app_config.json) :
   - vggface2       : FaceNet InceptionResnetV1 (vggface2, v1), redimensionnement direct 160x160
 Contrat des modeles : entree [S,S] RGB [0,1] -> embedding 512-d (normalisation L2 appliquee dans embed()).
 Les modeles sont pris a cote de app.py s'ils y sont, sinon telecharges via kagglehub :
-mohamedaminelord/modeles-arcface-securite-biometrique (v3) et mohamedaminelord/modele-onnx-securite-biometrique (v1).
+mohamedaminelord/modeles-arcface-securite-biometrique (v3.1) et mohamedaminelord/modele-onnx-securite-biometrique (v1).
 """
 import json
 import logging
@@ -23,7 +23,7 @@ logging.getLogger("kagglehub").setLevel(logging.ERROR)
 
 ROOT = Path(__file__).resolve().parent
 CONFIG_PATH = ROOT / "app_config.json"
-DATASET_V2 = "mohamedaminelord/modeles-arcface-securite-biometrique/versions/1"
+DATASET_V2 = "mohamedaminelord/modeles-arcface-securite-biometrique/versions/3"
 DATASET_V1 = "mohamedaminelord/modele-onnx-securite-biometrique"
 ARC_DST = np.array([[38.2946, 51.6963], [73.5318, 51.5014], [56.0252, 71.7366],
                     [41.5493, 92.3655], [70.7299, 92.3655]], dtype=np.float64)
@@ -168,10 +168,17 @@ def _fallback_matrix(h, w, size=112, frac=0.86):
 
 
 def detect_align(det_sess, img_rgb_u8, det_cfg, size=112):
-    """Visage le plus sur (score max) -> 5 points -> Umeyama -> warpAffine size x size ; repli = recadrage centre 0.86."""
+    """Visage unique, ou parmi plusieurs celui dont la boite est la plus proche du centre de l'image
+    -> 5 points -> Umeyama -> warpAffine size x size ; repli = recadrage centre 0.86."""
     det, kps = _scrfd_detect(det_sess, img_rgb_u8, det_cfg)
     if det.shape[0] > 0:
-        k = int(np.argmax(det[:, 4]))
+        h, w = img_rgb_u8.shape[:2]
+        if det.shape[0] == 1:
+            k = 0
+        else:
+            cx = (det[:, 0] + det[:, 2]) / 2.0
+            cy = (det[:, 1] + det[:, 3]) / 2.0
+            k = int(np.argmin(np.hypot(cx - w / 2.0, cy - h / 2.0)))
         M = _estimate_norm(kps[k], size)
         crop = cv2.warpAffine(img_rgb_u8, M, (size, size), flags=cv2.INTER_LINEAR,
                               borderMode=cv2.BORDER_CONSTANT, borderValue=0)
