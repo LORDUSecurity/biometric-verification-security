@@ -1,6 +1,7 @@
 {
   "sigma": 0.03,
   "N": 32,
-  "theta_rs": 0.6229,
-  "watermark": "STEP6_OK"
+  "theta_rs": 0.2034,
+  "modele": "ArcFace R50 (WebFace600K, buffalo_l)",
+  "watermark": "STEP10_OK"
 }

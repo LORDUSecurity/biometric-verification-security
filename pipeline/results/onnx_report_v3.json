@@ -1,0 +1,500 @@
+{
+  "fichiers": {
+    "det_10g.onnx": {
+      "taille_Mo": 16.9,
+      "sha256": "5838f7fe053675b1c7a08b633df49e7af5495cee0493c7dcf6697200b85b5b91",
+      "opset": 11,
+      "n_nodes": 158,
+      "inputs": [
+        [
+          "input.1",
+          [
+            1,
+            3,
+            "?",
+            "?"
+          ]
+        ]
+      ],
+      "outputs": [
+        [
+          "448",
+          [
+            12800,
+            1
+          ]
+        ],
+        [
+          "471",
+          [
+            3200,
+            1
+          ]
+        ],
+        [
+          "494",
+          [
+            800,
+            1
+          ]
+        ],
+        [
+          "451",
+          [
+            12800,
+            4
+          ]
+        ],
+        [
+          "474",
+          [
+            3200,
+            4
+          ]
+        ],
+        [
+          "497",
+          [
+            800,
+            4
+          ]
+        ],
+        [
+          "454",
+          [
+            12800,
+            10
+          ]
+        ],
+        [
+          "477",
+          [
+            3200,
+            10
+          ]
+        ],
+        [
+          "500",
+          [
+            800,
+            10
+          ]
+        ]
+      ],
+      "ops": {
+        "Add": 16,
+        "AveragePool": 3,
+        "Concat": 2,
+        "Conv": 58,
+        "Gather": 4,
+        "MaxPool": 1,
+        "Mul": 3,
+        "Relu": 36,
+        "Reshape": 9,
+        "Resize": 2,
+        "Shape": 6,
+        "Sigmoid": 3,
+        "Slice": 2,
+        "Transpose": 9,
+        "Unsqueeze": 4
+      }
+    },
+    "model_face_arcface.onnx": {
+      "taille_Mo": 174.4,
+      "sha256": "76f664afcbcfaa2e0d8880565c85d07117db38020723bef1cc9812412f30f0e1",
+      "opset": 17,
+      "n_nodes": 140,
+      "inputs": [
+        [
+          "input",
+          [
+            "batch",
+            3,
+            112,
+            112
+          ]
+        ]
+      ],
+      "outputs": [
+        [
+          "embedding",
+          [
+            "batch",
+            "Divembedding_dim_1"
+          ]
+        ]
+      ],
+      "ops": {
+        "Add": 24,
+        "BatchNormalization": 26,
+        "Clip": 1,
+        "Constant": 3,
+        "Conv": 53,
+        "Div": 2,
+        "Expand": 1,
+        "Flatten": 1,
+        "Gemm": 1,
+        "PRelu": 25,
+        "ReduceL2": 1,
+        "Shape": 1,
+        "Sub": 1
+      }
+    },
+    "model_face_arcface_robust.onnx": {
+      "taille_Mo": 174.4,
+      "sha256": "9d242e8d132c205e563f4978dd2db83e9d6d3099b8f6fa52e093baab25b1129e",
+      "opset": 17,
+      "n_nodes": 140,
+      "inputs": [
+        [
+          "input",
+          [
+            "batch",
+            3,
+            112,
+            112
+          ]
+        ]
+      ],
+      "outputs": [
+        [
+          "embedding",
+          [
+            "batch",
+            "Divembedding_dim_1"
+          ]
+        ]
+      ],
+      "ops": {
+        "Add": 24,
+        "BatchNormalization": 26,
+        "Clip": 1,
+        "Constant": 3,
+        "Conv": 53,
+        "Div": 2,
+        "Expand": 1,
+        "Flatten": 1,
+        "Gemm": 1,
+        "PRelu": 25,
+        "ReduceL2": 1,
+        "Shape": 1,
+        "Sub": 1
+      }
+    }
+  },
+  "latences_cpu_batch1_ms": {
+    "embed_arcface_ms": 143.66,
+    "embed_arcface_robust_ms": 144.38,
+    "det_scrfd_ms": 160.34
+  },
+  "app_config": {
+    "version": "v3",
+    "modele_defaut": "arcface",
+    "models": {
+      "arcface": {
+        "label": "ArcFace R50 (WebFace600K, buffalo_l)",
+        "fichier": "model_face_arcface.onnx",
+        "taille_entree": 112,
+        "alignement": "SCRFD det_10g + Umeyama 5 points -> 112x112 (repli : recadrage centre 0,86x)",
+        "theta_star": 0.2053,
+        "tau": 0.1254,
+        "theta_eer_val": 0.16699999999999998,
+        "sigma_rs": 0.03,
+        "n_rs_app": 16,
+        "theta_rs": 0.2034,
+        "err_test": {
+          "far": 0.0011872796682923265,
+          "frr": 0.014466546112115732,
+          "eer": 0.014448280271065081,
+          "auc": 0.9926933663056536
+        }
+      },
+      "arcface_robust": {
+        "label": "ArcFace R50 robuste (C3, fine-tuning adversarial)",
+        "fichier": "model_face_arcface_robust.onnx",
+        "taille_entree": 112,
+        "alignement": "SCRFD det_10g + Umeyama 5 points -> 112x112 (repli : recadrage centre 0,86x)",
+        "theta_star": 0.4113,
+        "tau": 0.0713,
+        "theta_eer_val": 0.35200000000000004,
+        "sigma_rs": null,
+        "n_rs_app": 0,
+        "theta_rs": null,
+        "err_test": {
+          "far": 0.0021919009260781414,
+          "frr": 0.0216998191681736,
+          "eer": 0.01443001443001443,
+          "auc": 0.9934070553247883
+        },
+        "note": "C2 (lissage aleatoire) non calibre pour C3 ; seuls C0 et C1 sont proposes."
+      },
+      "vggface2": {
+        "label": "FaceNet InceptionResnetV1 (vggface2, v1)",
+        "fichier": "model_face_embed.onnx",
+        "taille_entree": 160,
+        "alignement": "redimensionnement direct 160x160 (sans detection)",
+        "theta_star": 0.6217,
+        "tau": 0.1615,
+        "theta_eer_val": 0.439,
+        "sigma_rs": 0.03,
+        "n_rs_app": 16,
+        "theta_rs": 0.6229,
+        "err_test": {
+          "far": 0.0004566460262662794,
+          "frr": 0.1410488245931284,
+          "eer": 0.01776353042175827,
+          "auc": 0.9980563889964856
+        }
+      }
+    },
+    "detector": {
+      "fichier": "det_10g.onnx",
+      "taille_entree": 640,
+      "det_thresh": 0.5,
+      "nms_thresh": 0.4,
+      "strides": [
+        8,
+        16,
+        32
+      ],
+      "ancres_par_cellule": 2,
+      "letterbox": "haut-gauche",
+      "normalisation": "(BGR - 127.5) / 128"
+    },
+    "contrat": "modele : input float32 [batch,3,S,S] RGB [0,1] -> embedding float32 [batch,512] norme L2 = 1",
+    "note": "theta* et tau calibres sur la validation ; C2 : sigma et theta_RS calibres sur la validation avec N = 32 ; l'application utilise N = 16 (latence)."
+  },
+  "sha256sums": [
+    "5838f7fe053675b1c7a08b633df49e7af5495cee0493c7dcf6697200b85b5b91  det_10g.onnx",
+    "76f664afcbcfaa2e0d8880565c85d07117db38020723bef1cc9812412f30f0e1  model_face_arcface.onnx",
+    "9d242e8d132c205e563f4978dd2db83e9d6d3099b8f6fa52e093baab25b1129e  model_face_arcface_robust.onnx",
+    "e78adf45f81d4d0af539acc492df36253b66dcb5f2f6327077b9a78fc086bf07  app_config.json"
+  ],
+  "watermarks": {
+    "step1_report.json": "STEP1_OK",
+    "protocol_report.json": "STEP2_OK",
+    "alignment_report.json": "STEP3_OK",
+    "embed_report_v3.json": "STEP4_OK",
+    "results_b2_v3.json": "STEP6_OK",
+    "results_attacks_arcface.json": "STEP7_OK",
+    "train_c3_report.json": "STEP8_OK",
+    "results_c3.json": "STEP9_OK",
+    "results_defense_v3.json": "STEP10_OK",
+    "results_natural_error_v3.json": "STEP11_OK",
+    "parity_arcface.npz": "STEP5_OK",
+    "onnx_report_v3.json": "STEP12_OK"
+  },
+  "inventaire": [
+    {
+      "fichier": "SHA256SUMS",
+      "taille_o": 348
+    },
+    {
+      "fichier": "__notebook__.ipynb",
+      "taille_o": 250650
+    },
+    {
+      "fichier": "adv_details_c3.npz",
+      "taille_o": 19143
+    },
+    {
+      "fichier": "adv_details_v3.npz",
+      "taille_o": 19206
+    },
+    {
+      "fichier": "adv_examples_v3.npz",
+      "taille_o": 3910298
+    },
+    {
+      "fichier": "alignment.npz",
+      "taille_o": 151283
+    },
+    {
+      "fichier": "alignment_report.json",
+      "taille_o": 1283
+    },
+    {
+      "fichier": "app_config.json",
+      "taille_o": 2460
+    },
+    {
+      "fichier": "crops112_train_u8.npy",
+      "taille_o": 54717056
+    },
+    {
+      "fichier": "crops112_u8.npy",
+      "taille_o": 45083264
+    },
+    {
+      "fichier": "det_10g.onnx",
+      "taille_o": 16923827
+    },
+    {
+      "fichier": "embed_report_v3.json",
+      "taille_o": 809
+    },
+    {
+      "fichier": "embeddings_arcface.npz",
+      "taille_o": 6821784
+    },
+    {
+      "fichier": "embeddings_arcface_c3.npz",
+      "taille_o": 6829691
+    },
+    {
+      "fichier": "embeddings_substitut_vggface2.npz",
+      "taille_o": 2273024
+    },
+    {
+      "fichier": "figs/fig_attack_v3_c1_zone.png",
+      "taille_o": 97774
+    },
+    {
+      "fichier": "figs/fig_attack_v3_eps.png",
+      "taille_o": 77004
+    },
+    {
+      "fichier": "figs/fig_attack_v3_examples.png",
+      "taille_o": 931524
+    },
+    {
+      "fichier": "figs/fig_b2_v3_farfrr.png",
+      "taille_o": 75246
+    },
+    {
+      "fichier": "figs/fig_b2_v3_roc.png",
+      "taille_o": 51910
+    },
+    {
+      "fichier": "figs/fig_b2_v3_scores.png",
+      "taille_o": 55861
+    },
+    {
+      "fichier": "figs/fig_c3_metrics.png",
+      "taille_o": 44649
+    },
+    {
+      "fichier": "figs/fig_c3_robustness.png",
+      "taille_o": 58345
+    },
+    {
+      "fichier": "figs/fig_c3_training.png",
+      "taille_o": 75776
+    },
+    {
+      "fichier": "figs/fig_certified_v3_radius.png",
+      "taille_o": 48746
+    },
+    {
+      "fichier": "figs/fig_defense_v3_rs.png",
+      "taille_o": 53633
+    },
+    {
+      "fichier": "figs/fig_detector_v3_D.png",
+      "taille_o": 79413
+    },
+    {
+      "fichier": "figs/fig_error_v3_identities.png",
+      "taille_o": 81799
+    },
+    {
+      "fichier": "figs/fig_natural_v3_vs_adv.png",
+      "taille_o": 87242
+    },
+    {
+      "fichier": "model_face_arcface.onnx",
+      "taille_o": 174396444
+    },
+    {
+      "fichier": "model_face_arcface_robust.onnx",
+      "taille_o": 174396444
+    },
+    {
+      "fichier": "model_face_arcface_robust.pt",
+      "taille_o": 174748619
+    },
+    {
+      "fichier": "parity_arcface.npz",
+      "taille_o": 1807
+    },
+    {
+      "fichier": "protocol.json",
+      "taille_o": 420359
+    },
+    {
+      "fichier": "protocol_report.json",
+      "taille_o": 631
+    },
+    {
+      "fichier": "results_attacks_arcface.json",
+      "taille_o": 4181
+    },
+    {
+      "fichier": "results_b2_v3.json",
+      "taille_o": 4597
+    },
+    {
+      "fichier": "results_c3.json",
+      "taille_o": 5371
+    },
+    {
+      "fichier": "results_defense_v3.json",
+      "taille_o": 9415
+    },
+    {
+      "fichier": "results_natural_error_v3.json",
+      "taille_o": 53721
+    },
+    {
+      "fichier": "rs_details_v3.npz",
+      "taille_o": 4362
+    },
+    {
+      "fichier": "step1_report.json",
+      "taille_o": 2521
+    },
+    {
+      "fichier": "thresholds_c2.json",
+      "taille_o": 132
+    },
+    {
+      "fichier": "thresholds_c3.json",
+      "taille_o": 209
+    },
+    {
+      "fichier": "thresholds_v3.json",
+      "taille_o": 258
+    },
+    {
+      "fichier": "train_c3_report.json",
+      "taille_o": 6080
+    },
+    {
+      "fichier": "train_rows.json",
+      "taille_o": 163877
+    }
+  ],
+  "comparaison_v1_v3": {
+    "v1_vggface2": {
+      "frr_test": 0.1410488245931284,
+      "eer_test": 0.01776353042175827,
+      "auc_test": 0.9980563889964856
+    },
+    "v3_arcface": {
+      "frr_test": 0.014466546112115732,
+      "eer_test": 0.014448280271065081,
+      "auc_test": 0.9926933663056536
+    },
+    "v3_c3": {
+      "frr_test": 0.0216998191681736,
+      "eer_test": 0.01443001443001443,
+      "auc_test": 0.9934070553247883
+    }
+  },
+  "gpu": "Tesla T4",
+  "torch": "2.11.0+cu130",
+  "onnxruntime": "1.32.0",
+  "onnx": "1.23.2",
+  "temps_total_s": 14.3,
+  "watermark": "STEP12_OK"
+}

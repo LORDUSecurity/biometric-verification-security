@@ -1,0 +1,35 @@
+{
+  "detecteur": "SCRFD det_10g (buffalo_l), entree 640x640, seuil 0.5, NMS 0.4",
+  "alignement": "Umeyama 5 points -> gabarit ArcFace 112x112, cv2.warpAffine INTER_LINEAR, repli = recadrage centre 0.86",
+  "protocole": {
+    "n": 1198,
+    "detectes": 1191,
+    "taux_detection": 0.9941569282136895,
+    "repli": 7,
+    "score_min": 0.5001630783081055,
+    "score_med": 0.8464874029159546,
+    "n_faces_total": 1479,
+    "temps_s": 254.0
+  },
+  "train_c3": {
+    "n": 1454,
+    "detectes": 1450,
+    "taux_detection": 0.9972489683631361,
+    "repli": 4,
+    "temps_s": 317.5
+  },
+  "grid_sample_vs_warpaffine": {
+    "n_images": 30,
+    "grid_sample_vs_numpy_bilineaire_max_niveaux": 0.001320800494966079,
+    "seuil_reference": 0.02,
+    "grid_sample_vs_cv2_max_niveaux": 1.8953749686479568,
+    "arrondi_u8_cv2_max_niveaux": 2.0,
+    "cv2_version": "4.14.0",
+    "seuil_cv2": 4.0,
+    "note": "grid_sample torch verifie contre un echantillonnage bilineaire numpy float64 independant (meme M^-1) ; l'ecart cv2 4.x (~2 niveaux) est sa quantification des coordonnees en virgule fixe 1/32 px"
+  },
+  "seuil_gate": 0.98,
+  "gate_ok": true,
+  "note": "derive des points et re-detection sous attaque mesurees a l'etape 7 sur les images adversariales reelles",
+  "watermark": "STEP3_OK"
+}

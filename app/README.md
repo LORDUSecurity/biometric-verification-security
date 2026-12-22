@@ -1,25 +1,28 @@
-# Application de démonstration — vérification faciale 1:1 (livrable L2)
+# Demo app — 1:1 face verification (C0, C1, C2)
 
-Application Streamlit du projet intégrateur « Sécurité biométrique » (ESI, S5) : elle intègre le système de
-référence C0 (enrôlement + vérification 1:1 par similarité cosinus d'embeddings FaceNet), la défense C1
-(contrôle de cohérence multi-transformations) et, en option, le lissage aléatoire C2.
-Extracteur : InceptionResnetV1 préentraîné sur VGGFace2 (embedding 512-d normalisé L2), exporté en ONNX
-(opset 17) et exécuté sur CPU par ONNX Runtime. Aucun entraînement n'est effectué.
+Streamlit demo of the product notebook (`../notebooks/biometrie-pipeline-unique.ipynb`): enrol 1–2 images of an
+identity, upload a probe, read the cosine score s, the consistency D(x) and, optionally, the randomized-smoothing
+score s_RS, with the C0 / C1 / C2 verdicts. CPU only (ONNX Runtime).
 
-L'application est fournie dans ce dossier `app/` ; le modèle qu'elle charge est celui exporté à l'étape 8 du notebook produit `../notebooks/biometrie-pipeline-unique.ipynb`.
+## Extractors (`app_config.json`)
 
-## Contenu
+| Key | Model | File | Input | θ* (C0) | τ (C1) | θ_RS (C2) | Test FAR | Test FRR | EER | AUC |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `arcface` | ArcFace R50 (WebFace600K, buffalo_l) | model_face_arcface.onnx | 112×112 | 0.2053 | 0.1254 | 0.2034 | 0.119 % | 1.45 % | 1.44 % | 0.9927 |
+| `arcface_robust` | ArcFace R50 robuste (C3, fine-tuning adversarial) | model_face_arcface_robust.onnx | 112×112 | 0.4113 | 0.0713 | — | 0.219 % | 2.17 % | 1.44 % | 0.9934 |
+| `vggface2` | FaceNet InceptionResnetV1 (vggface2, v1) | model_face_embed.onnx | 160×160 | 0.6217 | 0.1615 | 0.6229 | 0.046 % | 14.10 % | 1.78 % | 0.9981 |
 
-- `app.py` — interface Streamlit : enrôlement (1–2 images), sonde, scores, décisions C0 / C1 / C2.
-- `app_config.json` — paramètres calibrés sur la validation : `theta_star`, `tau`, `sigma_rs`, `n_rs_app`, `theta_rs`.
-- `requirements.txt` — streamlit, onnxruntime, numpy, pillow, kagglehub.
-- `README.md` — cette notice.
+- `arcface` (default) and `arcface_robust` (C3) align the face with SCRFD `det_10g` + a 5-point Umeyama
+  similarity to the ArcFace 112×112 template; if no face is detected the app falls back to a centred 0.86× crop.
+  `vggface2` is the v1 FaceNet model: direct resize to 160×160, no detection.
+- Model contract: `input` float32 [batch,3,112,112] (or 160) RGB [0,1] → `embedding` float32 [batch,512];
+  embeddings are L2-normalised by the app.
+- Thresholds are calibrated on validation only (60 identities, 325 probes, 19,175 impostor pairs): θ* is the
+  smallest validation threshold with FAR ≤ 0.1 %, τ the 99th percentile of D(x) on the 325 genuine validation
+  pairs, θ_RS the validation threshold of the smoothed score (N = 32). C2 is calibrated for `arcface` and
+  `vggface2`, not for `arcface_robust` (C0 and C1 only).
 
-Le modèle `model_face_embed.onnx` (94 Mo) n'est pas joint (taille) : au premier lancement, l'application le
-télécharge automatiquement depuis le dataset Kaggle public `mohamedaminelord/modele-onnx-securite-biometrique`
-via `kagglehub`, sans identifiant ni fichier à placer. On peut aussi le copier manuellement à côté de `app.py`.
-
-## Installation et exécution
+## Install and run
 
 ```
 cd app
@@ -27,36 +30,34 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
-L'application s'ouvre dans le navigateur (http://localhost:8501). Internet est requis au premier lancement
-(téléchargement du modèle, 94 Mo) ; les lancements suivants utilisent le cache local de kagglehub.
+Open http://localhost:8501. Models are picked up from this folder when present; otherwise the app downloads them
+on first launch via `kagglehub` from the public Kaggle datasets `mohamedaminelord/modeles-v2-securite-biometrique`
+(arcface, arcface_robust, det_10g) and `mohamedaminelord/modele-onnx-securite-biometrique` (vggface2). Internet
+is needed on first launch; later launches use the kagglehub cache.
 
-## Utilisation
+## Decisions
 
-1. Charger 1 ou 2 images d'enrôlement d'une identité (le gabarit T est la moyenne normalisée L2 de leurs embeddings).
-2. Charger une image sonde.
-3. Lire les scores et les décisions affichées :
-   - `s` = cos(embedding sonde, T) ; décision **C0** : accepté si `s >= theta*` ;
-   - `s_T1` (sonde après filtre médian 5×5), `s_T2` (sonde après décalage circulaire 2 px),
-     `D(x) = max(|s - s_T1|, |s - s_T2|)` ; décision **C1** : accepté si `s >= theta*` et `D(x) <= tau` ;
-   - en option, **C2** (lissage aléatoire) : moyenne de `N = 16` embeddings de la sonde bruitée (sigma = 0,03),
-     accepté si `s_RS >= theta_RS`.
-4. Chaque décision est affichée par un badge ACCEPTÉ / REJETÉ, avec le détail des scores et les images.
+- `s` = cos(embedding(probe), T), T = L2-normalised mean of the enrolment embeddings. **C0**: accept if s ≥ θ*.
+- T1 = median filter 5×5 on the probe crop, T2 = circular shift of 2 px;
+  `D(x) = max(|s − s_T1|, |s − s_T2|)`. **C1**: accept if s ≥ θ* and D(x) ≤ τ.
+- **C2** (optional, smooths the probe): mean of N embeddings of the probe with Gaussian noise σ (N = 16, σ = 0.03
+  in the app; N = 32 for calibration), accept if s_RS ≥ θ_RS.
 
-## Paramètres calibrés (validation uniquement)
+## Verified on the demo images (code of this app, CPU, ONNX Runtime)
 
-| Paramètre | Valeur | Calage |
-|---|---|---|
-| `theta_star` (seuil C0) | 0,6217 | plus petit seuil de validation tel que FAR ≤ 0,1 % (60 identités, 325 sondes, 19 175 paires imposteurs) |
-| `tau` (cohérence C1) | 0,1615 | quantile 99 % de D(x) sur les 325 comparaisons genuine de validation |
-| `sigma_rs` / `n_rs_app` | 0,03 / 16 | bruit du lissage aléatoire C2 (N = 32 pour la calibration) |
-| `theta_rs` (seuil C2) | 0,6229 | seuil de validation du score lissé (N = 32) |
+Demo pair: enrolment `Abdullah_Gul_0001/0002`, probe `Abdullah_Gul_0003` (same identity) and `Aaron_Eckhart_0001`
+(impostor). Scores agree with an independent ONNX Runtime reference to < 1e-6.
 
-Note : l'application lit tau = 0,1615 (quantile 99 % des 325 genuines de validation, calage produit) et le D(x)
-du test réel (0,0476) reste très inférieur au seuil.
+- `arcface` — same identity: s = 0.7717, D = 0.1117, s_RS = 0.7532 | C0 = True, C1 = True | C2 = True. Impostor: s = 0.0045, D = 0.0295 | C0 = False, C1 = False.
+- `arcface_robust` — same identity: s = 0.7678, D = 0.0139 | C0 = True, C1 = True. Impostor: s = 0.0834, D = 0.0388 | C0 = False, C1 = False.
+- `vggface2` — same identity: s = 0.8441, D = 0.0476, s_RS = 0.8429 | C0 = True, C1 = True | C2 = True. Impostor: s = -0.2665, D = 0.0503 | C0 = False, C1 = False.
 
-## Test réel exécuté (code de l'application, CPU)
+CPU latency, batch 1 (ONNX Runtime): ArcFace base 143.7 ms, C3 144.4 ms per
+embedding, SCRFD detection 160.3 ms; a full C0+C1+C2 verification of the base model takes ~3.5 s.
 
-Test exécuté avec la fonction `verify()` de `app.py` et le modèle ONNX exporté par le pipeline produit :
+## Files
 
-- Même identité : s = 0,8441 | s_T1 = 0,8225 | s_T2 = 0,8917 | D = 0,0476 ≤ tau 0,1615 | C0 = C1 = True | s_RS = 0,8429 | C2 = True.
-- Identité différente : s = −0,2665 | D = 0,0503 | C0 = C1 = C2 = False.
+- `app.py` — Streamlit interface and verification code.
+- `app_config.json` — models, thresholds, detector settings (v3).
+- `requirements.txt` — streamlit, onnxruntime, numpy, pillow, kagglehub, opencv-python-headless.
+- `README.md` — this notice.

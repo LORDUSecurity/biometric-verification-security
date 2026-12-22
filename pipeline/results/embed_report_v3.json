@@ -1,0 +1,28 @@
+{
+  "n_images": 1198,
+  "recadrage": "112x112 RGB aligne SCRFD+Umeyama (crops112_u8.npy)",
+  "arcface": {
+    "modele": "w600k_r50.onnx (ArcFace R50, WebFace600K, buffalo_l)",
+    "dim": 512,
+    "normalisation": "L2 (features brutes non normees)",
+    "norme_brute_moyenne": 21.98196107986019,
+    "temps_orig_s": 247.43,
+    "temps_t1_s": 277.53,
+    "temps_t2_s": 313.98,
+    "img_s_orig": 4.8,
+    "T1": "filtre median 5x5 sur le recadrage 112 en [0,1]",
+    "T2": "decalage circulaire (2,-2) px"
+  },
+  "substitut_vggface2": {
+    "modele": "InceptionResnetV1 (vggface2)",
+    "dim": 512,
+    "entree": "recadrage 112 redimensionne 160 (bilineaire)",
+    "temps_s": 2.34,
+    "norme_moyenne_emb": 1.0
+  },
+  "gpu": "Tesla T4",
+  "device_ort": [
+    "CPUExecutionProvider"
+  ],
+  "watermark": "STEP4_OK"
+}

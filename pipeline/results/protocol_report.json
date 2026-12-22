@@ -6,6 +6,7 @@
     "identites_test": 100,
     "images_protocole": 1198
   },
+  "identique_v1": true,
   "val": {
     "identites": 60,
     "sondes": 325,
@@ -19,5 +20,13 @@
     "imposteurs": 54747
   },
   "attack_pairs": 200,
+  "train_c3": {
+    "identites": 151,
+    "images": 1454,
+    "max_par_identite": 12,
+    "images_min_par_identite": 6,
+    "images_max_par_identite": 12,
+    "disjoint_val_test": true
+  },
   "watermark": "STEP2_OK"
 }
